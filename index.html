@@ -12,6 +12,7 @@
 /* Hallmark · finish-review: subagent · 6 findings · 6 resolved (the era name left the card head at the owner's request) · gap: none */
 /* Hallmark · waive 24b · every off-scale length sits in the list view, kept as found · the redesign covers the 3D interface only, the list view's spacing stays the owner's */
 /* Hallmark · dismissed 29 · the blur sits on the one floating filter pill over the 3D canvas, the genre's single glass licence */
+/* Hallmark · dismissed F4 · both fills mark a pressed selection (the active filter, the current lane), the same state recipe; no button is filled as a primary action */
 /* Hallmark · dismissed F7 · the pill radius sits on the filter bar and on controls only: the search field, the view switch and the scale button */
 /* Hallmark · answered F1 · straight apostrophes belong to the owner's French copy and data strings, kept verbatim */
 /* Hallmark · answered F16 · the 3D view never scrolls, so only selection and caret are themed; the list view keeps its browser scrollbar */
@@ -130,7 +131,15 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #hi #hn{display:table;margin:0 auto var(--space-xs);max-width:640px;line-height:1.5;color:var(--color-muted)}#hi #hn[hidden]{display:none}
 #sw{flex:1;padding-left:var(--space-sm);font-size:var(--text-sm);color:var(--color-muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+#lp{display:none}
 @media(max-width:699px){
+#lp:not([hidden]){display:flex;gap:var(--space-3xs);margin:var(--space-xs) 0 0;padding:var(--space-3xs);border-radius:var(--radius-pill);background:var(--color-paper)}
+#lp button{flex:1;min-height:40px;padding:0 var(--space-xs);border:0;border-radius:var(--radius-pill);background:none;color:var(--color-muted);font:500 var(--text-sm)/1 var(--font-body);white-space:nowrap;cursor:pointer}
+#lp button[aria-pressed=true]{background:var(--color-accent);color:var(--color-accent-ink)}
+#lp button:active{transform:translateY(1px)}
+#cd{touch-action:none;padding-top:var(--space-lg)}
+#cd::before{content:"";position:absolute;left:50%;top:var(--space-xs);width:36px;height:4px;transform:translateX(-50%);border-radius:2px;background:var(--color-rule-2)}
+#cd:not(.x) .t{display:none}#cd:not(.x) b{margin-top:0}
 #sw{position:absolute;left:50%;bottom:calc(100% + var(--space-xs));transform:translateX(-50%);flex:none;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-part);background:var(--color-veil-2);text-align:center;color:var(--color-ink-2)}#ct #zo{margin-left:auto}
 #v3 .bar{right:92px;top:var(--space-sm);left:var(--space-sm)}body.d3 #tg{top:var(--space-sm)}
 #v3 .bar .in{width:auto}#v3 .fl{flex:1 1 auto;overflow-x:auto;-webkit-mask-image:linear-gradient(to right,var(--color-ink) calc(100% - 28px),transparent);mask-image:linear-gradient(to right,var(--color-ink) calc(100% - 28px),transparent)}
@@ -145,7 +154,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 <div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
 <p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. Dès l'apparition de la vie, un fil parallèle suit les espèces ; à partir de l'agriculture, le fil se divise en trois.</p></div>
 <div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><div id="tl" aria-hidden="true"></div><p id="hi"><span id="hn"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden></div>
-<button id="sc" type="button"></button><div id="dk"><div id="rl" aria-hidden="true"></div><div id="ct"><button id="pv" type="button" aria-label="Pièce précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button id="nx" type="button" aria-label="Pièce suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><span id="sw"></span><button id="zo" type="button" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="al" type="button">Tout voir</button><button id="zi" type="button" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div></div>
+<button id="sc" type="button"></button><div id="dk"><div id="lp" role="group" aria-label="Fils" hidden></div><div id="rl" aria-hidden="true"></div><div id="ct"><button id="pv" type="button" aria-label="Pièce précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button id="nx" type="button" aria-label="Pièce suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><span id="sw"></span><button id="zo" type="button" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="al" type="button">Tout voir</button><button id="zi" type="button" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div></div>
 <button id="tg" type="button">Liste</button>
 <div id="list">
 <style>
@@ -775,17 +784,22 @@ tzs=clamp(tzs-Math.log(k),lo,hi);if(px==null&&sel>=0)ttc=I[sel].ya;const xw=px==
 const open=h=>{let lo=I[h].ya,hi=lo,rv=0;for(const o of I)if(o.rep===h){lo=Math.min(lo,o.ya);hi=Math.max(hi,o.ya);rv=Math.max(rv,o.rv)}
 ttc=(lo+hi)/2;tzs=clamp(Math.max(tzs+.7,Math.log(rv*1.05),Math.log((vr?.8*cdN*hh:13*hh*cam.aspect)/Math.max(hi-lo,.4))),Math.log(sMin),Math.log(SMAX));anc=null;vel=0;hush();pick(h)};
 // gestes
-const P3=new Map();let moved=0,pinch=0,lt=0;
+const P3=new Map();let moved=0,pinch=0,lt=0,G=null;
+// au doigt : un geste le long du fil fait défiler le temps (bref et net = une pièce du même fil) ; un geste en travers change de fil
+const axes=()=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),c=toS(V2.set(0,-.5,0)),d=toS(V2.set(0,.5,0)),u=[b[0]-a[0],b[1]-a[1]],v=[d[0]-c[0],d[1]-c[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;return[u[0]/lu,u[1]/lu,v[0]/lv,v[1]/lv]};
 const pan=(dx,dy)=>{rail.on=false;const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],l=Math.max(ux*ux+uy*uy,30),d=-(dx*ux+dy*uy)/l,s=Math.exp(zs);tc=ttc=clampT(tc-d/s,s);anc=null;fl=false;return d};
 // gros plan : glisser d'environ 100 px passe à la pièce voisine du même fil
 let cacc=0;const drag=(dx,dy)=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1];cacc+=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(phone?95:120);if(Math.abs(cacc)>=1){const g=Math.sign(cacc);cacc=0;along(g,1)}};
-cv.addEventListener('pointerdown',e=>{FZ=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size){moved=0;cacc=0}tip(-1);P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99}cv.classList.add('g')});
+cv.addEventListener('pointerdown',e=>{FZ=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size){moved=0;cacc=0;G=touch?{t:performance.now(),a:0,p:0,d:0,m:null,ax:axes()}:null}tip(-1);P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99;G=null}cv.classList.add('g')});
 cv.addEventListener('pointermove',e=>{const p=P3.get(e.pointerId);
 if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);tip(tcl||h===sel?-1:h,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];P3.set(e.pointerId,[e.clientX,e.clientY]);
 if(P3.size===2){const[a,b]=[...P3.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0&&d>0)zoom(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;return}
-moved+=Math.hypot(dx,dy);if(moved>6){hush();const t=performance.now();if(tcl)drag(dx,dy);else{const d=pan(dx,dy);vel=d/Math.max(8,t-lt)*16;snap=1;if(touch)pick(nearVis())}lt=t}});
+moved+=Math.hypot(dx,dy);if(G&&!tcl){const x=G.ax;G.a+=dx*x[0]+dy*x[1];G.p+=dx*x[2]+dy*x[3];if(!G.m&&moved>10)G.m=Math.abs(G.a)>=Math.abs(G.p)*.8?'t':'l';if(G.m!=='t'){hush();return}}
+if(moved>6){hush();const t=performance.now();if(tcl)drag(dx,dy);else{const d=pan(dx,dy);if(G)G.d+=d;vel=d/Math.max(8,t-lt)*16;snap=1}lt=t}});
 const up=e=>{const was=P3.delete(e.pointerId);if(!P3.size)cv.classList.remove('g');if(!was||e.type==='pointercancel')return;
+if(G&&!tcl&&moved>6){const g=G;G=null;if(g.m==='l'){if(Math.abs(g.p)>40)lane(g.p>0?-1:1);return}
+if(g.m==='t'&&performance.now()-g.t<300&&Math.abs(g.a)>24&&Math.abs(g.a)<240&&sel>=0){vel=0;snap=0;along(Math.sign(g.d)||1,0);return}}G=null;
 if(moved<=6){const lb=LB.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
 const h=hit(e.clientX,e.clientY,touch?34:14);
 if(h<0){if(tcl)tcl=0;else if(far>.9)pick(-1)}else if(tcl&&h===sel)tcl=0;else if(I[h].cnt&&h===sel)open(h);else if(h!==sel||Math.abs(I[h].wx)>1.5){tcl=0;fly(h,true)}else{hush();tcl=1;rail.on=false;ttc=I[h].ya;anc=null}}
@@ -805,9 +819,13 @@ for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{delete el
 cv.addEventListener('pointerleave',()=>{ms=null;wh=false;tip(-1)});
 const all=()=>{FZ=null;tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
 addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?step(1):along(1,tcl),ArrowLeft:()=>sh?step(-1):along(-1,tcl),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),PageDown:()=>eraGo((epJ<0?0:epJ)+1),PageUp:()=>eraGo((epJ<0?0:epJ)-1),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
-$('cd').onclick=()=>{if(phone)$('cd').classList.toggle('x')};setTimeout(hush,12000);
+{const c=$('cd');let d0=null;c.addEventListener('pointerdown',e=>{if(!phone)return;d0=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId)}catch(_){}});
+c.addEventListener('pointerup',e=>{if(!phone||!d0)return;const dx=e.clientX-d0[0],dy=e.clientY-d0[1];d0=null;hush();
+if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))along(dx<0?1:-1,tcl);else if(dy<-30)c.classList.add('x');else if(dy>30)c.classList.remove('x');else c.classList.toggle('x')});
+c.addEventListener('pointercancel',()=>d0=null)}setTimeout(hush,12000);
+$('lp').onclick=e=>{const b=e.target.closest('button');if(b)goLane(+b.dataset.l,!!b.dataset.s)};
 $('pv').onclick=()=>along(-1,tcl);$('nx').onclick=()=>along(1,tcl);$('zi').onclick=()=>zoom(.25);$('zo').onclick=()=>zoom(4);$('al').onclick=all;
-$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour avancer dans le fil. Touchez le nom d\'un fil pour en changer. La barre colorée saute d\'une époque à l\'autre.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, ← → ou ‹ › avancent dans le fil, ↑ ↓ ou un clic sur son nom changent de fil, Maj + ← → suivent l\'ordre chronologique, Page préc. / suiv. sautent d\'une époque à l\'autre.';
+$('hn').textContent=touch?'Glissez le long du fil pour parcourir le temps, d\'un coup sec pour passer à la pièce suivante. Glissez en travers pour changer de fil. Pincez pour zoomer. Tirez la fiche vers le haut pour la lire.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, ← → ou ‹ › avancent dans le fil, ↑ ↓ ou un clic sur son nom changent de fil, Maj + ← → suivent l\'ordre chronologique, Page préc. / suiv. sautent d\'une époque à l\'autre.';
 on3=q=>{I.forEach((o,i)=>o.ok=!L[i][0].hidden);build();dirty=true;if(sel>=0&&!I[sel].ok)pick(-1);if(q){const i=ord.find(i=>I[i].ok);if(i!=null){tcl=0;fly(i)}}};
 $('eras').innerHTML=E.map((r,j)=>`<button style="--k:${KC[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
 const EB=[...$('eras').children].map((b,j)=>{const o={b,j,A:EA[j],Z:j<9?EA[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>eraGo(j);return o});
@@ -822,7 +840,7 @@ $('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
 $('tl').innerHTML='<span></span>'.repeat(9);const TL=[...$('tl').children];
 // boucle
 const M=new T.Matrix4(),Q0=new T.Quaternion().setFromEuler(new T.Euler(0,-Math.PI/2,0)),Q=new T.Quaternion(),PO=new T.Vector3(),SC=new T.Vector3(),UP=new T.Vector3(),FW=new T.Vector3(),DR=new T.Vector3(),TG=new T.Vector3(),N=new T.Vector3(),RT=new T.Vector3(),Q0v=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,-1),new T.Vector3(-1,0,0)));
-let CR=null,stT=0,cardF=-1,snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
+let lpK='',DKH=112,CR=null,stT=0,cardF=-1,snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
 tick=now=>{if(!running)return;requestAnimationFrame(tick);const dt=clamp((now-last)/1000||.016,.001,.05),raw=now-last;last=now;
 if(!document.hidden&&raw<500){slow+=raw;if(++cnt===50){if(slow/50>30&&dpr>1){dpr=Math.max(1,dpr-.5);R.setPixelRatio(dpr);size()}slow=cnt=0}}
 const ez=calm?1:1-Math.exp(-dt*9);
@@ -889,7 +907,7 @@ const coins=[];if(clS<.3)for(let i=0;i<n;i++){const o=I[i];if(!o.vis||o.v<.5||i=
 // pastilles « + N » sur les piles
 const cls=[];if(clS<.3)for(let i=0;i<n;i++){const o=I[i];if(o.vis&&o.cnt&&i!==sel&&o.wx>xL-2&&o.wx<xR+2)cls.push(o)}cls.sort((a,b)=>b.cnt-a.cnt);
 BD.forEach((b,k)=>{const o=cls[k];let ok=false;if(o){const p=toS(V2.set(o.wx,o.y,0).addScaledVector(vr?RT:UP,vr?(o.l>0?-1.1:1.1):1.05)),t='+ '+o.cnt,w=14+t.length*7,q=vr?(o.l>0?[p[0]-w,p[1]-11,p[0],p[1]+11]:[p[0],p[1]-11,p[0]+w,p[1]+11]):[p[0]-w/2,p[1]-22,p[0]+w/2,p[1]];
-ok=p[2]<1&&q[1]>60&&q[3]<Ht-120&&!used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]);if(ok){used.push(q);if(b.textContent!==t)b.textContent=t;b.style.transform=`translate(${q[0]|0}px,${q[1]|0}px)`}}b.style.visibility=ok?'visible':'hidden'});
+ok=p[2]<1&&q[1]>60&&q[3]<Ht-DKH-8&&!used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]);if(ok){used.push(q);if(b.textContent!==t)b.textContent=t;b.style.transform=`translate(${q[0]|0}px,${q[1]|0}px)`}}b.style.visibility=ok?'visible':'hidden'});
 LB=[];const steep=vr||roll*far>.5,off=1.5+cdR*.02;
 // noms des fils : à la bifurcation, puis épinglés au bord gauche tant que le fil est à l'écran
 // pin : abscisse du fil (hauteur y) où son point à l'écran passe la valeur v (axe c : 0 = x croissant, 1 = y décroissant)
@@ -907,8 +925,12 @@ o.b.style.visibility=ok?'visible':'hidden'}
 {let k=0;if(far<.4&&clS<.3){const cand=[];for(let i=0;i<n;i++){const o=I[i];if(o.vis&&o.v>.6&&i!==sel&&o.wx>xL&&o.wx<xR)cand.push(i)}cand.sort((a,b)=>Math.abs(I[a].wx)-Math.abs(I[b].wx));
 for(const i of cand){if(k>=TL.length)break;const o=I[i],p=toS(V2.set(o.wx,o.y,0));if(p[2]>1)continue;const q=toS(V2.set(o.wx,o.y+o.mj,0)),r=Math.hypot(q[0]-p[0],q[1]-p[1]),el=TL[k];
 const t=o.e[2].length>26?o.e[2].slice(0,25)+'…':o.e[2];if(el.textContent!==t){el.textContent=t;el.classList.toggle('mj',!!o.e[4])}const w=el.offsetWidth,bx=p[0]-w/2,by=p[1]+r*.95+2,qq=[bx,by,bx+w,by+18];
-if(bx<4||bx+w>W-4||by<top||by+18>Ht-130||used.some(u=>qq[0]<u[2]&&qq[2]>u[0]&&qq[1]<u[3]&&qq[3]>u[1])||coins.some(u=>qq[0]<u[2]&&qq[2]>u[0]&&qq[1]<u[3]&&qq[3]>u[1]&&!(Math.abs((u[0]+u[2])/2-p[0])<2&&Math.abs((u[1]+u[3])/2-p[1])<2)))continue;
+if(bx<4||bx+w>W-4||by<top||by+18>Ht-DKH-18||used.some(u=>qq[0]<u[2]&&qq[2]>u[0]&&qq[1]<u[3]&&qq[3]>u[1])||coins.some(u=>qq[0]<u[2]&&qq[2]>u[0]&&qq[1]<u[3]&&qq[3]>u[1]&&!(Math.abs((u[0]+u[2])/2-p[0])<2&&Math.abs((u[1]+u[3])/2-p[1])<2)))continue;
 used.push(qq);el.style.transform=`translate(${bx|0}px,${by|0}px)`;el.style.visibility='visible';k++}}for(;k<TL.length;k++)TL[k].style.visibility='hidden'}
+// sélecteur de fils (téléphone) : les fils présents à la date courante, dans l'ordre où ils apparaissent à l'écran
+{const t=sel>=0?I[sel].ya:tc,L=far>.85?[]:t<=FT?[[-1,false,'Constructions'],[0,false,'Sciences'],[1,false,'Histoire']]:has(-1,true,t)?[[-1,true,'Espèces'],[0,false,'Événements']]:[],cur=sel>=0?I[sel].l+'/'+I[sel].sp:'',key=phone?L.map(x=>x[0]+'/'+x[1]).join()+'|'+cur:'';
+if(key!==lpK){lpK=key;const el=$('lp');el.hidden=!key||!L.length;el.innerHTML=L.map(x=>`<button type="button" data-l="${x[0]}" data-s="${x[1]?1:''}" aria-pressed="${cur===x[0]+'/'+x[1]}">${x[2]}</button>`).join('');
+const h=Ht-$('dk').getBoundingClientRect().top;if(h>0&&h<Ht/2){DKH=h;$('v3').style.setProperty('--dock',Math.round(h)+'px')}}}
 // époque en cours, en haut à gauche dès qu'on n'est plus en vue d'ensemble
 {let ej=0;if(sel>=0)ej=I[sel].j;else while(ej<9&&tc<EA[ej+1])ej++;if(ej!==epJ){epJ=ej;$('ep').innerHTML=`<span style="color:${KC[ej]}">${E[ej].n}</span><i>${E[ej].p}</i>`}$('ep').style.opacity=far<.85?1:0;
 // titre d'époque façon cinéma en entrant dans une époque
@@ -920,7 +942,7 @@ S.fog.color.copy(SKY.h).multiplyScalar(.7);S.fog.near=cdR*(2.4+3*far);S.fog.far=
 // fiche : visible seulement quand la pièce choisie est posée à l'écran (ni vol, ni glisser, ni élan) ; sinon elle s'efface en fondu.
 // Contenu et position changent pendant qu'elle est invisible : pas de saut ni de long trait vers une pièce qui défile.
 let lv=false;{let ok=sel>=0&&!FZ&&!P3.size&&!rail.on&&Math.abs(vel)<.05&&Math.abs(ttc-tc)*s<.4&&Math.abs(tzs-zs)<.08&&hero.visible;
-if(ok){const q=toS(I[sel].p);ok=q[2]<1&&q[0]>0&&q[0]<W&&q[1]>60&&q[1]<Ht-100}stT=ok?stT||now:0;const on=ok&&now-stT>140;
+if(ok){const q=toS(I[sel].p);ok=q[2]<1&&q[0]>0&&q[0]<W&&q[1]>60&&q[1]<Ht-DKH+12}stT=ok?stT||now:0;const on=ok&&now-stT>140;
 if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();$('cd').classList.toggle('on',on);if(!on)CR=null}
 if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),p=toS(I[sel].p),e=toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc*I[sel].mj)),z=Math.abs(e[1]-p[1])+18,w=c.offsetWidth||320,h=c.offsetHeight;let l=W-w-24,rt=true;if(l<p[0]+z){l=p[0]-z-w;rt=false}l=clamp(l,12,W-w-12);
 const t=clamp(p[1]-h/2,118,Math.max(118,Ht-h-118));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6];
