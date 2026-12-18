@@ -20,7 +20,7 @@
 --n:#17102e;--w:#fff6ea;--a:#ff6b3d;--l-red:#b8330d;--l-field:#33294f;--l-hint:#d5cbe6;--l-shadow:#0008;--l-ink:#230a02;--l-edge:#fff6ea66;
 --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;
 --text-xs:.75rem;--text-sm:.875rem;--text-md:1rem;--text-lg:1.2rem;--text-xl:1.44rem;--text-2xl:1.728rem;
---ease-out:cubic-bezier(.16,1,.3,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;--dur-smoke:760ms;
+--ease-out:cubic-bezier(.16,1,.3,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;--dur-smoke:360ms;
 --color-paper:oklch(13.2% .022 258);--color-paper-2:oklch(16.4% .022 258);--color-paper-3:oklch(19.6% .022 258);
 --color-veil:oklch(13.2% .022 258 / .78);--color-veil-2:oklch(16.4% .022 258 / .9);--color-void:oklch(6% .015 258);--color-shade:oklch(5% .015 258 / .85);
 --color-ink:oklch(93.5% .012 85);--color-ink-2:oklch(84% .014 85);--color-muted:oklch(72% .02 255);--color-faint:oklch(93.5% .012 85 / .82);
@@ -108,7 +108,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #cd.on,#cd.ev{visibility:visible}
 /* la fiche est posée sur une fumée (canevas .sm, plus large que la fiche pour les volutes) ; le texte apparaît et s'efface en fondu */
 #cd .sm{position:absolute;left:calc(-1 * var(--smoke-pad));top:calc(-1 * var(--smoke-pad));width:calc(100% + 2 * var(--smoke-pad));height:calc(100% + 2 * var(--smoke-pad));pointer-events:none}
-#cd .cx,#cd .cr{position:relative;transition:opacity var(--dur-smoke) var(--ease-out),filter var(--dur-smoke) var(--ease-out),transform var(--dur-smoke) var(--ease-out)}html.js #cd:not(.on) .cx,html.js #cd:not(.on) .cr{opacity:0;filter:blur(10px);transform:translateY(8px)}html.js #cd.ev:not(.on) .cx,html.js #cd.ev:not(.on) .cr{filter:blur(12px);transform:translateY(-18px);transition-duration:var(--dur-long)}html.js #cd.on.sp .cx,html.js #cd.on.sp .cr{opacity:0;transition:none}
+#cd .cx,#cd .cr{position:relative;transition:opacity var(--dur-smoke) var(--ease-out),filter var(--dur-smoke) var(--ease-out),transform var(--dur-smoke) var(--ease-out)}html.js #cd:not(.on) .cx,html.js #cd:not(.on) .cr{opacity:0;filter:blur(10px);transform:translateY(8px)}html.js #cd.ev:not(.on) .cx,html.js #cd.ev:not(.on) .cr{filter:blur(12px);transform:translateY(-18px);transition-duration:var(--dur-short)}html.js #cd.on.sp .cx,html.js #cd.on.sp .cr{opacity:0;transition:none}
 #cd .t{display:flex;justify-content:flex-end;padding-right:88px;align-items:baseline;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}#cd .t span+span{flex:none;font-variant-numeric:tabular-nums}
 #cd .t em{font-style:normal;margin-right:var(--space-xs);padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent)}
 #cd b{display:block;margin-top:var(--space-sm);font:600 var(--text-2xl)/1.15 var(--font-display);color:var(--color-accent)}#cd b span{display:block;margin-left:0;font-weight:500;color:var(--color-muted);font:500 var(--text-md)/1.3 var(--font-body)}
@@ -402,8 +402,8 @@ if(c.width!==cw||c.height!==ch){c.width=OA.width=OB.width=cw;c.height=OA.height=
 const el=now-EV.ts,t=calm?0:now/1000;let K=6,up=0;
 // passage : tk va de 0 (rien) à 1 (fumée formée) ; des volutes naissent dans un bruit turbulent, côté étoile d'abord, et s'épaississent ;
 // en sortie, la fumée se troue, s'étire et monte en filaments (wa : force de la turbulence, up : montée)
-let O=null,tk=1,wa=0;if(EV.st==='in'){const k=calm?1:Math.min(1,el/1150);tk=k;O=EV.o;if(k>=1){EV.st='on';EV.o=null}}
-else if(EV.st==='out'){const k=calm?1:Math.min(1,el/1050);tk=1-k;wa=k;up=70*k*k;if(k>=1){EV.st='off';cd.classList.remove('ev');c.getContext('2d').clearRect(0,0,cw,ch);return}}
+let O=null,tk=1,wa=0;if(EV.st==='in'){const k=calm?1:Math.min(1,el/520);tk=k;O=EV.o;if(k>=1){EV.st='on';EV.o=null}}
+else if(EV.st==='out'){const k=calm?1:Math.min(1,el/420);tk=1-k;wa=k;up=70*k*k;if(k>=1){EV.st='off';cd.classList.remove('ev');c.getContext('2d').clearRect(0,0,cw,ch);return}}
 // grille plus fine pendant les passages, pour des volutes sans marches
 const gw=tk<1&&!calm?GW*2:GW,GH=Math.max(16,Math.min(gw*1.1,Math.round(gw*h/w)));for(const M of[MA,MB])if(M.h!==GH||M.w!==gw){M.c=document.createElement('canvas');M.c.width=gw;M.c.height=GH;M.x=M.c.getContext('2d');M.d=M.x.createImageData(gw,GH);M.h=GH;M.w=gw}
 const DM=O?Math.hypot(Math.max(O[0],w-O[0]),Math.max(O[1],h-O[1])):1;
@@ -431,7 +431,7 @@ let FZ=null,VW=30;const flyTo=(u1,z1)=>{FZ=null;const u0=tc,w0=VW/Math.exp(zs),w
 if(d<1e-6*Math.max(w0,w1)){const k=w1<w0?-1:1;S=Math.abs(Math.log(w1/w0))/Rh;uf=()=>u0;wf=v=>w0*Math.exp(k*Rh*v)}
 else{const b=(wi,g)=>(w1*w1-w0*w0+g*R2*R2*d*d)/(2*wi*R2*d),r0=-Math.asinh(b(w0,1)),r1=-Math.asinh(b(w1,-1)),sg=Math.sign(u1-u0),c0=Math.cosh(r0),s0=Math.sinh(r0);
 S=(r1-r0)/Rh;uf=v=>u0+sg*(w0/R2)*(c0*Math.tanh(Rh*v+r0)-s0);wf=v=>w0*c0/Math.cosh(Rh*v+r0)}
-if(calm||!(S>.05)||!isFinite(S)){ttc=u1;tzs=z1;return}FZ={t0:performance.now(),t:0,dur:clamp(.3+S*.35,.4,2.4),S,uf,wf,u1,z1}};
+if(calm||!(S>.05)||!isFinite(S)){ttc=u1;tzs=z1;return}FZ={t0:performance.now(),t:0,dur:clamp(.18+S*.22,.25,1.6),S,uf,wf,u1,z1}};
 const nearAny=t=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].ok){const d=Math.abs(I[i].ya-t);if(d<m){m=d;b=i}}return b};
 const nearVis=()=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].vis){const d=Math.abs(I[i].wx)+(sel>=0&&!same(I[i],I[sel])?3:0);if(d<m){m=d;b=i}}return b};
 // rail : on avance de pièce en pièce ; entre deux pièces, l'échelle s'adapte pour que le fil défile à vitesse constante à l'écran
@@ -581,12 +581,12 @@ const p=toS(V2.set(o.wx,o.y,0)),q=toS(V2.set(o.wx,o.y+rr,0));o.sx=p[0];o.sy=p[1]
 ng.attributes.position.needsUpdate=ng.attributes.size.needsUpdate=true}
 // lucioles : filent le long du fil quand on défile ; à l'arrêt elles convergent vers le nœud choisi, y déclenchent une courte réaction (flash, onde de choc, étincelles), puis tournent doucement autour
 {const mv=!!(FZ||P3.size||rail.on||Math.abs(vel)>.05||Math.abs(ttc-tc)*s>.4),dX=clamp((tc-FF.ptc)*s,-40,40),Rx=Math.max(6,VW*.55),u=sc*.9;FF.ptc=tc;if(mv)FF.b=-1;
-const ty=sel>=0?I[sel].y:cy,k=sel>=0&&!mv&&stT?clamp((now-stT)/450,0,1):0,np=sel>=0?I[sel].p:null;
+const ty=sel>=0?I[sel].y:cy,k=sel>=0&&!mv&&stT?clamp((now-stT)/180,0,1):0,np=sel>=0?I[sel].p:null;
 if(np&&k>=1&&FF.b!==sel){FF.b=sel;burst(np,u)}
 FF.a.forEach((f,j)=>{let vis=!calm&&(mv||sel>=0||j<4);if(!vis){f.m.visible=false;f.tr.forEach(m=>m.visible=false);f.h.length=0;return}
 f.ph+=dt*(1.6+f.w*2.4)*(mv?2.2:1);let rr=f.r*u,to;
 if(np&&!mv&&stT){if(FF.b===sel){rr=u*(.5+.25*f.r);f.x+=(np.x-f.x)*Math.min(1,dt*6);f.y+=(np.y-f.y)*Math.min(1,dt*6);to=j<3?.35:0}
-else{const e=k*k;f.x+=(np.x-f.x)*Math.min(1,dt*(3+12*e));f.y+=(np.y-f.y)*Math.min(1,dt*(3+12*e));rr*=1-.85*e;to=.95}}
+else{const e=k*k;f.x+=(np.x-f.x)*Math.min(1,dt*(8+24*e));f.y+=(np.y-f.y)*Math.min(1,dt*(8+24*e));rr*=1-.85*e;to=.95}}
 else{f.x+=-dX*(.7+.6*f.w)+(mv?0:dt*.35*u*f.w);if(f.x>Rx)f.x-=2*Rx;if(f.x<-Rx)f.x+=2*Rx;f.y+=(ty-f.y)*Math.min(1,dt*3);to=mv?.9:.3}
 f.o+=(to-f.o)*Math.min(1,dt*5);FF.p.set(f.x,f.y+Math.sin(f.ph)*rr,Math.cos(f.ph)*rr);f.m.position.copy(FF.p);f.m.scale.setScalar(u*.5*(1+.2*Math.sin(now*.011+j)));f.m.material.opacity=.85*f.o;f.m.visible=f.o>.01;
 f.h.unshift(FF.p.clone());if(f.h.length>11)f.h.pop();f.tr.forEach((m,q)=>{const p=f.h[q*2+2];m.visible=!!p&&f.o>.01;if(p){m.position.copy(p);m.scale.setScalar(u*.28*(1-q/5));m.material.opacity=.32*(1-q/5)*f.o}})})}
@@ -648,12 +648,12 @@ S.fog.color.copy(SKY.h).multiplyScalar(.7);S.fog.near=cdR*(2.4+3*far);S.fog.far=
 // fiche : visible seulement quand la pièce choisie est posée à l'écran (ni vol, ni glisser, ni élan) ; sinon elle s'efface en fondu.
 // Contenu et position changent pendant qu'elle est invisible : pas de saut ni de long trait vers une pièce qui défile.
 let lv=false;{let ok=sel>=0&&!FZ&&!P3.size&&!rail.on&&Math.abs(vel)<.05&&Math.abs(ttc-tc)*s<.4&&Math.abs(tzs-zs)<.08&&shown;
-if(ok){const q=toS(I[sel].p);ok=q[2]<1&&q[0]>0&&q[0]<W&&q[1]>60&&q[1]<Ht-DKH+12}stT=ok?stT||now:0;const on=ok&&now-stT>(calm?140:540);
+if(ok){const q=toS(I[sel].p);ok=q[2]<1&&q[0]>0&&q[0]<W&&q[1]>60&&q[1]<Ht-DKH+12}stT=ok?stT||now:0;const on=ok&&now-stT>(calm?100:220);
 if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();{const c=$('cd'),was=c.classList.contains('on');if(on!==was){if(on){c.classList.remove('ev');EV.pop=true;EV.st='in'}else{c.classList.add('ev');EV.st=EV.st==='off'?'off':'out';if(EV.st==='off')c.classList.remove('ev')}EV.ts=performance.now();evGo()}c.classList.toggle('on',on)}if(!on)CR=null}
 // fiche rangée sur la moitié gauche ; la caméra décale la scène (VXO) pour poser la pièce choisie au tiers droit, ses voisines visibles autour
 if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),w=c.offsetWidth||460,h=c.offsetHeight,l=32,t=clamp((Ht-DKH-h)/2+24,128,Math.max(128,Ht-DKH-h-16));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6]}
 // la fiche jaillit de la pièce et grandit jusqu'à sa place, au premier plan ; elle laisse passer les clics (sauf ses liens)
-if(EV.pop){EV.pop=false;const c=$('cd');if(!calm&&sel>=0){const r=c.getBoundingClientRect(),q=toS(I[sel].p),P=parseFloat(getComputedStyle(c).getPropertyValue('--smoke-pad'))||36;EV.o=[q[0]-r.left+P,q[1]-r.top+P];EV.ts=performance.now();c.classList.add('sp');clearTimeout(EV.spT);EV.spT=setTimeout(()=>c.classList.remove('sp'),520)}}
+if(EV.pop){EV.pop=false;const c=$('cd');if(!calm&&sel>=0){const r=c.getBoundingClientRect(),q=toS(I[sel].p),P=parseFloat(getComputedStyle(c).getPropertyValue('--smoke-pad'))||36;EV.o=[q[0]-r.left+P,q[1]-r.top+P];EV.ts=performance.now();c.classList.add('sp');clearTimeout(EV.spT);EV.spT=setTimeout(()=>c.classList.remove('sp'),200)}}
 CL.style.visibility=lv?'visible':'hidden'};
 addEventListener('resize',size);size();zs=tzs=Math.log(sMin);
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();view(false)});
