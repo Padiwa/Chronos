@@ -33,7 +33,7 @@
 --shadow-text:0 1px 8px oklch(6% .015 258 / .95),0 0 2px oklch(6% .015 258);
 --font-display:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;--font-body:"Figtree",ui-sans-serif,system-ui,sans-serif;--font-list:"Familjen Grotesk",system-ui,sans-serif;
 --radius-card:20px;--radius-part:6px;--radius-pill:999px;--rule-hair:1px;--tracking-display:-.035em;
---dock:112px}
+--dock:112px;--smoke-pad:36px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:130px;overflow-x:clip}
 body{margin:0;background:var(--n);color:var(--w);font:16px/1.5 var(--font-list);overflow-x:clip}
@@ -101,14 +101,22 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #tt i{font-style:normal;color:var(--color-muted);margin-right:var(--space-2xs)}#tt b{font-weight:600;color:var(--color-gold);margin-left:var(--space-2xs)}#tt[hidden]{display:none}
 
 /* fiche de la pièce choisie */
-#cd{position:absolute;left:0;top:0;width:320px;padding:var(--space-md) var(--space-lg) var(--space-lg);border:0;border-radius:var(--radius-card);background:linear-gradient(var(--color-paper-3),var(--color-paper-2));box-shadow:var(--edge-light),var(--shadow-panel);color:var(--color-ink);pointer-events:none;user-select:text;opacity:0;visibility:hidden;transition:opacity var(--dur-short) var(--ease-out),visibility 0s var(--dur-short)}
-#cd.on{opacity:1;visibility:visible;transition:opacity var(--dur-short) var(--ease-out)}
+#cd{position:absolute;left:0;top:0;width:320px;padding:var(--space-md) var(--space-lg) var(--space-lg);border:0;border-radius:var(--radius-card);background:none;color:var(--color-ink);pointer-events:none;user-select:text;visibility:hidden}
+#cd.on,#cd.ev{visibility:visible}
+/* la fiche est posée sur une fumée (canevas .sm, plus large que la fiche pour les volutes) ; le texte apparaît et s'efface en fondu */
+#cd .sm{position:absolute;left:calc(-1 * var(--smoke-pad));top:calc(-1 * var(--smoke-pad));width:calc(100% + 2 * var(--smoke-pad));height:calc(100% + 2 * var(--smoke-pad));pointer-events:none}
+#cd .cx,#cd .cr{position:relative;opacity:0;transition:opacity var(--dur-short) var(--ease-out)}#cd.on .cx,#cd.on .cr{opacity:1}
 #cd .t{display:flex;justify-content:flex-end;align-items:baseline;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}#cd .t span+span{flex:none;font-variant-numeric:tabular-nums}
 #cd .t em{font-style:normal;margin-right:var(--space-xs);padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent)}
 #cd b{display:block;margin-top:var(--space-sm);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent)}#cd b span{margin-left:var(--space-xs);font-weight:500;color:var(--color-muted)}
 #cd h2{margin:var(--space-2xs) 0 var(--space-xs);font:400 1.75rem/1.08 var(--font-display);letter-spacing:-.02em}
 #cd p{font-size:var(--text-md);line-height:1.55;color:var(--color-ink-2)}
 #cd .mo{display:none}
+/* image de la pièce : posée à gauche de la fiche, elle s'évapore vers le texte (canevas masqué par un bruit qui monte) */
+#cd.im{width:560px;min-height:232px;padding-left:calc(240px + var(--space-lg))}
+#cd .ph{display:none}
+#cd .cr{position:absolute;z-index:1;left:var(--space-md);top:var(--space-sm);font:500 var(--text-xs)/1.2 var(--font-body);color:var(--color-ink-2);text-decoration:none;text-shadow:var(--shadow-text);pointer-events:auto}
+#cd .cr:hover{color:var(--color-ink);text-decoration:underline}
 #cl{position:absolute;left:0;top:0;height:1px;background:var(--color-line);transform-origin:0 50%;pointer-events:none;visibility:hidden}
 
 /* dock du bas : barre des époques et commandes */
@@ -138,7 +146,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #lp button[aria-pressed=true]{background:var(--color-accent);color:var(--color-accent-ink)}
 #lp button:active{transform:translateY(1px)}
 #cd{touch-action:none;padding-top:var(--space-lg)}
-#cd::before{content:"";position:absolute;left:50%;top:var(--space-xs);width:36px;height:4px;transform:translateX(-50%);border-radius:2px;background:var(--color-rule-2)}
+#cd::before{content:"";position:absolute;z-index:1;left:50%;top:var(--space-xs);width:36px;height:4px;transform:translateX(-50%);border-radius:2px;background:var(--color-rule-2)}
 #cd:not(.x) .t{display:none}#cd:not(.x) b{margin-top:0}
 #sw{position:absolute;left:50%;bottom:calc(100% + var(--space-xs));transform:translateX(-50%);flex:none;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-part);background:var(--color-veil-2);text-align:center;color:var(--color-ink-2)}#ct #zo{margin-left:auto}
 #v3 .bar{right:92px;top:var(--space-sm);left:var(--space-sm)}body.d3 #tg{top:var(--space-sm)}
@@ -148,12 +156,15 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #hi{bottom:calc(var(--dock) + var(--space-xl))}
 #cd{left:var(--space-sm);right:var(--space-sm);width:auto;top:auto;bottom:calc(var(--dock) + var(--space-xl));padding:var(--space-sm) var(--space-md) var(--space-md);transform:none!important;pointer-events:auto;cursor:pointer}
 #cd h2{font-size:1.4rem}#cd:not(.x) p{display:none}#cd:not(.x) h2{margin-bottom:0}
+#cd.im{width:auto;padding-left:var(--space-md)}#cd .ph{display:none}
+#cd.x.im .ph{display:block;height:150px;margin:calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-xs)}
+#cd .cr{display:none}#cd.x.im .cr{display:block;position:absolute;top:var(--space-md);left:auto;right:var(--space-md)}
 #cd:not(.x) .mo{display:block;margin-top:var(--space-2xs);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent)}
 }
 </style>
 <div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
 <p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. Dès l'apparition de la vie, un fil parallèle suit les espèces ; à partir de l'agriculture, le fil se divise en trois.</p></div>
-<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><div id="tl" aria-hidden="true"></div><p id="hi"><span id="hn"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden></div>
+<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><div id="tl" aria-hidden="true"></div><p id="hi"><span id="hn"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden><canvas class="sm" aria-hidden="true"></canvas><div class="cx"></div></div>
 <button id="sc" type="button"></button><div id="dk"><div id="lp" role="group" aria-label="Fils" hidden></div><div id="rl" aria-hidden="true"></div><div id="ct"><button id="pv" type="button" aria-label="Pièce précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button id="nx" type="button" aria-label="Pièce suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><span id="sw"></span><button id="zo" type="button" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="al" type="button">Tout voir</button><button id="zi" type="button" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div></div>
 <button id="tg" type="button">Liste</button>
 <div id="list">
@@ -726,8 +737,52 @@ for(let i=0;i<n;i++){const o=I[i];if(!o.ok||o.vis)continue;let b=-1,m=1e99;for(c
 // survol à la souris : la pièce s'éclaire et son titre s'affiche, sans changer la sélection
 let hov=-1;const tip=(h,x,y)=>{hov=h;const t=$('tt');if(h<0){t.hidden=true;return}const o=I[h];t.innerHTML=`<i>${o.e[0]}</i> ${o.e[2]}`+(o.cnt?` <b>+ ${o.cnt}</b>`:'');t.hidden=false;
 const w=t.offsetWidth;t.style.transform=`translate(${clamp(x+14,8,W-w-8)|0}px,${clamp(y-38,8,Ht-40)|0}px)`};
-const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${cnt?`<em title="${touch?'Touchez':'Cliquez'} la pièce pour ouvrir la pile">+ ${cnt} ici</em> `:''}${rk[i]+1} / ${n}</span></div><b>${e[0]} <span>${K[e[1]]}</span></b><h2>${e[2]}</h2><p>${e[3]}</p><span class="mo">Lire la suite</span>`;cardF=i};
-const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on');tcl=0;return}$('cd').hidden=false;face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
+// ---------- Images (essai : époque « Premiers bâtisseurs et Antiquité ») ----------
+// W_ : titre de l'événement -> article de Wikipédia en français. L'image de l'article est téléchargée à la sélection,
+// rangée dans IndexedDB (base « frise », magasin « illus ») et réaffichée sans réseau ensuite. Sans réseau ni cache : pas d'image.
+const W_={"Göbekli Tepe": "Göbekli Tepe", "Agriculture": "Révolution néolithique", "Élevage": "Domestication", "Tour de Jéricho": "Tour de Jéricho", "Çatal Höyük": "Çatal Höyük", "Métallurgie du cuivre": "Âge du cuivre", "Cairn de Barnenez": "Cairn de Barnenez", "Alignements de Carnac": "Alignements de Carnac", "La roue": "Roue", "L'écriture": "Écriture cunéiforme", "Le bronze": "Âge du bronze", "Newgrange": "Newgrange", "Unification de l'Égypte": "Palette de Narmer", "Stonehenge": "Stonehenge", "Pyramide de Djéser": "Complexe funéraire de Djéser", "Civilisation de l'Indus": "Mohenjo-daro", "Pyramide de Khéops": "Pyramide de Khéops", "Ziggourat d'Ur": "Ziggurat d'Ur", "Mathématiques babyloniennes": "Plimpton 322", "Code de Hammurabi": "Code de Hammurabi", "Abou Simbel": "Temples d'Abou Simbel", "Écriture chinoise": "Écriture ossécaille", "Âge du fer": "Âge du fer", "Alphabet phénicien": "Alphabet phénicien", "Jeux olympiques": "Jeux olympiques antiques", "Fondation de Rome": "Fondation de Rome", "Persépolis": "Persépolis", "Démocratie à Athènes": "Démocratie athénienne", "Bouddha et Confucius": "Confucius", "Parthénon": "Parthénon", "Hippocrate": "Hippocrate", "Aristote": "Aristote", "Alexandre le Grand": "Alexandre le Grand", "Éléments d'Euclide": "Éléments (Euclide)", "Phare d'Alexandrie": "Phare d'Alexandrie", "Archimède": "Archimède", "Taille de la Terre": "Ératosthène", "Unification de la Chine": "Qin Shi Huang", "Grande Muraille de Chine": "Grande Muraille", "Armée de terre cuite": "Armée de terre cuite", "Machine d'Anticythère": "Machine d'Anticythère", "Empire romain": "Auguste", "Pétra": "Pétra", "Débuts du christianisme": "Christianisme primitif", "Pont du Gard": "Pont du Gard", "Colisée": "Colisée", "Éruption du Vésuve": "Éruption du Vésuve en 79", "Le papier": "Papier", "Panthéon de Rome": "Panthéon (Rome)", "Almageste de Ptolémée": "Almageste", "Pyramide du Soleil": "Pyramide du Soleil", "Édit de Milan": "Édit de Milan", "Chute de Rome": "Chute de l'Empire romain d'Occident"};
+const IL=new Map(),IR=new Map();let idb=null;
+const db=()=>idb||(idb=new Promise(r=>{try{const q=indexedDB.open('frise',1);q.onupgradeneeded=()=>q.result.createObjectStore('illus');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(_){r(null)}}));
+const dget=async k=>{const d=await db();if(!d)return;return new Promise(r=>{try{const q=d.transaction('illus').objectStore('illus').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(_){r()}})};
+const dput=async(k,v)=>{const d=await db();if(d)try{d.transaction('illus','readwrite').objectStore('illus').put(v,k)}catch(_){}};
+const illus=t=>{const a=W_[t];if(!a)return Promise.resolve(null);if(!IL.has(a))IL.set(a,(async()=>{let v=await dget(a);
+if(!v||v.none&&Date.now()-v.at>6048e5){try{const r=await fetch('https://fr.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a.replace(/ /g,'_')));if(!r.ok)throw 0;
+const j=await r.json(),th=j.thumbnail&&j.thumbnail.source;if(!th)v={none:1,at:Date.now()};else{let b=null;for(const u of[th.replace(/\/\d+px-/,'/500px-'),th]){try{const q=await fetch(u);if(q.ok){b=await q.blob();break}}catch(_){}}
+if(!b)throw 0;const o=(j.originalimage||j.thumbnail).source.split('?')[0];v={b,f:decodeURIComponent(o.slice(o.lastIndexOf('/')+1)),at:Date.now()}}dput(a,v)}catch(_){IL.delete(a);return null}}
+if(v.none)return null;try{v.bm=await createImageBitmap(v.b)}catch(_){return null}
+const k=document.createElement('canvas');k.width=k.height=8;const x=k.getContext('2d');x.drawImage(v.bm,0,0,8,8);const d=x.getImageData(0,0,8,8).data;v.bl=document.createElement('canvas');{const g=v.bl.getContext('2d'),f='filter'in g,bw=f?96:32;v.bl.width=bw;v.bl.height=Math.max(2,Math.round(bw*v.bm.height/v.bm.width));if(f)g.filter='blur(3px)';g.drawImage(v.bm,0,0,v.bl.width,v.bl.height)}v.pal=[];for(let i=0;i<64;i++)v.pal.push(`rgb(${d[i*4]},${d[i*4+1]},${d[i*4+2]})`);
+IR.set(a,v);return v})());return IL.get(a)};
+// fumée : la fiche entière (fond et image) est un masque basse résolution, rectangle arrondi aux bords rongés par un bruit qui monte.
+// EV.st : 'in' (la fumée se forme), 'on', 'out' (elle s'évapore en montant, quand la fiche s'efface), 'off'. L'image reste nette, un peu transparente.
+const NZ=(()=>{const p=new Uint8Array(512);for(let i=0;i<256;i++)p[i]=i;for(let i=255;i>0;i--){const j=Math.random()*(i+1)|0,t=p[i];p[i]=p[j];p[j]=t}for(let i=0;i<256;i++)p[i+256]=p[i];
+const g=(x,y)=>p[(p[x&255]+y)&255]/255,sm=t=>t*t*(3-2*t);return(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=sm(x-xi),yf=sm(y-yi),a=g(xi,yi),b=g(xi+1,yi),c=g(xi,yi+1),d=g(xi+1,yi+1);return a+(b-a)*xf+(c-a)*yf+(a-b-c+d)*xf*yf}})();
+const fbm=(x,y)=>NZ(x,y)*.55+NZ(x*2.1+7,y*2.1)*.3+NZ(x*4.3+3,y*4.3)*.15;
+const GW=80,MA={},MB={},OA=document.createElement('canvas'),OB=document.createElement('canvas'),sst=q=>q<=0?0:q>=1?1:q*q*(3-2*q);
+const rr=(px,py,x0,y0,x1,y1,ra)=>{const dx=Math.abs(px-(x0+x1)/2)-((x1-x0)/2-ra),dy=Math.abs(py-(y0+y1)/2)-((y1-y0)/2-ra);return Math.hypot(Math.max(dx,0),Math.max(dy,0))+Math.min(Math.max(dx,dy),0)-ra};
+const EV={c:null,v:null,st:'off',ts:0,raf:0,col:null};
+const evGo=()=>{if(!EV.raf)EV.raf=requestAnimationFrame(evf)};
+const evf=()=>{EV.raf=0;const now=performance.now(),cd=$('cd'),c=EV.c||(EV.c=cd.querySelector('.sm'));if(EV.st==='off'||cd.hidden)return;
+const P=parseFloat(getComputedStyle(cd).getPropertyValue('--smoke-pad'))||36,w=cd.offsetWidth+2*P,h=cd.offsetHeight+2*P,r=Math.min(devicePixelRatio||1,1.5),cw=Math.round(w*r),ch=Math.round(h*r);
+if(!EV.col){const g=getComputedStyle(document.documentElement);EV.col=[g.getPropertyValue('--color-paper-3').trim(),g.getPropertyValue('--color-paper-2').trim()]}
+if(c.width!==cw||c.height!==ch){c.width=OA.width=OB.width=cw;c.height=OA.height=OB.height=ch}
+const GH=Math.max(16,Math.min(90,Math.round(GW*h/w)));for(const M of[MA,MB])if(M.h!==GH){M.c=document.createElement('canvas');M.c.width=GW;M.c.height=GH;M.x=M.c.getContext('2d');M.d=M.x.createImageData(GW,GH);M.h=GH}
+const el=now-EV.ts,t=calm?0:now/1000;let K=6,up=0;
+if(EV.st==='in'){const k=calm?1:sst(el/650);K=-70+76*k;if(k>=1)EV.st='on'}
+else if(EV.st==='out'){const k=calm?1:sst(el/800);K=6-110*k;up=46*k;if(k>=1){EV.st='off';cd.classList.remove('ev');c.getContext('2d').clearRect(0,0,cw,ch);return}}
+// rectangle de l'image : à gauche sur ordinateur, bande du haut (repère .ph) dans le tiroir du téléphone
+let im=null;if(EV.v){if(!phone)im=[P,P,P+300,h-P];else{const q=cd.querySelector('.ph');if(q&&q.offsetHeight){const a=q.getBoundingClientRect(),b=cd.getBoundingClientRect();im=[a.left-b.left+P,a.top-b.top+P,a.right-b.left+P,a.bottom-b.top+P]}}}
+const A=MA.d.data,B=MB.d.data,sx=w/GW,sy=h/GH;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const px=(i+.5)*sx,py=(j+.5)*sy,o=(j*GW+i)*4,qy=py+up+t*14,
+n=fbm(px/62,qy/62),d=rr(px,py,P,P,w-P,h-P,20);A[o+3]=255*sst((-d+(n-.5)*56+K)/38)*(.86+.14*fbm(px/120+5,qy/120));
+if(im){const di=rr(px,py,im[0],im[1],im[2],im[3],16),fd=phone?1-sst((py-(im[3]-70))/70):1-sst((px-(im[2]-110))/110);B[o+3]=255*sst((-di+(n-.5)*26+K*.6)/14)*fd}else B[o+3]=0}
+MA.x.putImageData(MA.d,0,0);MB.x.putImageData(MB.d,0,0);
+const x=c.getContext('2d'),a=OA.getContext('2d'),q=OB.getContext('2d');for(const g of[a,q,x]){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,cw,ch);g.imageSmoothingEnabled=true}
+const gr=q.createLinearGradient(0,0,0,ch);gr.addColorStop(0,EV.col[0]);gr.addColorStop(1,EV.col[1]);q.fillStyle=gr;q.fillRect(0,0,cw,ch);q.globalCompositeOperation='destination-in';q.drawImage(MA.c,0,0,cw,ch);
+x.globalAlpha=.93;x.drawImage(OB,0,0);
+if(im){const b=EV.v.bm,iw0=(im[2]-im[0])*r,ih0=(im[3]-im[1])*r,s=Math.max(iw0/b.width,ih0/b.height),iw=b.width*s,ih=b.height*s;a.drawImage(b,im[0]*r+(iw0-iw)/2,im[1]*r-up*r+(ih0-ih)/2,iw,ih);a.globalCompositeOperation='destination-in';a.drawImage(MB.c,0,0,cw,ch);x.globalAlpha=.8;x.drawImage(OA,0,0)}
+x.globalAlpha=1;evGo()};
+const phIn=v=>{const c=$('cd');c.classList.add('im');c.querySelector('.cx').insertAdjacentHTML('afterbegin','<i class="ph"></i>');c.querySelector('.sm').insertAdjacentHTML('afterend',`<a class="cr" href="https://fr.wikipedia.org/wiki/Fichier:${encodeURIComponent(v.f)}" target="_blank" rel="noopener">Image : Wikipédia</a>`);EV.v=v;evGo()};
+const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;const c=$('cd');c.classList.remove('im');EV.v=null;c.querySelector('.cr')?.remove();c.querySelector('.cx').innerHTML=`<div class="t"><span>${cnt?`<em title="${touch?'Touchez':'Cliquez'} la pièce pour ouvrir la pile">+ ${cnt} ici</em> `:''}${rk[i]+1} / ${n}</span></div><b>${e[0]} <span>${K[e[1]]}</span></b><h2>${e[2]}</h2><p>${e[3]}</p><span class="mo">Lire la suite</span>`;cardF=i;const a=W_[e[2]];if(!a)return;const v=IR.get(a);if(v)phIn(v);else illus(e[2]).then(v=>{if(v&&cardF===i&&sel===i)phIn(v)})};
+const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on','ev');EV.st='off';tcl=0;return}$('cd').hidden=false;illus(I[i].e[2]);face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
 const hush=()=>{FZ=null;if(!seen){seen=true;$('hn').hidden=true}};
 // vol vers (u1 : temps déformé, z1 : log de l'échelle) le long du chemin « optimal » de van Wijk & Nuij (2003) :
 // pour aller loin, on dézoome puis on rezoome, au lieu de faire défiler la scène à toute vitesse. VW = largeur visible (unités 3D)
@@ -943,7 +998,7 @@ S.fog.color.copy(SKY.h).multiplyScalar(.7);S.fog.near=cdR*(2.4+3*far);S.fog.far=
 // Contenu et position changent pendant qu'elle est invisible : pas de saut ni de long trait vers une pièce qui défile.
 let lv=false;{let ok=sel>=0&&!FZ&&!P3.size&&!rail.on&&Math.abs(vel)<.05&&Math.abs(ttc-tc)*s<.4&&Math.abs(tzs-zs)<.08&&hero.visible;
 if(ok){const q=toS(I[sel].p);ok=q[2]<1&&q[0]>0&&q[0]<W&&q[1]>60&&q[1]<Ht-DKH+12}stT=ok?stT||now:0;const on=ok&&now-stT>140;
-if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();$('cd').classList.toggle('on',on);if(!on)CR=null}
+if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();{const c=$('cd'),was=c.classList.contains('on');if(on!==was){if(on){c.classList.remove('ev');EV.st='in'}else{c.classList.add('ev');EV.st=EV.st==='off'?'off':'out';if(EV.st==='off')c.classList.remove('ev')}EV.ts=performance.now();evGo()}c.classList.toggle('on',on)}if(!on)CR=null}
 if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),p=toS(I[sel].p),e=toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc*I[sel].mj)),z=Math.abs(e[1]-p[1])+18,w=c.offsetWidth||320,h=c.offsetHeight;let l=W-w-24,rt=true;if(l<p[0]+z){l=p[0]-z-w;rt=false}l=clamp(l,12,W-w-12);
 const t=clamp(p[1]-h/2,118,Math.max(118,Ht-h-118));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6];
 const x1=rt?p[0]+z-10:p[0]-z+10,x2=rt?l:l+w,y2=clamp(p[1],t+20,t+h-20),dx=x2-x1,dy=y2-p[1];if(rt?dx>24:dx<-24){lv=true;CL.style.width=Math.hypot(dx,dy)+'px';CL.style.transform=`translate(${x1|0}px,${p[1]|0}px) rotate(${Math.atan2(dy,dx)}rad)`}}
