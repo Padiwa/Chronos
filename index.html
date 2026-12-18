@@ -630,7 +630,7 @@ let FZ=null,VW=30;const flyTo=(u1,z1)=>{FZ=null;const u0=tc,w0=VW/Math.exp(zs),w
 if(d<1e-6*Math.max(w0,w1)){const k=w1<w0?-1:1;S=Math.abs(Math.log(w1/w0))/Rh;uf=()=>u0;wf=v=>w0*Math.exp(k*Rh*v)}
 else{const b=(wi,g)=>(w1*w1-w0*w0+g*R2*R2*d*d)/(2*wi*R2*d),r0=-Math.asinh(b(w0,1)),r1=-Math.asinh(b(w1,-1)),sg=Math.sign(u1-u0),c0=Math.cosh(r0),s0=Math.sinh(r0);
 S=(r1-r0)/Rh;uf=v=>u0+sg*(w0/R2)*(c0*Math.tanh(Rh*v+r0)-s0);wf=v=>w0*c0/Math.cosh(Rh*v+r0)}
-if(calm||!(S>.05)||!isFinite(S)){ttc=u1;tzs=z1;return}FZ={t:0,dur:clamp(.3+S*.35,.4,2.4),S,uf,wf,u1,z1}};
+if(calm||!(S>.05)||!isFinite(S)){ttc=u1;tzs=z1;return}FZ={t0:performance.now(),t:0,dur:clamp(.3+S*.35,.4,2.4),S,uf,wf,u1,z1}};
 const nearAny=t=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].ok){const d=Math.abs(I[i].ya-t);if(d<m){m=d;b=i}}return b};
 const nearVis=()=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].vis){const d=Math.abs(I[i].wx)+(sel>=0&&!same(I[i],I[sel])?3:0);if(d<m){m=d;b=i}}return b};
 // rail : on avance de pièce en pièce ; entre deux pièces, l'échelle s'adapte pour que le fil défile à vitesse constante à l'écran
@@ -655,7 +655,8 @@ const startRail=()=>{const m=RL.length;if(!m)return false;if(rail.on)return true
 const p=ix!=null&&Math.abs(I[sel].ya-tc)*Math.exp(zs)<1?ix:locate(tc),k=Math.min(Math.floor(p),m-2);
 rail.p=p;rail.v=0;rail.t=null;rail.on=true;zoff=far>.5||k<0?0:tzs-prof(k,p-k);return true};
 // aller à une pièce : l'échelle s'ajuste pour que ses voisines soient à quelques pièces de distance
-const fly=i=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;vel=0;const k=IX.get(i);flyTo(I[i].ya,clamp(k!=null?RS[k]:0,Math.log(sMin),Math.log(SMAX)));fl=true;pick(i)};
+// fly(i, près) : vol jusqu'à la pièce i ; avec près, on ne dézoome pas si l'on est déjà plus proche que nécessaire
+const fly=(i,near)=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;vel=0;const k=IX.get(i);let z=clamp(k!=null?RS[k]:0,Math.log(sMin),Math.log(SMAX));if(near)z=Math.max(z,tzs);flyTo(I[i].ya,z);fl=true;pick(i)};
 // changer de fil (↑ ↓) ou avancer dans le même fil (Maj + ← →)
 // le fil visé doit exister à cette date : trois fils après l'agriculture, fil « Espèces » entre la première et la dernière espèce
 const has=(l,sp,ya)=>l===0?!sp:sp?ya<=SPA&&ya>=SPB:ya<=FT;
@@ -691,7 +692,7 @@ moved+=Math.hypot(dx,dy);if(moved>6){hush();const t=performance.now();if(tcl)dra
 const up=e=>{const was=P3.delete(e.pointerId);if(!P3.size)cv.classList.remove('g');if(!was||e.type==='pointercancel')return;
 if(moved<=6){const lb=LB.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
 const h=hit(e.clientX,e.clientY,touch?34:14);
-if(h<0){if(tcl)tcl=0;else if(far>.9)pick(-1)}else if(tcl&&h===sel)tcl=0;else if(I[h].cnt&&h===sel||I[h].cnt>3)open(h);else if(h!==sel||Math.abs(I[h].wx)>1.5){hush();pick(h);ttc=I[h].ya;anc=null;rail.on=false}else{hush();tcl=1;rail.on=false;ttc=I[h].ya;anc=null}}
+if(h<0){if(tcl)tcl=0;else if(far>.9)pick(-1)}else if(tcl&&h===sel)tcl=0;else if(I[h].cnt&&h===sel)open(h);else if(h!==sel||Math.abs(I[h].wx)>1.5){tcl=0;fly(h,true)}else{hush();tcl=1;rail.on=false;ttc=I[h].ya;anc=null}}
 else if(performance.now()-lt>60){rail.v=0;vel=0}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // molette : avancer dans le temps (vers le bas = vers aujourd'hui) : un cran de souris = une pièce, pavé tactile = défilement continu
@@ -734,7 +735,8 @@ if(rail.t!=null){rail.p+=(rail.t-rail.p)*(calm?1:1-Math.exp(-dt*10));if(Math.abs
 if(!P3.size&&!rail.on){if(Math.abs(vel)>.002){tc=ttc=clampT(tc-vel/Math.exp(zs),Math.exp(zs));vel*=Math.exp(-dt*4);if(touch&&!tcl)pick(nearVis())}
 else if(snap&&Math.abs(ttc-tc)*Math.exp(zs)<.05){snap=0;vel=0;const i=nearVis();if(i>=0&&Math.abs(I[i].wx)<5){ttc=I[i].ya;pick(i)}}}
 {const k=rail.on?rail.p:sel>=0?IX.get(sel):locate(tc);if(k!=null&&RL.length>1)RT_().style.left=(k/(RL.length-1)*100).toFixed(2)+'%'}
-if(FZ){FZ.t+=dt;const v=ss(FZ.t/FZ.dur)*FZ.S;if(FZ.t>=FZ.dur){tc=ttc=FZ.u1;zs=tzs=FZ.z1;FZ=null}else{tc=ttc=FZ.uf(v);zs=tzs=Math.max(Math.log(sMin)-ZO,Math.log(VW/FZ.wf(v)))}}
+if(FZ){FZ.t=(performance.now()-FZ.t0)/1e3;// horloge réelle : même durée sur un appareil lent
+const v=ss(FZ.t/FZ.dur)*FZ.S;if(FZ.t>=FZ.dur){tc=ttc=FZ.u1;zs=tzs=FZ.z1;FZ=null}else{tc=ttc=FZ.uf(v);zs=tzs=Math.max(Math.log(sMin)-ZO,Math.log(VW/FZ.wf(v)))}}
 zs+=(tzs-zs)*ez;if(Math.abs(tzs-zs)<2e-4){zs=tzs;fl=false}cl+=(tcl-cl)*ez;
 const sR=Math.exp(zs),s=Math.max(sR,sMin);cdB=clamp(D0*sMin/sR,cdN,D0*2);far=ss((Math.min(cdB,D0)-cdN)/(D0-cdN));
 const clS=sel>=0?ss(cl):0;cdR=cdB+(minD-cdB)*clS;
