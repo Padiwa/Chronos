@@ -1,14 +1,15 @@
 # Frise « Du Big Bang à nous »
 
-Frise chronologique en français, du Big Bang à 2026 : 382 événements et espèces fossiles. Une page HTML autonome, sans étape de build.
+Frise chronologique en français, du Big Bang à 2026 : 382 événements et espèces fossiles. Une page HTML sans étape de build ; les données sont dans `evenements.json`.
 
 ## Fichiers
 
-- `index.html` : toute la page (CSS, données, vue liste, vue 3D).
+- `index.html` : toute la page (CSS, vue liste, vue 3D).
+- `evenements.json` : les données, lues au démarrage par `fetch` : `epoques` (les 10 époques `{n, p, x, b, c, s, e}`), `especes` (titres du fil « Espèces », lus dans `SP`), `wikipedia` (titre → article, lu dans `W_`). Un événement par ligne pour faciliter l'édition.
 - `three.min.js` : three.js **r128**, chargé localement (`<script src="three.min.js">`). Ne pas passer à une version modulaire sans adapter le code (il utilise le global `THREE`, `outputEncoding`, `sRGBEncoding`, `convertSRGBToLinear`).
-- `test_captures.py` : captures Playwright en formats ordinateur et téléphone.
+- `test_captures.py` : captures Playwright en formats ordinateur et téléphone (lance son propre serveur local).
 
-Ouvrir `index.html` directement dans un navigateur suffit. Les polices viennent de Google Fonts, avec repli système hors ligne : Familjen Grotesk pour la vue liste, Instrument Sans (titres) et Figtree (texte) pour l'interface 3D.
+Le navigateur refuse de lire `evenements.json` depuis `file://` : servir le dossier (`python -m http.server`, puis http://localhost:8000) ou publier sur GitHub Pages. En cas d'échec, la vue liste s'ouvre avec un message (`#nd`) qui l'explique. Les polices viennent de Google Fonts, avec repli système hors ligne : Familjen Grotesk pour la vue liste, Instrument Sans (titres) et Figtree (texte) pour l'interface 3D.
 
 ## Interface 3D (refonte Hallmark, thème Ribbon de nuit)
 
@@ -24,9 +25,9 @@ Ouvrir `index.html` directement dans un navigateur suffit. Les polices viennent 
 
 1. **En-tête + vue liste** (`#list`) : héros avec spirale SVG à l'échelle, bandeau « en une année », sections d'époque générées en JS.
 2. **Vue 3D** (`#v3`, affichée par défaut via `body.d3`) : canvas WebGL + surcouches HTML (étiquettes d'époque `#eras`, fils `#lanes`, pastilles de piles `#bd`, fiche `#cd` et son trait `#cl`, époque en cours `#ep`, barre des époques `#rl`, bouton d'échelle `#sc`, commandes `#ct`). Le bouton `#tg` bascule entre les deux vues.
-3. **Script unique** en fin de page, dans un bloc `{ }` :
+3. **Script unique** en fin de page, dans une fonction `go(D)` appelée une fois `evenements.json` chargé (`D`) :
    - `K` : catégories (`U` Univers et Terre, `V` Vivant, `H` Humanité, `T` Histoire, `S` Science, `C` Construction).
-   - `E` : les 10 époques `{n, p, x, b, c, s, e}` (nom, période, accroche, fond, texte, SVG d'illustration, événements). Chaque événement : `[date affichée, catégorie, titre, texte, majeur?]`.
+   - `E` (= `D.epoques`) : les 10 époques `{n, p, x, b, c, s, e}` (nom, période, accroche, fond, texte, SVG d'illustration, événements). Chaque événement : `[date affichée, catégorie, titre, texte, majeur?]`.
    - Filtres et recherche (communs aux deux vues, via `on3`).
    - `// ---------- Vue 3D ----------` : tout le moteur 3D dans `start()`.
 

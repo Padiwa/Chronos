@@ -6,12 +6,22 @@ Usage :
 
 Les images vont dans ./captures/. Les erreurs JavaScript sont affichées.
 Le rendu passe par SwiftShader (WebGL logiciel) : c'est lent mais ça marche sans GPU.
+La page lit evenements.json : elle est servie par un petit serveur local lancé ici.
 """
+import functools
+import http.server
+import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ICI = Path(__file__).parent
-PAGE = (ICI / "index.html").as_uri()
+SERVEUR = http.server.ThreadingHTTPServer(
+    ("127.0.0.1", 0),
+    functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ICI)),
+)
+SERVEUR.RequestHandlerClass.log_message = lambda *a: None
+threading.Thread(target=SERVEUR.serve_forever, daemon=True).start()
+PAGE = f"http://127.0.0.1:{SERVEUR.server_address[1]}/index.html"
 SORTIE = ICI / "captures"
 SORTIE.mkdir(exist_ok=True)
 
