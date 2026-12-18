@@ -8,7 +8,15 @@ Frise chronologique en français, du Big Bang à 2026 : 346 événements et esp�
 - `three.min.js` : three.js **r128**, chargé localement (`<script src="three.min.js">`). Ne pas passer à une version modulaire sans adapter le code (il utilise le global `THREE`, `outputEncoding`, `sRGBEncoding`, `convertSRGBToLinear`).
 - `test_captures.py` : captures Playwright en formats ordinateur et téléphone.
 
-Ouvrir `index.html` directement dans un navigateur suffit. La police vient de Google Fonts (Familjen Grotesk), avec repli système hors ligne.
+Ouvrir `index.html` directement dans un navigateur suffit. Les polices viennent de Google Fonts, avec repli système hors ligne : Familjen Grotesk pour la vue liste, Instrument Sans (titres) et Figtree (texte) pour l'interface 3D.
+
+## Interface 3D (refonte Hallmark, thème Ribbon de nuit)
+
+- Le tampon Hallmark ouvre le premier `<style>` : thème, critique, dérogations. Le garder à jour.
+- Toute couleur, police et marge passe par un jeton de `:root` (`--color-*`, `--font-*`, `--space-*`, `--radius-*`, `--metal-*`, `--shadow-*`). Les jetons `--n`, `--w`, `--a` et `--l-*` servent à la vue liste, qui n'a pas été refaite. Les couleurs de données (catégories, époques, fils) restent dans le script (`KK`, `KC`, `LC`).
+- Nuit bleu-noir, encre crème, un seul accent ambre (`--color-accent`) : filtre actif, repère de la barre, date de la fiche, anneau de focus.
+- En haut : une pilule flottante floutée (filtres + recherche), puis `#sc` (échelle) et `#tg` (Liste), pièces « usinées ». En bas : le dock `#dk` (barre des époques `#rl`, puis `#ct` : ‹ ›, étendue visible `#sw`, − Tout voir +). Hauteur du dock : `--dock` ; les seuils du script (`Ht-120`, `Ht-130`) en dépendent.
+- Vérifier avec `node ~/.claude/skills/hallmark/scripts/sloplint.mjs index.html --genre atmospheric --scope app` : 0 FAIL attendu.
 
 ## Organisation de `index.html`
 
