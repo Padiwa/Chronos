@@ -1,0 +1,41 @@
+# Frise « Du Big Bang à nous »
+
+Frise chronologique en français, du Big Bang à 2026 : 346 événements et espèces fossiles. Une page HTML autonome, sans étape de build.
+
+## Fichiers
+
+- `index.html` : toute la page (CSS, données, vue liste, vue 3D).
+- `three.min.js` : three.js **r128**, chargé localement (`<script src="three.min.js">`). Ne pas passer à une version modulaire sans adapter le code (il utilise le global `THREE`, `outputEncoding`, `sRGBEncoding`, `convertSRGBToLinear`).
+- `test_captures.py` : captures Playwright en formats ordinateur et téléphone.
+
+Ouvrir `index.html` directement dans un navigateur suffit. La police vient de Google Fonts (Familjen Grotesk), avec repli système hors ligne.
+
+## Organisation de `index.html`
+
+1. **En-tête + vue liste** (`#list`) : héros avec spirale SVG à l'échelle, bandeau « en une année », sections d'époque générées en JS.
+2. **Vue 3D** (`#v3`, affichée par défaut via `body.d3`) : canvas WebGL + surcouches HTML (étiquettes d'époque `#eras`, fils `#lanes`, pastilles de piles `#bd`, fiche `#cd`, barre des époques `#rl`, bouton d'échelle `#sc`, commandes `#ct`). Le bouton `#tg` bascule entre les deux vues.
+3. **Script unique** en fin de page, dans un bloc `{ }` :
+   - `K` : catégories (`U` Univers et Terre, `V` Vivant, `H` Humanité, `T` Histoire, `S` Science, `C` Construction).
+   - `E` : les 10 époques `{n, p, x, b, c, s, e}` (nom, période, accroche, fond, texte, SVG d'illustration, événements). Chaque événement : `[date affichée, catégorie, titre, texte, majeur?]`.
+   - Filtres et recherche (communs aux deux vues, via `on3`).
+   - `// ---------- Vue 3D ----------` : tout le moteur 3D dans `start()`.
+
+## Vue 3D : principes
+
+- **Dates** : `yr()` convertit la date affichée en années avant 2026 (`Md d'années`, `M d'années`, `ans`, `av. J.-C.`, `+ 3 minutes` après le Big Bang…). Toute nouvelle forme de date doit y être gérée.
+- **Échelle du temps** : `WF` / `WI` (déformation de Box-Cox autour de `Y0 = 500` ans). `MODES` : atténuée (p = 0,25, défaut), logarithmique (p = 0), réelle (p = 1). Près d'aujourd'hui, 1 an = 1 unité. `o.yr` = années réelles, `o.ya` = coordonnée déformée. Choix mémorisé dans `localStorage` (`frise-echelle`).
+- **Trois fils** : à partir de l'époque `FK = 5` (agriculture), Histoire / Sciences / Constructions sont décalés de `LY` sur l'axe Y.
+- **Piles** : `cluster()` regroupe les pièces trop proches à l'échelle courante (`GAP`), en gardant visibles d'abord les événements majeurs et la pièce sélectionnée.
+- **Navigation** : glisser = déplacement libre avec élan, puis aimantation sur la pièce la plus proche ; molette / pincement = zoom ancré sous le curseur ; ‹ › et flèches = pièce par pièce via le « rail » (`build`, `prof`, `applyRail`), qui ajuste l'échelle pendant le trajet ; barre `#rl` = saut direct ; second toucher = gros plan (`tcl`), où glisser passe d'une pièce à l'autre.
+- **Bornes du zoom** : `sMin` (vue complète, calculé dans `size()`), `ZO` (recul supplémentaire au-delà), `SMAX` (unités par an au zoom maximal).
+- **Téléphone en portrait** (`vr`) : le fil devient vertical (caméra tournée de 90°).
+- **Rendu** : pièces en `InstancedMesh` (tranche métal + face texturée par un atlas canvas), une pièce « héros » pour la face nette de la pièce sélectionnée. La résolution baisse toute seule si l'appareil est lent. Si le contexte WebGL est perdu ou absent, retour automatique à la vue liste.
+- `dbg()` (global) renvoie l'état courant pour les tests.
+
+## Vérifier un changement
+
+```
+python test_captures.py
+```
+
+puis regarder `captures/`. Aucune erreur JS ne doit s'afficher.

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Du Big Bang à nous</title>
+<meta name="claude:search" content="Frise chronologique 3D en français, du Big Bang à 2026, à l\'échelle réelle du temps. Sur fond noir, plus de 300 événements et espèces fossiles sont des pièces enfilées sur un fil ; les pièces trop proches s\'empilent et se séparent quand on zoome, des milliards d\'années jusqu\'à l\'année. À l\'échelle humaine, le fil se divise en trois : histoire, sciences, constructions. Filtres, recherche et vue en liste.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--n:#17102e;--w:#fff6ea;--a:#ff6b3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--n);color:var(--w);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.05;text-wrap:balance}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="d3">
+<style>
+body.d3{overflow:hidden}body.d3 #list{display:none}body:not(.d3) #v3{display:none}
+#v3{position:fixed;inset:0;touch-action:none;background:#000;overflow:hidden;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}#cv.g{cursor:grabbing}#cv.p{cursor:pointer}
+#v3 .bar{position:absolute;inset:0 0 auto;background:none;padding-right:112px}#v3 .fl button{background:#0b0818cc}#v3 .fl button[aria-pressed=true]{background:#fff6ea}
+#v3 #q{background:#0b0818cc;border:2px solid #fff6ea66;max-width:280px}@media(max-width:899px){#v3 #q{display:none}}
+#tg{position:fixed;z-index:9;top:13px;right:max(16px,env(safe-area-inset-right,0px));min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#ff6b3d;color:#230a02;font:inherit;font-weight:700;cursor:pointer}
+body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
+#ti{position:absolute;left:max(16px,4vw);top:78px;pointer-events:none;transition:opacity .3s}#ti h1{font-size:clamp(30px,4.5vw,46px)}#hi span{display:block}#sc{position:absolute;top:66px;right:max(16px,env(safe-area-inset-right,0px));min-height:44px;padding:0 14px;border-radius:22px;border:2px solid #fff6ea66;background:#000c;color:#fff6ea;font:inherit;font-size:14px;font-weight:700;cursor:pointer}#rl{position:absolute;left:50%;bottom:70px;width:min(560px,100% - 32px);transform:translateX(-50%);height:40px;display:flex;align-items:center;touch-action:none;cursor:pointer}#rl i{height:10px;min-width:0;pointer-events:none}#rl i:first-child{border-radius:5px 0 0 5px}#rl i:nth-last-child(2){border-radius:0 5px 5px 0}#rl b{position:absolute;top:7px;left:0;width:6px;height:26px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #000;pointer-events:none}#bd span{position:absolute;left:0;top:0;font-size:13px;font-weight:700;line-height:20px;padding:0 7px;border-radius:10px;background:#fff6ea;color:#17102e;white-space:nowrap;pointer-events:none;visibility:hidden}#cd .m{margin-top:8px;font-size:14px;font-weight:700}#lanes span{position:absolute;left:0;top:0;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;visibility:hidden;text-shadow:0 0 6px #05040c,0 0 3px #05040c}#ti p{max-width:40ch;margin-top:6px}@media(max-width:699px){#ti{display:none}}
+#eras button{position:absolute;left:0;top:0;border:0;background:none;color:var(--k);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;padding:12px 6px;text-shadow:0 0 6px #05040c,0 0 3px #05040c}
+#cd{position:absolute;left:0;top:0;width:330px;padding:16px 18px;border-radius:14px;background:#fff6ea;color:#17102e;pointer-events:none;user-select:text}
+#cd .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}#cd .t span+span{flex:none}
+#cd b{display:block;font-size:16px;margin-top:6px;color:#a82d09}#cd h2{font-size:25px;margin:1px 0 6px}
+#ct{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:8px}
+#ct button{min-width:48px;height:48px;border-radius:24px;border:2px solid #fff6ea66;background:#0b0818dd;color:#fff6ea;font:inherit;font-weight:700;font-size:20px;cursor:pointer;padding:0 14px}#ct #al{font-size:16px}
+#hi{position:absolute;left:16px;right:16px;bottom:114px;text-align:center;pointer-events:none;text-shadow:0 0 6px #05040c}
+@media(max-width:699px){#cd{left:12px;right:12px;width:auto;top:auto;bottom:114px;padding:13px 16px;transform:none!important}#cd h2{font-size:22px}}
+@media(max-height:520px){#ti p{display:none}}
+</style>
+<div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
+<div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. À partir de l'agriculture, le fil se divise en trois.</p></div>
+<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span></div><div id="bd"></div><p id="hi"><span id="hn"></span><span id="sw"></span></p><div id="cd" aria-live="polite" hidden></div>
+<div id="rl" aria-hidden="true"></div><button id="sc"></button><div id="ct"><button id="pv" aria-label="Pièce précédente">‹</button><button id="zo" aria-label="Dézoomer">−</button><button id="al">Tout voir</button><button id="zi" aria-label="Zoomer">+</button><button id="nx" aria-label="Pièce suivante">›</button></div></div>
+<button id="tg">Liste</button>
+<div id="list">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:28px}
+h1{font-size:clamp(36px,6vw,52px)}.hero p{margin-top:14px;max-width:44ch;font-size:17px}
+#sp{width:100%;max-width:540px;display:block;margin:auto}
+#sp text{fill:var(--w);font-size:15px;font-weight:700;paint-order:stroke;stroke:var(--n);stroke-width:5px;stroke-linejoin:round}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:22px 12px}#sp{max-width:370px}}
+</style>
+<header class="in hero"><div><h1>Du Big Bang à nous</h1>
+<p>13,8 milliards d'années en une frise : la naissance de l'Univers, l'apparition des espèces jusqu'à l'homme, puis nos grandes découvertes et nos monuments.</p>
+<p>La spirale est à l'échelle. L'histoire d'<i>Homo sapiens</i> n'en occupe que 0,002 % : trop peu pour être dessinée.</p></div>
+<svg id="sp" viewBox="0 0 420 400" role="img" aria-label="Spirale du temps à l'échelle, du Big Bang au centre à aujourd'hui à l'extérieur"></svg></header>
+<style>
+.yr{background:#fff6ea;color:#17102e;padding-block:30px}.yr h2{font-size:clamp(26px,4vw,34px)}
+.yr ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+@media(min-width:760px){.yr ol{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1000px){.yr ol{grid-template-columns:repeat(7,minmax(0,1fr))}}.yr b{display:block;font-size:20px;line-height:1.2;color:#b8330d}
+</style>
+<section class="yr"><div class="in"><h2>Et si tout tenait en une seule année ?</h2><ol>
+<li><b>1er janvier, 0 h</b>Big Bang</li><li><b>2 septembre</b>Formation de la Terre</li><li><b>Mi-septembre</b>Premières traces de vie</li><li><b>25 décembre</b>Premiers dinosaures</li><li><b>30 décembre</b>Leur extinction</li><li><b>31 déc., 23 h 48</b><i>Homo sapiens</i></li><li><b>12 s avant minuit</b>Invention de l'écriture</li></ol></div></section>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:#17102e;padding-block:10px}
+.fl{display:flex;gap:8px;overflow-x:auto;padding:3px;scrollbar-width:none}
+.fl button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:2px solid #fff6ea66;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.fl button[aria-pressed=true]{background:#fff6ea;color:#17102e;border-color:#fff6ea}
+#q{width:100%;min-height:44px;margin-top:8px;padding:0 14px;border-radius:10px;border:0;background:#33294f;color:#fff6ea;font:inherit}#q::placeholder{color:#d5cbe6}
+@media(min-width:900px){.bar .in{display:flex;gap:16px}#q{margin:3px 0 0;flex:1}}
+.era{padding-block:40px;background:var(--b);color:var(--c)}
+.era>.in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px 48px}
+.hd h2{font-size:clamp(32px,5vw,46px)}.hd p{margin-top:8px;font-weight:700}.hd .x{font-weight:500;max-width:44ch}
+.hd svg{width:100%;max-width:360px;display:block;margin-top:16px;fill:currentColor;opacity:.9}
+@media(min-width:800px){.hd>div{position:sticky;top:90px}}
+.ev{list-style:none;margin:0;padding:0;position:relative}
+.ev::before{content:"";position:absolute;left:8px;top:8px;bottom:0;width:2px;background:currentColor;opacity:.4}
+.ev li{position:relative;padding:0 0 24px 34px}
+.ev li::before{content:"";position:absolute;left:1px;top:6px;width:16px;height:16px;background:var(--b);border:3px solid currentColor;border-radius:50%}
+.ev .S::before{border-radius:0;transform:rotate(45deg) scale(.85)}.ev .C::before{border-radius:0}
+.ev .k::before{background:currentColor}
+.d{display:block;font-weight:700;font-size:15px}.ev h3{font-size:21px;line-height:1.2}.k h3{font-size:27px}
+.d i{font-style:normal;font-weight:500}.ev p{max-width:62ch;margin-top:3px}
+@media(max-width:799px){.era>.in{grid-template-columns:minmax(0,1fr)}.hd svg{max-width:250px}}
+#no{padding-block:50px;font-size:20px}footer{padding-block:28px 50px;max-width:75ch}footer p{margin-bottom:10px}
+</style>
+<nav class="bar" aria-label="Filtres"><div class="in"><div class="fl" id="fl"></div><input id="q" type="search" placeholder="Chercher : dinosaure, Newton, 1889…" aria-label="Chercher dans la frise"></div></nav>
+<main id="m"></main><p id="no" class="in" hidden>Rien ne correspond. Essayez un autre mot ou le filtre « Tout ».</p>
+<footer><div class="in"><p><b>Lire les dates.</b> « Md d'années » = milliards d'années avant aujourd'hui, « M d'années » = millions d'années. Les dates avant l'écriture sont des estimations, révisées au gré des fossiles et des méthodes de datation. Pour un monument, les deux années indiquent le début et la fin du chantier principal.</p><p><b>Une espèce n'apparaît pas en un jour.</b> Les dates du vivant correspondent en général au plus ancien fossile connu du groupe. Et l'évolution est un arbre, pas une échelle : plusieurs espèces humaines ont vécu en même temps.</p></div></footer></div>
+<script src="three.min.js"></script>
+<script>{let on3=null;
+const K={U:'Univers et Terre',V:'Vivant',H:'Humanité',T:'Histoire',S:'Science',C:'Construction'};
+// [date, catégorie, titre, texte, majeur?]
+const E=[
+{n:'Le cosmos',p:'De 13,8 à 4,54 milliards d\'années',x:'67 % de toute l\'histoire, sans la Terre.',b:'#17102e',c:'#fff6ea',
+s:'<g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><path d="M160 80c20-14 44 4 30 24-22 30-84 14-88-24-4-46 70-66 120-40"/><path d="M160 80c-20 14-44-4-30-24 22-30 84-14 88 24 4 46-70 66-120 40"/></g><circle cx="160" cy="80" r="13"/><circle cx="40" cy="30" r="4"/><circle cx="285" cy="130" r="5"/><circle cx="280" cy="30" r="3"/><circle cx="50" cy="130" r="3"/>',
+e:[["13,8 Md d'années", "U", "Big Bang", "L'Univers, extrêmement dense et chaud, entre en expansion. L'espace et le temps tels que nous les décrivons commencent ici.", 1],
+["Première fraction de seconde", "U", "Inflation", "L'Univers aurait grandi de façon vertigineuse en un instant. C'est l'hypothèse dominante, pas encore prouvée."],
+["+ 3 minutes", "U", "Premiers noyaux", "Hydrogène et hélium se forment : ils composent encore l'essentiel de la matière ordinaire."],
+["+ 380 000 ans", "U", "Première lumière", "Les atomes se forment et l'Univers devient transparent. Cette lumière nous parvient toujours : c'est le fond diffus cosmologique."],
+["≈ 13,6 Md d'années", "U", "Premières étoiles", "Leur cœur fabrique les éléments lourds : carbone, oxygène, fer."],
+["≈ 13,5 Md d'années", "U", "Premières galaxies", "Le télescope James-Webb en observe déjà moins de 300 millions d'années après le Big Bang."],
+["≈ 13 Md d'années", "U", "Début de la Voie lactée", "Les plus vieilles étoiles de notre galaxie datent de cette époque."],
+["≈ 5 à 6 Md d'années", "U", "L'expansion accélère", "Sous l'effet de l'énergie noire, dont la nature reste inconnue, les galaxies s'éloignent de plus en plus vite."],
+["4,57 Md d'années", "U", "Naissance du Soleil", "Un nuage de gaz et de poussières s'effondre. Le disque qui l'entoure donnera les planètes.", 1],
+["≈ 4,56 Md d'années", "U", "Jupiter et les géantes", "Jupiter se forme en quelques millions d'années et façonne le reste du système solaire."]]},
+{n:'La Terre primitive',p:'De 4,54 milliards à 539 millions d\'années',x:'Pendant la plus grande partie de son histoire, la vie reste microscopique.',b:'#a62f1a',c:'#fff6ea',
+s:'<path d="M0 160 110 50q10 10 22 0 12 12 26 0L290 160z"/><path d="M122 40c-30-8-20-34 4-28 4-18 36-16 34 4 24-2 22 26 0 26z" opacity=".6"/>',
+e:[["4,54 Md d'années", "U", "Formation de la Terre", "Une planète en fusion, bombardée de météorites.", 1],
+["≈ 4,5 Md d'années", "U", "Naissance de la Lune", "Probablement issue du choc entre la jeune Terre et un corps de la taille de Mars."],
+["≈ 4,4 Md d'années", "U", "Premiers océans", "Des cristaux de zircon australiens suggèrent déjà la présence d'eau liquide."],
+["≈ 4,2 Md d'années", "V", "LUCA, notre ancêtre commun", "Toutes les espèces actuelles descendent de cette cellule ou population. Sa date, calculée à partir des gènes, reste discutée.", 1],
+["≈ 4,1 à 3,8 Md d'années", "U", "Grand bombardement tardif", "Une pluie de météorites aurait criblé la Terre et la Lune. Son ampleur est aujourd'hui discutée."],
+["≈ 4,03 Md d'années", "U", "Plus vieilles roches", "Les gneiss d'Acasta, au Canada, sont les plus anciennes roches connues encore en place."],
+["≈ 3,7 Md d'années", "V", "Indices chimiques de vie", "Du carbone peut-être d'origine biologique dans des roches du Groenland. L'interprétation est débattue."],
+["≈ 3,5 Md d'années", "V", "Stromatolithes", "Ces roches bâties par des tapis de microbes, en Australie, comptent parmi les plus anciennes traces de vie bien acceptées."],
+["≈ 3 Md d'années", "U", "Premiers continents", "De grands blocs de croûte stable émergent des océans."],
+["≈ 2,4 Md d'années", "V", "Grande Oxydation", "Les cyanobactéries, par la photosynthèse, remplissent peu à peu l'air d'oxygène.", 1],
+["≈ 2,4 à 2,1 Md d'années", "U", "Glaciation huronienne", "La première grande glaciation connue, peut-être déclenchée par la Grande Oxydation."],
+["≈ 2,1 Md d'années", "V", "Fossiles du Gabon", "Des formes de quelques centimètres, peut-être les premiers organismes pluricellulaires. L'interprétation est discutée."],
+["≈ 1,8 à 1,6 Md d'années", "V", "Cellules à noyau", "Les eucaryotes apparaissent. Une bactérie absorbée y devient la mitochondrie, leur centrale d'énergie.", 1],
+["≈ 1,05 Md d'années", "V", "Bangiomorpha", "Cette algue rouge est le plus ancien témoin fossile de la reproduction sexuée. Elle est aussi pluricellulaire."],
+["≈ 1 Md d'années", "V", "Ourasphaira", "Trouvé au Canada : probablement le plus ancien champignon connu."],
+["720 à 635 M d'années", "U", "Terre boule de neige", "Les glaces atteignent presque l'équateur lors de deux glaciations géantes."],
+["≈ 575 M d'années", "V", "Faune d'Édiacara", "Premiers grands organismes complexes, au corps mou. Parmi eux, de très anciens animaux."],
+["≈ 558 M d'années", "V", "Dickinsonia", "Un disque plat et strié pouvant dépasser un mètre. Des traces de cholestérol prouvent que c'était un animal."],
+["≈ 555 M d'années", "V", "Kimberella", "Une sorte de limace primitive : l'un des premiers animaux à symétrie gauche-droite."],
+["≈ 550 M d'années", "V", "Cloudina", "De petits tubes calcaires : parmi les premiers animaux à fabriquer un squelette minéral."]]},
+{n:'Le Paléozoïque',p:'De 539 à 252 millions d\'années',x:'La vie explose dans les mers, puis conquiert la terre ferme.',b:'#0b5a66',c:'#f2fffb',
+s:'<path d="M20 85C70 25 170 20 235 78l60-42q-16 46 0 94l-60-40C170 150 70 142 20 85z"/><path d="M120 36 150 4l34 36z"/><circle cx="66" cy="76" r="8" fill="#0b5a66"/><path d="M100 60q18 26 0 52" fill="none" stroke="#0b5a66" stroke-width="5"/>',
+e:[["539 M d'années", "V", "Explosion cambrienne", "En quelques dizaines de millions d'années apparaissent la plupart des grands groupes d'animaux.", 1],
+["≈ 521 M d'années", "V", "Trilobites", "Ces arthropodes à carapace prospèrent près de 270 millions d'années. Plus de 20 000 espèces sont décrites."],
+["≈ 518 M d'années", "V", "Haikouichthys", "Un petit poisson sans mâchoire trouvé en Chine : l'un des premiers vertébrés."],
+["≈ 515 M d'années", "V", "Anomalocaris", "Un grand prédateur du Cambrien, long de plusieurs dizaines de centimètres, avec deux appendices pour saisir ses proies."],
+["≈ 508 M d'années", "V", "Faune de Burgess", "Au Canada : Opabinia et ses cinq yeux, Hallucigenia et ses épines, Pikaia, proche parent des vertébrés."],
+["≈ 485 M d'années", "V", "Diversification ordovicienne", "Le nombre de familles d'animaux marins triple en quelques dizaines de millions d'années."],
+["≈ 470 M d'années", "V", "Plantes terrestres", "De petites plantes proches des mousses colonisent les rivages."],
+["≈ 460 M d'années", "V", "Nautiloïdes géants", "Des céphalopodes à coquille droite longue de plusieurs mètres, comme Endoceras, règnent sur les mers."],
+["≈ 445 M d'années", "V", "1re extinction de masse", "Fin de l'Ordovicien : une glaciation fait disparaître environ 85 % des espèces marines."],
+["≈ 430 M d'années", "V", "Cooksonia", "Première plante connue dotée de vaisseaux : quelques centimètres de haut, sans feuilles."],
+["≈ 425 M d'années", "V", "Animaux sur la terre ferme", "Des mille-pattes comme Pneumodesmus ouvrent la voie."],
+["≈ 419 M d'années", "V", "Entelognathus", "Ce poisson cuirassé de Chine possède déjà les os de mâchoire des vertébrés actuels."],
+["≈ 400 M d'années", "V", "Premiers insectes", "Rhyniognatha, trouvé en Écosse, en serait le plus ancien témoin, mais son identité est discutée."],
+["≈ 390 M d'années", "V", "Jaekelopterus", "Un scorpion de mer d'environ 2,5 m : le plus grand arthropode connu."],
+["≈ 385 M d'années", "V", "Premières forêts", "Archaeopteris et d'autres arbres enrichissent l'air en oxygène et créent de vrais sols."],
+["≈ 380 M d'années", "V", "Dunkleosteus", "Un poisson cuirassé de 4 à 6 m, aux mâchoires tranchantes comme des lames."],
+["≈ 375 M d'années", "V", "Tiktaalik", "Un poisson aux nageoires articulées, capable de se soulever : une étape vers les pattes.", 1],
+["≈ 372 M d'années", "V", "2e extinction de masse", "Crise de la fin du Dévonien : les récifs s'effondrent."],
+["≈ 365 M d'années", "V", "Acanthostega et Ichthyostega", "Premiers tétrapodes : quatre pattes et des doigts, mais une vie encore surtout aquatique."],
+["≈ 359 à 299 M d'années", "V", "Forêts du Carbonifère", "Des lycophytes géants de 30 m forment d'immenses marécages. Leurs restes donneront le charbon."],
+["≈ 318 M d'années", "V", "Hylonomus", "L'un des premiers reptiles. Grâce à l'œuf protégé par des membranes, plus besoin de retourner pondre dans l'eau."],
+["≈ 305 M d'années", "V", "Arthropodes géants", "Meganeura, libellule de 70 cm d'envergure, et Arthropleura, mille-pattes de plus de 2 m, profitent d'un air très riche en oxygène."],
+["≈ 300 M d'années", "U", "La Pangée", "Tous les continents sont réunis en un seul, entouré d'un océan unique."],
+["≈ 290 M d'années", "V", "Dimétrodon", "Malgré son allure, il est plus proche de nous que des dinosaures : il appartient à la branche des mammifères."],
+["≈ 255 M d'années", "V", "Gorgonopsiens", "Des prédateurs à dents de sabre, cousins lointains des mammifères, comme Inostrancevia en Russie."],
+["252 M d'années", "V", "3e extinction, la pire", "Des éruptions géantes en Sibérie accompagnent la perte de 80 à 95 % des espèces marines.", 1]]},
+{n:'Le Mésozoïque',p:'De 252 à 66 millions d\'années',x:'L\'ère des dinosaures, et la naissance discrète des mammifères.',b:'#1f5a34',c:'#f6ffe9',
+s:'<path d="M8 96c50 8 70-38 122-40 44-2 62 22 88 4 22-16 22-50 46-54 22-4 40 6 44 18l-32 8c-16 4-18 34-32 56-12 18-26 24-38 28l2 42h-20l-8-40-44 2-6 38h-20l-2-44C84 118 50 124 8 96z"/><circle cx="276" cy="17" r="4" fill="#1f5a34"/>',
+e:[["≈ 250 M d'années", "V", "Lystrosaurus", "Ce cousin des mammifères, de la taille d'un cochon, survit à la crise et domine un temps les continents."],
+["≈ 248 M d'années", "V", "Ichtyosaures", "Des reptiles retournent à la mer et prennent peu à peu une silhouette de dauphin."],
+["≈ 233 M d'années", "V", "Premiers dinosaures", "D'abord petits et bipèdes, comme Eoraptor et Herrerasaurus en Argentine.", 1],
+["≈ 228 M d'années", "V", "Ptérosaures", "Les premiers vertébrés capables de voler en battant des ailes."],
+["≈ 225 à 205 M d'années", "V", "Premiers mammifères", "Des animaux de la taille d'une musaraigne, probablement nocturnes, comme Morganucodon."],
+["≈ 220 M d'années", "V", "Odontochelys", "Une tortue de Chine qui a encore des dents et seulement une demi-carapace, sous le ventre."],
+["≈ 210 M d'années", "V", "Plateosaurus", "Un herbivore à long cou de 8 m, qui annonce les géants du Jurassique."],
+["201 M d'années", "V", "4e extinction de masse", "La Pangée se fracture. Les dinosaures profitent de la place libérée."],
+["≈ 180 M d'années", "U", "Ouverture de l'Atlantique", "L'Amérique du Nord s'éloigne de l'Afrique : un nouvel océan se forme."],
+["≈ 160 M d'années", "V", "Juramaia", "Ce petit mammifère de Chine est proche de la lignée des placentaires, qui mènera à nous."],
+["≈ 155 M d'années", "V", "Géants du Jurassique", "Diplodocus et ses 25 m, Brachiosaure, Stégosaure et le prédateur Allosaure vivent en Amérique du Nord."],
+["≈ 150 M d'années", "V", "Archéoptéryx", "Des plumes, mais aussi des dents et une longue queue : les oiseaux sont des dinosaures.", 1],
+["≈ 130 M d'années", "V", "Premières fleurs", "Elles évoluent avec les insectes pollinisateurs et dominent vite le monde végétal."],
+["≈ 125 M d'années", "V", "Sinosauropteryx", "Ce petit dinosaure de Chine porte un duvet dont on a retrouvé la couleur : roux, avec une queue rayée."],
+["≈ 125 M d'années", "V", "Iguanodon", "L'un des premiers dinosaures décrits, en 1825. Une trentaine de squelettes ont été trouvés à Bernissart, en Belgique."],
+["≈ 97 M d'années", "V", "Spinosaure", "Environ 14 m, une voile sur le dos et un régime de poissons : l'un des plus grands dinosaures carnivores."],
+["≈ 95 M d'années", "V", "Argentinosaurus", "Peut-être le plus lourd animal terrestre connu : 30 à 35 m et quelque 70 tonnes."],
+["≈ 75 M d'années", "V", "Vélociraptor", "De la taille d'un dindon et couvert de plumes, loin de son image au cinéma."],
+["≈ 70 M d'années", "V", "Mosasaure", "Un lézard marin d'une dizaine de mètres. Son crâne, trouvé à Maastricht au XVIIIe siècle, a aidé à faire admettre que des espèces disparaissent."],
+["≈ 68 M d'années", "V", "Quetzalcoatlus", "Le plus grand animal volant connu : 10 à 11 m d'envergure."],
+["≈ 68 M d'années", "V", "Tyrannosaure et Tricératops", "Le tyrannosaure est plus proche de nous dans le temps que du stégosaure, disparu environ 80 millions d'années avant lui."],
+["66 M d'années", "V", "5e extinction de masse", "Un astéroïde d'une dizaine de kilomètres tombe au Mexique. Environ trois quarts des espèces disparaissent ; seuls les oiseaux survivent parmi les dinosaures.", 1]]},
+{n:'Des primates à l\'homme',p:'De 66 millions à 12 000 ans',x:'Les mammifères se diversifient. Dans une branche de primates, on se met debout.',b:'#f0a92e',c:'#2a1502',
+s:'<path d="M110 158c-6-30-40-46-58-62-12-12 2-26 16-16l30 20-18-66c-4-18 16-22 22-6l18 52 2-64c2-18 22-18 24 0l4 62 18-50c6-16 26-10 22 6l-14 60 16-18c12-12 28 0 20 14-18 30-28 44-34 68z"/>',
+e:[["≈ 60 M d'années", "V", "Titanoboa", "Un serpent de 13 m et de plus d'une tonne, en Colombie."],
+["≈ 56 M d'années", "V", "Premiers vrais primates", "Yeux vers l'avant et mains qui agrippent, pour la vie dans les arbres."],
+["≈ 55 M d'années", "V", "Eohippus", "L'ancêtre des chevaux a la taille d'un renard et plusieurs doigts à chaque patte."],
+["≈ 52 M d'années", "V", "Onychonycteris", "L'une des premières chauves-souris : elle vole déjà, mais sans s'orienter par l'écho."],
+["≈ 50 M d'années", "V", "Pakicetus", "Cette baleine primitive marche encore. Ses descendants retournent à la mer en moins de 10 millions d'années."],
+["≈ 40 M d'années", "V", "Basilosaurus", "Une baleine de 18 m entièrement marine, qui garde de minuscules pattes arrière."],
+["≈ 34 M d'années", "U", "L'Antarctique gèle", "Isolé au pôle Sud, le continent se couvre d'une calotte de glace permanente."],
+["≈ 30 M d'années", "V", "Paraceratherium", "Un rhinocéros sans corne de 15 à 20 tonnes : l'un des plus grands mammifères terrestres."],
+["≈ 25 M d'années", "V", "Premiers grands singes", "Les hominoïdes, sans queue, se séparent des autres singes en Afrique."],
+["≈ 20 M d'années", "V", "Mégalodon", "Un requin de 15 m ou plus, qui chasse les baleines jusqu'à il y a environ 3,6 millions d'années."],
+["≈ 7 M d'années", "H", "Toumaï", "Sahelanthropus, découvert au Tchad, vit près de la séparation entre notre lignée et celle des chimpanzés.", 1],
+["≈ 4,4 M d'années", "H", "Ardi", "Cette Ardipithecus d'Éthiopie marche debout au sol, mais garde un gros orteil écarté pour grimper."],
+["≈ 3,7 M d'années", "H", "Empreintes de Laetoli", "En Tanzanie, des pas figés dans la cendre volcanique : la preuve directe d'une marche debout."],
+["≈ 3,3 M d'années", "H", "Premiers outils de pierre", "Trouvés à Lomekwi, au Kenya : ils sont antérieurs au plus vieux fossile connu du genre Homo."],
+["≈ 3,2 M d'années", "H", "Lucy", "Cette australopithèque d'Éthiopie marche debout, avec un cerveau d'environ un tiers du nôtre.", 1],
+["≈ 2,8 M d'années", "H", "Genre Homo", "Une mâchoire découverte en Éthiopie en est le plus ancien témoin connu."],
+["≈ 2,6 M d'années", "U", "Début des âges glaciaires", "Le climat alterne désormais périodes glaciaires et périodes plus douces."],
+["≈ 2,5 M d'années", "V", "Smilodon", "Le « tigre à dents de sabre » des Amériques n'est pas un tigre. Ses canines atteignent 28 cm."],
+["≈ 2,3 M d'années", "H", "Homo habilis", "Longtemps tenu pour le premier « homme habile », associé aux outils taillés d'Olduvai, en Tanzanie."],
+["≈ 1,9 M d'années", "H", "Homo erectus", "Proportions proches des nôtres. Il quitte l'Afrique et gagne l'Asie."],
+["≈ 1,76 M d'années", "H", "Bifaces", "Des outils symétriques taillés sur deux faces : il faut imaginer la forme avant de la tailler."],
+["≈ 1 M d'années", "H", "Usage du feu", "Traces dans la grotte de Wonderwerk, en Afrique du Sud. Son usage courant est plus récent, vers 400 000 ans."],
+["≈ 430 000 ans", "H", "Lignée de Néandertal", "Ses premiers représentants vivent à Atapuerca, en Espagne."],
+["≈ 400 000 ans", "V", "Mammouth laineux", "Il survit sur l'île Wrangel, en Sibérie, jusque vers 2000 av. J.-C. : après la construction des pyramides."],
+["≈ 300 000 ans", "H", "Homo sapiens", "Les plus anciens fossiles connus de notre espèce viennent de Jebel Irhoud, au Maroc.", 1],
+["≈ 300 000 ans", "H", "Homo naledi", "Un petit humain d'Afrique du Sud, au cerveau gros comme une orange, contemporain des premiers sapiens."],
+["≈ 200 000 à 50 000 ans", "H", "Dénisoviens", "Connus surtout par leur ADN, tiré d'un os de doigt de Sibérie. Ils ont laissé des gènes en Asie et en Océanie."],
+["≈ 100 000 ans", "H", "Parures et sépultures", "Coquillages percés, ocre gravée à Blombos, premières tombes à Qafzeh : la pensée symbolique."],
+["≈ 100 000 à 50 000 ans", "H", "Homme de Florès", "Un humain d'un mètre de haut, sur une île d'Indonésie."],
+["≈ 60 000 ans", "H", "Grande sortie d'Afrique", "Après des tentatives plus anciennes, sapiens peuple l'Eurasie puis l'Australie, et se métisse avec Néandertal."],
+["≈ 51 000 ans", "H", "Art figuratif", "Une scène avec un cochon et des silhouettes humaines est peinte à Sulawesi, en Indonésie."],
+["≈ 40 000 ans", "H", "Fin de Néandertal", "Il survit un peu en nous : environ 2 % du génome des populations non africaines."],
+["≈ 40 000 ans", "H", "Homme-lion", "Une statuette en ivoire de mammouth, mi-homme mi-lion, sculptée en Allemagne. Les premières flûtes datent de la même époque."],
+["≈ 36 000 ans", "H", "Grotte Chauvet", "Lions, rhinocéros et chevaux dessinés au charbon, en Ardèche."],
+["≈ 26 000 à 19 000 ans", "U", "Maximum glaciaire", "Les glaces couvrent le nord de l'Europe et de l'Amérique ; la mer est environ 120 m plus bas."],
+["≈ 23 000 ans", "H", "Arrivée en Amérique", "Des empreintes de pas à White Sands, au Nouveau-Mexique, l'indiquent. Leur datation est encore discutée."],
+["≈ 20 000 ans", "H", "Poterie", "Les plus anciens tessons connus viennent de la grotte de Xianrendong, en Chine."],
+["≈ 19 000 ans", "H", "Lascaux", "Taureaux, chevaux et cerfs peints en Dordogne."],
+["≈ 15 000 ans", "H", "Le chien", "Premier animal domestiqué, au plus tard à cette date."],
+["≈ 14 400 ans", "H", "Premier pain", "Des galettes cuites en Jordanie, 4 000 ans avant l'agriculture."],
+["≈ 11 700 ans", "U", "Fin de la dernière glaciation", "Le climat se réchauffe et se stabilise : c'est le début de l'Holocène, notre époque géologique."]]},
+{n:'Premiers bâtisseurs et Antiquité',p:'De 9500 av. J.-C. à 476',x:'On cultive, on écrit, on bâtit pour l\'éternité.',b:'#f7d9c4',c:'#3b1020',
+s:'<path d="M0 158 105 22l105 136z"/><path d="M105 22l105 136h-62z" opacity=".4" fill="#f7d9c4"/><path d="M190 158l62-80 64 80z" opacity=".7"/>',
+e:[["≈ 9500 av. J.-C.", "C", "Göbekli Tepe", "En Turquie, des chasseurs-cueilleurs dressent des piliers sculptés : l'un des plus anciens sanctuaires monumentaux.", 1],
+["≈ 9500 av. J.-C.", "T", "Agriculture", "Blé et orge au Proche-Orient. D'autres foyers naissent séparément en Chine, au Mexique et en Nouvelle-Guinée.", 1],
+["≈ 8500 av. J.-C.", "T", "Élevage", "Chèvres et moutons, puis bœufs et porcs, sont domestiqués au Proche-Orient."],
+["≈ 8000 av. J.-C.", "C", "Tour de Jéricho", "Une tour de pierre de 8,5 m et une muraille : parmi les premières fortifications connues."],
+["≈ 7400 av. J.-C.", "T", "Çatal Höyük", "L'une des premières grandes agglomérations, en Turquie : plusieurs milliers d'habitants, et l'on entre par les toits."],
+["≈ 5000 av. J.-C.", "S", "Métallurgie du cuivre", "Dans les Balkans, on fond le minerai pour en tirer du métal."],
+["≈ 4800 av. J.-C.", "C", "Cairn de Barnenez", "En Bretagne, l'un des plus vieux mausolées d'Europe."],
+["≈ 4500 av. J.-C.", "C", "Alignements de Carnac", "Près de 3 000 menhirs alignés sur plusieurs kilomètres, en Bretagne."],
+["≈ 3500 av. J.-C.", "S", "La roue", "Attestée presque en même temps en Mésopotamie et en Europe."],
+["≈ 3300 av. J.-C.", "T", "L'écriture", "À Uruk, en Mésopotamie, d'abord pour tenir des comptes. L'histoire commence.", 1],
+["≈ 3300 av. J.-C.", "S", "Le bronze", "Le cuivre allié à l'étain donne un métal plus dur : outils et armes changent."],
+["≈ 3200 av. J.-C.", "C", "Newgrange", "En Irlande, un tumulus dont le couloir s'illumine au lever du soleil du solstice d'hiver."],
+["≈ 3100 av. J.-C.", "T", "Unification de l'Égypte", "La Haute et la Basse-Égypte sont réunies sous un premier pharaon, Narmer selon la tradition."],
+["≈ 3000 à 1600 av. J.-C.", "C", "Stonehenge", "Ses grandes pierres sont dressées vers 2500 av. J.-C. et alignées sur les solstices."],
+["≈ 2650 av. J.-C.", "C", "Pyramide de Djéser", "À Saqqarah, la première pyramide, à degrés, attribuée à l'architecte Imhotep."],
+["≈ 2600 av. J.-C.", "T", "Civilisation de l'Indus", "Mohenjo-daro et Harappa : des villes au plan régulier, avec égouts et bains."],
+["≈ 2560 av. J.-C.", "C", "Pyramide de Khéops", "Environ 146 m à l'origine : plus haute construction humaine pendant quelque 3 800 ans.", 1],
+["≈ 2100 av. J.-C.", "C", "Ziggourat d'Ur", "Un temple à étages en briques, en Mésopotamie."],
+["≈ 1800 av. J.-C.", "S", "Mathématiques babyloniennes", "Des tablettes utilisent la relation « de Pythagore » plus de mille ans avant lui."],
+["≈ 1750 av. J.-C.", "T", "Code de Hammurabi", "Près de 300 lois gravées sur une stèle, aujourd'hui au Louvre."],
+["≈ 1260 av. J.-C.", "C", "Abou Simbel", "Deux temples taillés dans la roche pour Ramsès II, déplacés dans les années 1960 pour échapper aux eaux du Nil."],
+["≈ 1250 av. J.-C.", "T", "Écriture chinoise", "Les inscriptions des Shang sur os et carapaces sont l'ancêtre direct des caractères actuels."],
+["≈ 1200 av. J.-C.", "S", "Âge du fer", "Le travail du fer se diffuse depuis l'Anatolie."],
+["≈ 1050 av. J.-C.", "T", "Alphabet phénicien", "22 lettres : l'ancêtre des alphabets grec, latin, hébreu et arabe."],
+["776 av. J.-C.", "T", "Jeux olympiques", "Date traditionnelle des premiers jeux, à Olympie."],
+["753 av. J.-C.", "T", "Fondation de Rome", "Selon la légende, par Romulus."],
+["Dès 518 av. J.-C.", "C", "Persépolis", "Capitale d'apparat de l'Empire perse, fondée par Darius Ier."],
+["508 av. J.-C.", "T", "Démocratie à Athènes", "Les réformes de Clisthène donnent le pouvoir à l'assemblée des citoyens."],
+["≈ 500 av. J.-C.", "T", "Bouddha et Confucius", "Deux pensées nées à peu près au même moment, en Inde et en Chine."],
+["447 à 432 av. J.-C.", "C", "Parthénon", "Temple d'Athéna, sur l'Acropole d'Athènes."],
+["≈ 400 av. J.-C.", "S", "Hippocrate", "Les maladies ont des causes naturelles, non divines : la médecine devient une observation."],
+["≈ 350 av. J.-C.", "S", "Aristote", "Il classe les êtres vivants et fonde la logique. Son autorité dominera près de 2 000 ans."],
+["334 à 323 av. J.-C.", "T", "Alexandre le Grand", "De la Grèce à l'Indus en onze ans."],
+["≈ 300 av. J.-C.", "S", "Éléments d'Euclide", "La géométrie fondée sur des démonstrations."],
+["≈ 280 av. J.-C.", "C", "Phare d'Alexandrie", "Plus de 100 m de haut : l'une des Sept Merveilles, détruite par des séismes au Moyen Âge."],
+["≈ 250 av. J.-C.", "S", "Archimède", "Poussée sur les corps flottants, leviers, encadrement de π."],
+["≈ 240 av. J.-C.", "S", "Taille de la Terre", "Ératosthène calcule sa circonférence à partir d'ombres mesurées en Égypte."],
+["221 av. J.-C.", "T", "Unification de la Chine", "Qin Shi Huang devient le premier empereur."],
+["Dès 221 av. J.-C.", "C", "Grande Muraille de Chine", "Le premier empereur relie d'anciens murs. Les parties les plus célèbres datent des Ming, du XIVe au XVIIe siècle.", 1],
+["≈ 210 av. J.-C.", "C", "Armée de terre cuite", "Environ 8 000 soldats grandeur nature gardent la tombe du premier empereur."],
+["≈ 100 av. J.-C.", "S", "Machine d'Anticythère", "Un calculateur grec à engrenages qui prédit les éclipses et la position des astres."],
+["27 av. J.-C.", "T", "Empire romain", "Auguste devient le premier empereur, dix-sept ans après l'assassinat de Jules César."],
+["Ier siècle av. – Ier siècle apr.", "C", "Pétra", "Les Nabatéens taillent le Khazneh dans la falaise, en Jordanie."],
+["≈ 30", "T", "Débuts du christianisme", "Prédication et crucifixion de Jésus de Nazareth, en Judée romaine."],
+["≈ 50", "C", "Pont du Gard", "Près de 49 m de haut, pour alimenter Nîmes en eau."],
+["70 à 80", "C", "Colisée", "Au moins 50 000 spectateurs à Rome.", 1],
+["79", "T", "Éruption du Vésuve", "Pompéi et Herculanum sont ensevelies."],
+["105", "S", "Le papier", "Cai Lun en perfectionne la fabrication à la cour des Han, en Chine."],
+["≈ 113 à 125", "C", "Panthéon de Rome", "Sa coupole reste la plus grande au monde en béton non armé."],
+["≈ 150", "S", "Almageste de Ptolémée", "La Terre au centre de l'Univers : ce modèle tiendra 1 400 ans."],
+["≈ 200", "C", "Pyramide du Soleil", "À Teotihuacan, au Mexique, l'une des plus grandes villes de son temps."],
+["313", "T", "Édit de Milan", "L'empereur Constantin accorde la liberté de culte aux chrétiens."],
+["476", "T", "Chute de Rome", "Fin de l'Empire romain d'Occident.", 1]]},
+{n:'Moyen Âge',p:'De 476 à 1492',x:'Temples, mosquées et cathédrales ; la science circule en sanskrit, en arabe puis en latin.',b:'#5b1a4a',c:'#ffeef6',
+s:'<path d="M60 158V50L78 8l18 42v30l64-34 64 34V50l18-42 18 42v108h-74v-30a26 26 0 0 0-52 0v30z"/><circle cx="160" cy="84" r="13" fill="#5b1a4a"/>',
+e:[["532 à 537", "C", "Sainte-Sophie", "À Constantinople, une coupole immense montée en moins de six ans.", 1],
+["622", "T", "L'Hégire", "Mahomet quitte La Mecque pour Médine : début du calendrier musulman."],
+["628", "S", "Le zéro devient un nombre", "En Inde, Brahmagupta donne ses règles de calcul.", 1],
+["≈ 691", "C", "Dôme du Rocher", "À Jérusalem, l'un des plus anciens monuments de l'islam."],
+["762", "T", "Fondation de Bagdad", "Capitale des Abbassides, bientôt l'une des plus grandes villes du monde, où l'on traduit les savoirs grecs et indiens."],
+["Dès 785", "C", "Mosquée de Cordoue", "Une forêt de colonnes et d'arcs bicolores, en Andalousie."],
+["800", "T", "Charlemagne empereur", "Couronné à Rome, il règne sur une grande partie de l'Europe de l'Ouest."],
+["≈ 800", "C", "Borobudur", "À Java, le plus grand temple bouddhiste du monde."],
+["≈ 820", "S", "Algèbre", "Al-Khwarizmi, à Bagdad, lui donne son nom ; le sien deviendra « algorithme »."],
+["≈ 850", "S", "Poudre à canon", "Des alchimistes chinois la découvrent en cherchant un élixir d'immortalité."],
+["Xe au XIIe siècle", "C", "Chichén Itzá", "La pyramide de Kukulcán marque les équinoxes par un jeu d'ombres."],
+["≈ 1015", "S", "Optique", "Ibn al-Haytham montre par l'expérience que l'œil reçoit la lumière."],
+["1021", "T", "Vikings en Amérique", "Des arbres coupés à L'Anse aux Meadows, à Terre-Neuve, datent leur présence à l'année près."],
+["≈ 1025", "S", "Canon d'Avicenne", "Une encyclopédie médicale enseignée jusqu'au XVIIe siècle."],
+["≈ 1040", "S", "Caractères mobiles", "Bi Sheng imprime avec des caractères en terre cuite, quatre siècles avant Gutenberg."],
+["1066", "T", "Bataille d'Hastings", "Guillaume le Conquérant, duc de Normandie, devient roi d'Angleterre."],
+["1088", "T", "Université de Bologne", "La plus ancienne d'Europe encore en activité."],
+["1095 à 1099", "T", "Première croisade", "Elle s'achève par la prise de Jérusalem."],
+["≈ 1100", "S", "Boussole", "Les marins chinois s'orientent avec une aiguille aimantée ; l'Europe l'adopte vers 1190."],
+["≈ 1113 à 1150", "C", "Angkor Vat", "Au Cambodge, l'un des plus vastes ensembles religieux du monde.", 1],
+["1163 à 1345", "C", "Notre-Dame de Paris", "Chef-d'œuvre gothique. Incendiée en 2019, rouverte en décembre 2024.", 1],
+["1173 à 1372", "C", "Tour de Pise", "Elle penche dès le chantier, à cause d'un sol trop mou."],
+["1194 à 1220", "C", "Cathédrale de Chartres", "Reconstruite après un incendie, célèbre pour le bleu de ses vitraux."],
+["1202", "S", "Fibonacci", "Son Liber abaci diffuse les chiffres indo-arabes en Europe."],
+["1206", "T", "Gengis Khan", "Il unifie les Mongols, qui fonderont le plus vaste empire d'un seul tenant de l'histoire."],
+["1215", "T", "Magna Carta", "Le roi d'Angleterre doit lui aussi respecter la loi."],
+["Dès 1238", "C", "Alhambra", "Palais et forteresse des rois nasrides, à Grenade."],
+["≈ 1250 à 1500", "C", "Moaï de l'île de Pâques", "Près de 900 statues taillées par les Rapanui."],
+["1271 à 1295", "T", "Voyage de Marco Polo", "Le marchand vénitien séjourne en Chine et en rapporte un récit célèbre."],
+["≈ 1286", "S", "Lunettes de vue", "Inventées en Italie du Nord."],
+["1324", "T", "Mansa Moussa", "En pèlerinage, l'empereur du Mali distribue tant d'or au Caire que son cours s'effondre."],
+["1325", "T", "Tenochtitlan", "Les Aztèques fondent leur capitale sur un lac ; elle dépassera 200 000 habitants."],
+["1337 à 1453", "T", "Guerre de Cent Ans", "Entre les royaumes de France et d'Angleterre. Jeanne d'Arc est brûlée à Rouen en 1431."],
+["1347 à 1352", "T", "Peste noire", "Elle tue entre un tiers et la moitié des Européens.", 1],
+["1405 à 1433", "T", "Expéditions de Zheng He", "Sept flottes chinoises naviguent jusqu'en Afrique de l'Est."],
+["1406 à 1420", "C", "Cité interdite", "Le palais des empereurs à Pékin."],
+["1420 à 1436", "C", "Coupole de Florence", "Brunelleschi la construit sans cintre de bois au sol."],
+["≈ 1450", "S", "Imprimerie de Gutenberg", "Les caractères mobiles en métal transforment la diffusion du savoir en Europe.", 1],
+["≈ 1450", "C", "Machu Picchu", "La cité inca, à environ 2 430 m d'altitude."],
+["1453", "T", "Chute de Constantinople", "Les Ottomans prennent la ville : fin de l'Empire romain d'Orient.", 1],
+["1492", "T", "Christophe Colomb", "Il atteint les Antilles : l'Europe et l'Amérique entrent en contact durable.", 1]]},
+{n:'Révolution scientifique',p:'De 1492 à 1800',x:'On mesure, on expérimente, et la Terre n\'est plus au centre.',b:'#12408f',c:'#f4f8ff',
+s:'<path d="M60 62 226 8l16 48L76 110z"/><path d="M232 2l28-8 22 66-28 8zM150 92l14-4 50 72h-18l-36-50-8 50h-16l10-60-46 60H82z"/>',
+e:[["1498", "T", "Vasco de Gama", "Il atteint l'Inde par la mer en contournant l'Afrique."],
+["≈ 1503 à 1512", "T", "Léonard et Michel-Ange", "La Joconde, puis le plafond de la chapelle Sixtine : l'apogée de la Renaissance italienne."],
+["1506 à 1626", "C", "Basilique Saint-Pierre", "Bramante, Michel-Ange et Le Bernin s'y succèdent, à Rome."],
+["1517", "T", "Réforme de Luther", "Ses 95 thèses ouvrent la division entre catholiques et protestants."],
+["1519 à 1522", "T", "Premier tour du monde", "L'expédition de Magellan, achevée par Elcano avec dix-huit survivants."],
+["1521 et 1533", "T", "Chute des Aztèques et des Incas", "Cortés puis Pizarro, aidés par les épidémies venues d'Europe."],
+["1543", "S", "Copernic", "La Terre tourne autour du Soleil.", 1],
+["1543", "S", "Vésale", "Son atlas fonde l'anatomie moderne sur la dissection."],
+["1555 à 1561", "C", "Saint-Basile", "La cathédrale aux bulbes colorés de Moscou."],
+["1582", "S", "Calendrier grégorien", "Dix jours sont supprimés pour recaler l'année sur le Soleil."],
+["1609 à 1610", "S", "Galilée et Kepler", "La lunette révèle les lunes de Jupiter ; les planètes suivent des ellipses."],
+["1628", "S", "Circulation du sang", "William Harvey montre que le cœur est une pompe."],
+["1632 à 1653", "C", "Taj Mahal", "À Agra, mausolée de marbre blanc pour Mumtaz Mahal.", 1],
+["1637", "S", "Descartes", "Le « Discours de la méthode », et la géométrie décrite par des équations."],
+["1642", "S", "La Pascaline", "À 19 ans, Blaise Pascal conçoit une machine à additionner."],
+["1643 à 1715", "T", "Règne de Louis XIV", "72 ans : le plus long règne d'Europe."],
+["1648", "T", "Traités de Westphalie", "Fin de la guerre de Trente Ans : l'Europe des États souverains."],
+["1661 à 1710", "C", "Château de Versailles", "Les grands travaux de Louis XIV. La cour s'y installe en 1682.", 1],
+["1665", "S", "La cellule", "Robert Hooke nomme « cellules » les alvéoles qu'il observe dans le liège."],
+["≈ 1675", "S", "Premiers microbes observés", "Antoni van Leeuwenhoek les voit avec ses propres microscopes."],
+["1675 à 1710", "C", "Cathédrale Saint-Paul", "À Londres, le dôme de Christopher Wren, bâti après le grand incendie."],
+["1676", "S", "Vitesse de la lumière", "À l'Observatoire de Paris, Ole Rømer montre qu'elle n'est pas infinie."],
+["1687", "S", "Gravitation universelle", "Newton : la même loi fait tomber une pomme et tourner la Lune.", 1],
+["1735", "S", "Classification de Linné", "Il range le vivant en genres et en espèces, bientôt nommés par deux mots latins."],
+["1751 à 1772", "T", "L'Encyclopédie", "Diderot et d'Alembert rassemblent les savoirs : le grand chantier des Lumières."],
+["1752", "S", "Paratonnerre", "Benjamin Franklin montre que la foudre est électrique."],
+["1769", "S", "Machine à vapeur de Watt", "Son brevet améliore nettement le rendement et accélère la révolution industrielle."],
+["1776", "T", "Indépendance des États-Unis", "Treize colonies britanniques se déclarent libres.", 1],
+["1783", "S", "Montgolfière", "Premier vol humain, près de Paris, le 21 novembre."],
+["1789", "T", "Révolution française", "Prise de la Bastille et Déclaration des droits de l'homme et du citoyen.", 1],
+["1789", "S", "Chimie moderne", "Lavoisier : la masse se conserve ; première liste moderne des éléments."],
+["1796", "S", "Vaccination", "Edward Jenner protège un enfant de la variole. La maladie sera éradiquée en 1980.", 1],
+["1799", "S", "Système métrique", "Le mètre et le kilogramme étalons sont déposés à Paris."],
+["1800", "S", "Pile électrique", "Alessandro Volta produit le premier courant continu durable."]]},
+{n:'L\'âge industriel',p:'De 1800 à 1900',x:'Fer, vapeur et électricité ; la vie reçoit son explication.',b:'#d8dde0',c:'#14212b',
+s:'<path d="M153 0h14l5 50 10 38 26 70h-28c-4-30-36-30-40 0h-28l26-70 10-38z"/><path d="M134 62h52v7h-52zM118 98h84v8h-84z"/>',
+e:[["1804", "T", "Napoléon empereur", "La même année, le Code civil unifie le droit français."],
+["1804", "S", "Locomotive à vapeur", "Richard Trevithick fait rouler la première. La première ligne publique ouvre en Angleterre en 1825."],
+["1806 à 1836", "C", "Arc de Triomphe", "Commandé par Napoléon, achevé sous Louis-Philippe."],
+["1815", "T", "Waterloo", "Défaite de Napoléon ; le congrès de Vienne redessine l'Europe."],
+["1822", "S", "Hiéroglyphes déchiffrés", "Champollion y parvient grâce à la pierre de Rosette."],
+["≈ 1826", "S", "Photographie", "Nicéphore Niépce fixe la vue depuis sa fenêtre, en Bourgogne."],
+["1831", "S", "Induction électromagnétique", "Faraday découvre le principe des générateurs et des transformateurs."],
+["1837", "S", "Télégraphe électrique", "Les messages voyagent plus vite que les chevaux et les trains."],
+["1840 à 1870", "C", "Palais de Westminster", "Reconstruit à Londres après un incendie. La cloche Big Ben sonne depuis 1859."],
+["1846", "S", "Anesthésie", "Première opération publique sous éther, à Boston."],
+["1848", "T", "Printemps des peuples", "Révolutions en Europe ; la France abolit définitivement l'esclavage."],
+["1856", "S", "Homme de Néandertal", "Des os trouvés en Allemagne : la première espèce humaine fossile reconnue."],
+["1859", "S", "Darwin", "« L'Origine des espèces » explique l'évolution par la sélection naturelle.", 1],
+["1859 à 1869", "C", "Canal de Suez", "Il relie la Méditerranée à la mer Rouge."],
+["≈ 1861", "S", "Pasteur", "Il réfute la génération spontanée et prépare la théorie microbienne. Vaccin contre la rage en 1885.", 1],
+["1861 à 1865", "T", "Guerre de Sécession", "Elle s'achève par l'abolition de l'esclavage aux États-Unis."],
+["1865", "S", "Mendel et Maxwell", "L'un énonce les lois de l'hérédité, l'autre unit électricité, magnétisme et lumière."],
+["1868", "T", "Ère Meiji", "Le Japon s'ouvre et se modernise à grande vitesse."],
+["1869", "S", "Tableau périodique", "Mendeleïev y prévoit des éléments encore inconnus."],
+["1869 à 1886", "C", "Neuschwanstein", "Le château de conte de fées de Louis II de Bavière."],
+["1870 à 1883", "C", "Pont de Brooklyn", "Le plus long pont suspendu du monde à son ouverture."],
+["1871", "T", "Unités allemande et italienne", "L'Empire allemand est proclamé à Versailles ; Rome devient capitale de l'Italie."],
+["1875 à 1886", "C", "Statue de la Liberté", "Offerte par la France, avec une ossature d'Eiffel."],
+["1876", "S", "Téléphone", "Brevet d'Alexander Graham Bell."],
+["1879", "S", "Ampoule électrique", "Edison met au point une lampe à incandescence durable."],
+["1882", "S", "Bacille de la tuberculose", "Robert Koch identifie le microbe responsable."],
+["1884 à 1885", "T", "Conférence de Berlin", "Les puissances européennes fixent les règles du partage de l'Afrique."],
+["1886", "S", "Automobile", "Carl Benz brevette sa voiture à moteur à essence."],
+["1887 à 1889", "C", "Tour Eiffel", "312 m à l'origine, deux ans de chantier : la plus haute du monde jusqu'en 1930.", 1],
+["1895", "S", "Rayons X", "Röntgen voit les os à travers la main."],
+["1895", "S", "Cinéma", "Première projection publique payante des frères Lumière, à Paris, le 28 décembre."],
+["1896", "T", "Jeux olympiques modernes", "Les premiers se tiennent à Athènes."],
+["1896 à 1898", "S", "Radioactivité", "Becquerel la découvre ; Marie et Pierre Curie identifient le polonium et le radium."],
+["1897", "S", "L'électron", "J. J. Thomson découvre la première particule plus petite que l'atome."]]},
+{n:'Notre époque',p:'De 1900 à 2026',x:'En un peu plus d\'un siècle, on remonte jusqu\'au Big Bang, là où commence cette frise.',b:'#ff6b3d',c:'#230a02',
+s:'<path d="M160 0c30 24 36 60 32 96l26 30v22l-34-14h-48l-34 14v-22l26-30C124 60 130 24 160 0z"/><circle cx="160" cy="56" r="12" fill="#ff6b3d"/><path d="M146 140h28l-14 20z"/>',
+e:[["1900", "S", "Physique quantique", "Planck suppose que l'énergie s'échange par paquets, les quanta."],
+["1903", "S", "Premier vol motorisé", "Les frères Wright volent 12 secondes, le 17 décembre."],
+["1904 à 1914", "C", "Canal de Panama", "Il évite aux navires le détour par le cap Horn."],
+["1905 et 1915", "S", "Relativité d'Einstein", "E = mc², puis la gravité vue comme une courbure de l'espace-temps.", 1],
+["1911", "S", "Noyau de l'atome", "Rutherford montre que l'atome est presque vide, avec un noyau minuscule."],
+["1912", "S", "Dérive des continents", "L'idée de Wegener ne sera admise que dans les années 1960."],
+["1914 à 1918", "T", "Première Guerre mondiale", "Près de dix millions de soldats tués.", 1],
+["1917", "T", "Révolution russe", "Les bolcheviks prennent le pouvoir ; l'URSS naît en 1922."],
+["1918 à 1920", "T", "Grippe espagnole", "Peut-être 50 millions de morts dans le monde."],
+["1922 à 1931", "C", "Christ Rédempteur", "Il domine Rio de Janeiro."],
+["1924", "S", "Enfant de Taung", "Un crâne d'australopithèque trouvé en Afrique du Sud : le berceau de l'humanité est africain."],
+["1927 à 1929", "S", "Expansion de l'Univers", "Lemaître la propose, Hubble la confirme par l'observation des galaxies."],
+["1928", "S", "Pénicilline", "Fleming découvre le premier antibiotique largement utilisé.", 1],
+["1929", "T", "Krach de Wall Street", "Début de la Grande Dépression."],
+["1930 à 1931", "C", "Empire State Building", "381 m montés en 410 jours environ."],
+["1933 à 1937", "C", "Golden Gate", "Travée record de 1 280 m, à San Francisco."],
+["1936", "S", "Machine de Turing", "Alan Turing décrit sur le papier le principe de l'ordinateur."],
+["1938", "S", "Fission nucléaire", "Hahn et Strassmann l'observent, Meitner et Frisch l'expliquent."],
+["1939 à 1945", "T", "Seconde Guerre mondiale", "60 à 70 millions de morts, dont six millions de Juifs assassinés dans la Shoah.", 1],
+["1945", "T", "Bombe atomique et ONU", "Hiroshima et Nagasaki en août ; l'Organisation des Nations unies naît en octobre."],
+["1947", "S", "Transistor", "La brique de toute l'électronique."],
+["1947", "T", "Indépendance de l'Inde", "La décolonisation s'étend à l'Asie puis à l'Afrique."],
+["1948", "T", "Droits de l'homme", "La Déclaration universelle est adoptée à Paris, le 10 décembre."],
+["1949", "T", "République populaire de Chine", "Proclamée par Mao Zedong."],
+["1953", "S", "Double hélice de l'ADN", "Watson et Crick, grâce notamment aux clichés de Rosalind Franklin.", 1],
+["1955", "S", "Vaccin contre la polio", "Le vaccin de Jonas Salk est déclaré sûr et efficace."],
+["1956 à 1960", "C", "Brasília", "Une capitale sortie de terre en quatre ans, dessinée par Costa et Niemeyer."],
+["1957", "T", "Traité de Rome", "Six pays fondent la Communauté économique européenne, ancêtre de l'Union."],
+["1957 et 1961", "S", "L'espace", "Spoutnik, premier satellite, puis Gagarine, premier humain en orbite."],
+["1959 à 1973", "C", "Opéra de Sydney", "Ses coques blanches deviennent l'emblème de l'Australie."],
+["1960", "S", "Laser", "Theodore Maiman fait fonctionner le premier."],
+["1965", "S", "Écho du Big Bang", "Penzias et Wilson publient la détection du fond diffus cosmologique."],
+["1967", "S", "Greffe du cœur", "La première est réalisée par Christiaan Barnard, au Cap."],
+["1969", "S", "Premiers pas sur la Lune", "Armstrong et Aldrin, le 21 juillet heure française.", 1],
+["1969", "S", "Arpanet", "Quatre ordinateurs reliés aux États-Unis : l'ancêtre d'Internet."],
+["1971", "S", "Microprocesseur", "Tout un processeur tient sur une puce."],
+["1974", "S", "Découverte de Lucy", "52 fragments d'un même squelette, mis au jour en Éthiopie."],
+["1977", "S", "Sondes Voyager", "Voyager 1 quitte la bulle du Soleil en 2012 : c'est l'objet humain le plus lointain."],
+["1978", "S", "Fécondation in vitro", "Naissance de Louise Brown, premier « bébé-éprouvette »."],
+["1986", "T", "Tchernobyl", "Le plus grave accident nucléaire civil, en Ukraine soviétique."],
+["1988 à 1994", "C", "Tunnel sous la Manche", "50 km, dont 38 sous la mer."],
+["1989", "S", "Le Web", "Inventé au CERN par Tim Berners-Lee.", 1],
+["1989", "T", "Chute du mur de Berlin", "La guerre froide s'achève ; l'URSS disparaît en 1991.", 1],
+["1990", "S", "Télescope Hubble", "Un observatoire en orbite, au-dessus de l'atmosphère."],
+["1994", "T", "Fin de l'apartheid", "Nelson Mandela est élu président de l'Afrique du Sud."],
+["1994 à 2012", "C", "Barrage des Trois-Gorges", "En Chine, la plus puissante centrale électrique du monde."],
+["1995", "S", "Première exoplanète", "Mayor et Queloz trouvent 51 Pegasi b autour d'une étoile semblable au Soleil."],
+["1996", "S", "Brebis Dolly", "Premier mammifère cloné à partir d'une cellule adulte."],
+["Depuis 1998", "C", "Station spatiale internationale", "La plus grande structure assemblée en orbite, habitée sans interruption depuis 2000."],
+["1998 à 2008", "C", "Grand collisionneur LHC", "Un anneau de 27 km sous la frontière franco-suisse : la plus grande machine jamais construite."],
+["2001", "T", "Attentats du 11 septembre", "Près de 3 000 morts aux États-Unis."],
+["2001 à 2004", "C", "Viaduc de Millau", "Environ 340 m au sommet des pylônes : plus haut que la tour Eiffel."],
+["2003", "S", "Génome humain", "Séquencé à environ 92 % ; la lecture complète arrive en 2022."],
+["2004 à 2010", "C", "Burj Khalifa", "828 m à Dubaï.", 1],
+["2007", "S", "Smartphone", "L'ordinateur connecté tient dans la poche."],
+["2010", "S", "Génome de Néandertal", "Il prouve le métissage avec sapiens. Svante Pääbo reçoit le prix Nobel en 2022."],
+["2012", "S", "Boson de Higgs et CRISPR", "Le CERN confirme la particule ; Charpentier et Doudna publient l'outil d'édition des gènes."],
+["2015", "S", "Ondes gravitationnelles", "LIGO détecte la fusion de deux trous noirs, un siècle après Einstein."],
+["2015", "T", "Accord de Paris", "195 pays s'engagent à limiter le réchauffement climatique."],
+["2019", "S", "Image d'un trou noir", "M87*, vu par un réseau mondial de radiotélescopes."],
+["2020", "T", "Pandémie de Covid-19", "Environ sept millions de morts déclarés, sans doute bien davantage."],
+["2020", "S", "Vaccins à ARN messager", "Autorisés moins d'un an après le séquençage du virus."],
+["2022", "S", "Télescope James-Webb", "Ses premières images montrent des galaxies nées peu après le Big Bang.", 1],
+["2022", "S", "IA générative", "Des programmes capables de converser et de rédiger touchent le grand public."],
+["1882 à aujourd'hui", "C", "Sagrada Família", "Sa tour centrale atteint 172,5 m le 20 février 2026 : c'est l'église la plus haute du monde, toujours en chantier.", 1]]}];
+const $=i=>document.getElementById(i);
+for(const r of E){const f=t=>t.replace(/ ([:;?!»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0');r.x=f(r.x);for(const e of r.e){e[3]=f(e[3]).replace(/(\d) (?=\d{3})/g,'$1\u00a0');e[0]=e[0].replace(/(\d) (?=\d{3})/g,'$1\u00a0')}}
+$('m').innerHTML=E.map(r=>`<section class="era" style="--b:${r.b};--c:${r.c}"><div class="in"><div class="hd"><div><h2>${r.n}</h2><p>${r.p}</p><p class="x">${r.x}</p><svg viewBox="0 -6 320 168" aria-hidden="true">${r.s}</svg></div></div><ol class="ev">${r.e.map(e=>`<li class="${e[1]}${e[4]?' k':''}"><span class="d">${e[0]} <i>· ${K[e[1]]}</i></span><h3>${e[2]}</h3><p>${e[3]}</p></li>`).join('')}</ol></div></section>`).join('');
+let f='';const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const L=[...document.querySelectorAll('.ev li')].map(l=>[l,N(l.textContent)]);
+$('fl').innerHTML=Object.entries({'':'Tout',...K,C:'Constructions'}).map(([k,v])=>`<button data-k="${k}" aria-pressed="${!k}">${v}</button>`).join('');
+const go=()=>{const q=N($('q').value.trim());let n=0;for(const[l,t]of L){const ok=(!f||l.classList.contains(f))&&t.includes(q);l.hidden=!ok;n+=ok}
+for(const s of document.querySelectorAll('.era'))s.hidden=!s.querySelector('li:not([hidden])');$('no').hidden=n>0;
+on3?.(q);
+if(!document.body.classList.contains('d3')&&$('m').getBoundingClientRect().top<0)$('m').scrollIntoView()};
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.k;for(const x of $('fl').children)x.setAttribute('aria-pressed',x===b);go()};
+$('q').oninput=go;
+// spirale : longueur d'arc proportionnelle au temps
+const P=[];let len=0;for(let i=0;i<=3000;i++){const a=i/3000*Math.PI*5.5,r=20+a*9,x=205+r*Math.cos(a),y=200+r*Math.sin(a);if(i){const p=P[i-1];len+=Math.hypot(x-p[0],y-p[1])}P.push([x,y,len])}
+const at=g=>P.findIndex(p=>p[2]>=len*(1-g/13.8)-1e-6);
+const seg=(a,b,c)=>`<polyline fill="none" stroke="${c}" stroke-width="26" points="${P.slice(at(a),at(b)+1).map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
+const lab=(g,t,dx,dy,an='middle')=>{const p=P[at(g)];return`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff6ea"/><text x="${p[0]+dx}" y="${p[1]+dy}" text-anchor="${an}">${t}</text>`};
+$('sp').innerHTML=seg(13.8,4.54,'#5a4a94')+seg(4.54,.539,'#d8452a')+seg(.539,.252,'#19a0ad')+seg(.252,.066,'#4cb364')+seg(.066,0,'#f0a92e')+lab(13.8,'Big Bang',4,-12)+lab(9,'9 Md d\'années',0,-12)+lab(4.54,'Terre',0,-12)+lab(2.4,'Oxygène',0,-12)+lab(.539,'Animaux',-12,-8,'end')+lab(0,'Nous',12,5,'start');
+// ---------- Vue 3D ----------
+const bar=document.querySelector('.bar'),B=document.body;let running=false,tick=()=>{};
+const view=d=>{B.classList.toggle('d3',d);$('tg').textContent=d?'Liste':'Vue 3D';d?$('v3').append(bar):$('m').before(bar);scrollTo(0,0);if(d&&!running){running=true;requestAnimationFrame(tick)}if(!d)running=false};
+const start=()=>{
+const T=THREE,cv=$('cv'),R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.outputEncoding=T.sRGBEncoding;R.setClearColor(0);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KC=['#9d8df0','#ea5133','#22b5c2','#5cc974','#f2ad34','#f3c6a6','#d160ad','#4c86f5','#d3dce2','#ff7f4a'];
+const BB=13.8e9,NOW=2026,GAP=.62,FK=5,LY=2.7,H=.1,SMAX=5,ZO=Math.log(2);let vr=false,cdN=13,D0=34;
+// date affichée -> années avant aujourd'hui
+const yr=d=>{if(/^Première|minutes/.test(d))return BB;if(/aujourd/.test(d))return 0;
+const m=d.match(/\d[\d\u00a0 ]*\d(?:,\d+)?|\d(?:,\d+)?/),v=m?parseFloat(m[0].replace(/[\u00a0 ]/g,'').replace(',','.')):0;
+if(d[0]==='+')return BB-v;if(/Md d/.test(d))return v*1e9;if(/M d/.test(d))return v*1e6;if(/ ans$/.test(d))return v;
+if(/^Ier/.test(d))return NOW+50;if(/^Xe/.test(d))return NOW-950;return /av\./.test(d)?NOW+v:NOW-v};
+const I=[];E.forEach((r,j)=>r.e.forEach(e=>I.push({j,e,ya:yr(e[0]),l:j<FK||e[1]==='S'?0:e[1]==='C'?-1:1,a:0,v:0,th:1,cnt:0,vis:false,ok:true,wx:1e9,sc:1,rep:-1,p:new T.Vector3()})));
+const n=I.length;I.forEach(o=>o.y=o.l*LY);$('nb').textContent=n;
+const ord=I.map((_,i)=>i).sort((a,b)=>I[b].ya-I[a].ya||I[b].l-I[a].l||a-b),rk=[];
+{const last={};for(const i of ord){const o=I[i];const g=o.ya>12e3&&o.ya<13e9?Math.max(.4,o.ya*.003):.4;if(last[o.l]!=null&&o.ya>last[o.l]-g)o.ya=last[o.l]-g;last[o.l]=o.ya}}
+// échelle du temps : réelle (p=1), atténuée (0<p<1) ou logarithmique (p=0) ; près d'aujourd'hui, 1 an reste 1 an
+const Y0=500,MODES=[[.25,'atténuée'],[0,'logarithmique'],[1,'réelle']];let mi=0;try{mi=+localStorage.getItem('frise-echelle')||0}catch(_){}mi=mi%3;
+let WP=MODES[mi][0],UB=BB,EA=[],FT=0;I.forEach(o=>o.yr=o.ya);
+const WF=y=>WP>=1?y:WP<=0?Y0*Math.log1p(y/Y0):(Math.pow(1+y/Y0,WP)-1)*Y0/WP,WI=u=>WP>=1?u:WP<=0?Y0*Math.expm1(u/Y0):Y0*(Math.pow(1+WP*u/Y0,1/WP)-1);
+const warp=()=>{I.forEach(o=>o.ya=WF(o.yr));const last={};for(const i of ord){const o=I[i];if(last[o.l]!=null&&o.ya>last[o.l]-.4)o.ya=last[o.l]-.4;last[o.l]=o.ya}
+UB=WF(BB);EA=E.map((r,j)=>I.find(o=>o.j===j).ya);FT=EA[FK]};warp();
+ord.sort((a,b)=>I[b].ya-I[a].ya||I[b].l-I[a].l||a-b);ord.forEach((i,k)=>rk[i]=k);
+const prio=I.map((_,i)=>i).sort((a,b)=>(I[b].e[4]|0)-(I[a].e[4]|0)||a-b);
+const lin=h=>new T.Color(h).convertSRGBToLinear();
+const S=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.5,900);
+{const s=new T.Scene(),g=new T.BoxGeometry(1,1,1);s.background=new T.Color(0x14121f);
+for(const[c,px,py,pz,sx,sy,sz]of[[6,0,9,2,9,.2,6],[4,-9,2,5,.2,7,5],[2,9,-1,4,.2,5,4],[1.5,0,0,10,10,2,.2]]){const m=new T.Mesh(g,new T.MeshBasicMaterial({color:new T.Color(c,c*.96,c*.9)}));m.position.set(px,py,pz);m.scale.set(sx,sy,sz);s.add(m)}
+const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(s,.03).texture;pm.dispose()}
+const sun=new T.DirectionalLight(0xfff0dd,.95);sun.position.set(-6,8,9);S.add(sun,new T.AmbientLight(0xffffff,.25));
+// pièces
+const q2=a=>new T.Vector2(a[0],a[1]);
+const body=new T.LatheGeometry([[0,-H],[.95,-H],[.95,-H],[1,-H+.04],[1,-H+.04],[1,H-.04],[1,H-.04],[.96,H],[.96,H],[.9,H],[.9,H],[.87,H-.035]].map(q2),56);body.rotateX(Math.PI/2);
+const bm=new T.InstancedMesh(body,new T.MeshStandardMaterial({metalness:.75,roughness:.32,side:T.DoubleSide}),n);
+I.forEach((o,i)=>bm.setColorAt(i,lin(KC[o.j])));
+const CE=Math.ceil(Math.sqrt(n)),AS=Math.min(CE>12?3072:2048,R.capabilities.maxTextureSize),A=document.createElement('canvas');A.width=A.height=AS;const cs=AS/CE;
+const atlas=new T.CanvasTexture(A);atlas.encoding=T.sRGBEncoding;atlas.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
+const fg=new T.CircleGeometry(.885,48),cell=new Float32Array(n*2);I.forEach((o,i)=>{cell[i*2]=(i%CE)/CE;cell[i*2+1]=1-(Math.floor(i/CE)+1)/CE});
+fg.setAttribute('cell',new T.InstancedBufferAttribute(cell,2));
+const fm=new T.MeshStandardMaterial({map:atlas,metalness:.1,roughness:.75,envMapIntensity:.35});
+fm.onBeforeCompile=s=>{s.vertexShader='attribute vec2 cell;\n'+s.vertexShader.replace('#include <uv_vertex>',`vUv=uv/${CE}.+cell;`)};
+const faces=new T.InstancedMesh(fg,fm,n);bm.frustumCulled=faces.frustumCulled=false;S.add(bm,faces);
+const HC=document.createElement('canvas');HC.width=HC.height=640;const hT=new T.CanvasTexture(HC);hT.encoding=T.sRGBEncoding;hT.anisotropy=4;
+const hero=new T.Mesh(new T.CircleGeometry(.885,64),new T.MeshStandardMaterial({map:hT,metalness:.1,roughness:.75,envMapIntensity:.35}));hero.visible=false;S.add(hero);
+const wm=new T.MeshBasicMaterial({color:lin('#ffe2bd'),transparent:true,opacity:.3,depthWrite:false}),wg=new T.CylinderGeometry(1,1,1,8);
+const wires=[0,1,2,3,4].map(()=>{const m=new T.Mesh(wg,wm);m.frustumCulled=false;S.add(m);return m});
+const setW=(m,x1,y1,x2,y2,r)=>{m.visible=x2>x1;m.position.set((x1+x2)/2,(y1+y2)/2,0);m.rotation.z=Math.atan2(y2-y1,x2-x1)-Math.PI/2;m.scale.set(r,Math.hypot(x2-x1,y2-y1)||1,r)};
+// face gravée : illustration de l'époque + date
+const imgs=[];let sel=-1;
+const face=(c,i,px,py,s)=>{const o=I[i],col=new T.Color(KC[o.j]);c.save();c.translate(px,py);
+c.fillStyle='#'+col.clone().lerp(new T.Color('#0a0612'),.12).getHexString();c.fillRect(0,0,s,s);
+const im=imgs[o.j];if(im){const w=s*.58;c.drawImage(im,(s-w)/2,s*.2,w,w*168/320)}
+c.fillStyle='#17102e';c.textAlign='center';c.textBaseline='middle';
+const d=o.e[0],w=d.split(' ');let ls=[d];if(d.length>12){let k=1,b=99;for(let m=1;m<w.length;m++){const z=Math.max(w.slice(0,m).join(' ').length,w.slice(m).join(' ').length);if(z<b){b=z;k=m}}ls=[w.slice(0,k).join(' '),w.slice(k).join(' ')].filter(Boolean)}
+const mx=Math.max(...ls.map(l=>l.length)),fs=Math.min(s*.15,s*.72/(mx*.54));c.font=`700 ${fs}px "Familjen Grotesk",system-ui,sans-serif`;
+ls.forEach((l,k)=>c.fillText(l,s/2,s*.68+(k-(ls.length-1)/2)*fs*1.08));c.restore()};
+let pq=0;const paint=()=>{if(!pq)pq=setTimeout(paint2,60)},paint2=()=>{pq=0;const c=A.getContext('2d');I.forEach((o,i)=>face(c,i,(i%CE)*cs,Math.floor(i/CE)*cs,cs));atlas.needsUpdate=true;if(sel>=0){face(HC.getContext('2d'),sel,0,0,640);hT.needsUpdate=true}};
+E.forEach((r,j)=>{const im=new Image(),hx='#'+new T.Color(KC[j]).lerp(new T.Color('#0a0612'),.12).getHexString();
+im.onload=()=>{imgs[j]=im;paint()};
+im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="336" viewBox="0 -6 320 168"><g fill="#17102e" color="#17102e">${r.s.split(r.b).join(hx)}</g></svg>`)});
+// état : temps au centre (années avant aujourd'hui), échelle (unités par an, en log), gros plan
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ss=t=>(t=clamp(t,0,1),t*t*(3-2*t));
+let halfF=.4,W=1,Ht=1,phone=false,minD=4.5,roll=0,hh=.36,sMin=1e-9,zs=-99,tzs=-99,zsL=1,tc=UB/2,ttc=UB/2,cl=0,tcl=0,cdB=D0,cdR=D0,far=1,cy=0,vel=0,anc=null,dirty=true,fl=false,cardC=-1;
+let touch=matchMedia('(pointer:coarse)').matches,seen=false,LB=[],ms=null,wh=false;
+const size=()=>{const w=innerWidth,h=innerHeight;if(!w||!h)return;const all=tzs<=Math.log(sMin)+.01;W=w;Ht=h;phone=W<700;R.setSize(W,Ht,false);cam.aspect=W/Ht;
+roll=W<Ht?Math.atan(Ht/W)*.82:.16;hh=Math.tan(cam.fov*Math.PI/360);vr=W<Ht&&W<700;cdN=vr?clamp(3.75/(hh*cam.aspect),13,26):13;D0=cdN*(vr?1.6:2.6);const half=vr?hh:Math.min(hh*cam.aspect/Math.cos(roll),hh/Math.sin(roll));
+halfF=half;sMin=2*D0*half/(vr?1.25:1.5)/UB;minD=Math.max(phone?5:4.5,1.35/(hh*Math.min(1,cam.aspect)));
+tzs=all?Math.log(sMin):clamp(tzs,Math.log(sMin)-ZO,Math.log(SMAX));if(all)zs=tzs;
+phone?cam.setViewOffset(W,Ht,0,Ht*.11,W,Ht):cam.clearViewOffset();cam.updateProjectionMatrix()};
+let dpr=Math.min(devicePixelRatio||1,2);R.setPixelRatio(dpr);
+const clampT=(t,s)=>{const a=hh*cam.aspect,m=(.4+.45*far)*cdB*(vr?hh:a+(halfF-a)*far)/s;return clamp(t,Math.min(UB/2,m),Math.max(UB/2,UB-m))};
+const fmt=y=>{const f=(v,u)=>(v<10?v.toFixed(1).replace('.',','):Math.round(v))+u;if(y>=1e9)return f(y/1e9," Md d'années");if(y>=1e6)return f(y/1e6," M d'années");
+if(y<1.5)return'1 an';const p=10**Math.max(0,Math.floor(Math.log10(y))-1);return(Math.round(y/p)*p).toLocaleString('fr-FR')+' ans'};
+const cluster=s=>{const vis=[[],[],[]];for(const o of I){o.cnt=0;o.vis=false;o.rep=-1}
+for(const i of sel>=0?[sel,...prio]:prio){const o=I[i];if(!o.ok||o.vis)continue;let b=-1,m=GAP/s;for(const k of vis[o.l+1]){const d=Math.abs(I[k].ya-o.ya);if(d<m){m=d;b=k}}
+if(b<0){o.vis=true;vis[o.l+1].push(i)}else{I[b].cnt++;o.rep=b}}};
+const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${E[j].n}</span><span>${rk[i]+1} / ${n}</span></div><b>${e[0]} · ${K[e[1]]}</b><h2>${e[2]}</h2><p>${e[3]}</p>`+(cnt?`<p class="m">+ ${cnt} autre${cnt>1?'s':''} au même endroit à cette échelle. ${touch?'Touchez':'Cliquez'} pour ouvrir la pile.</p>`:'')};
+const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;tcl=0;return}$('cd').hidden=false;card();face(HC.getContext('2d'),i,0,0,640);hT.needsUpdate=true};
+const hush=()=>{if(!seen){seen=true;$('hn').hidden=true}};
+const nearAny=t=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].ok){const d=Math.abs(I[i].ya-t);if(d<m){m=d;b=i}}return b};
+const nearVis=()=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].vis){const d=Math.abs(I[i].wx)+(sel>=0&&I[i].l!==I[sel].l?.3:0);if(d<m){m=d;b=i}}return b};
+// rail : on avance de pièce en pièce ; entre deux pièces, l'échelle s'adapte pour que le fil défile à vitesse constante à l'écran
+const NS=16,rail={on:false,p:0,t:null,v:0,hold:0};let RL=[],RS=[],RG=[],RP=[],IX=new Map(),zoff=0;
+const prof=(k,f)=>{const L=RS[k]+(RS[k+1]-RS[k])*f;return L-Math.sin(Math.PI*f)*Math.max(0,L-RP[k])};
+const build=()=>{RL=ord.filter(i=>I[i].ok);const m=RL.length;IX=new Map(RL.map((i,k)=>[i,k]));rail.on=false;
+RS=RL.map((i,k)=>{const o=I[i],ds=[];let same=1e99;for(let j=Math.max(0,k-6);j<Math.min(m,k+7);j++)if(j!==k){const q=I[RL[j]],d=Math.abs(q.ya-o.ya);if(d>0)ds.push(d);if(q.l===o.l)same=Math.min(same,d)}
+ds.sort((a,b)=>a-b);const v=Math.max(1.2*GAP/same,3/(ds[1]||ds[0]||1e9));return Math.min(Math.log(SMAX),Math.log(v>0&&isFinite(v)?v:1e-9))});
+RP=[];RG=[];for(let k=0;k<m-1;k++){const D=I[RL[k]].ya-I[RL[k+1]].ya;RP[k]=D>0?Math.log(4/D):1e9;const T=new Float64Array(NS+1);let pv=Math.exp(-prof(k,0));
+for(let j=1;j<=NS;j++){const c=Math.exp(-prof(k,j/NS));T[j]=T[j-1]+(pv+c)/2;pv=c}for(let j=1;j<=NS;j++)T[j]/=T[NS]||1;RG[k]=T}
+$('rl').innerHTML=E.map((r,j)=>`<i style="flex:${RL.filter(i=>I[i].j===j).length} 0 0;background:${KC[j]}"></i>`).join('')+'<b></b>'};
+const locate=t=>{const m=RL.length;if(m<2||t>=I[RL[0]].ya)return 0;if(t<=I[RL[m-1]].ya)return m-1;let lo=0,hi=m-1;while(hi-lo>1){const md=lo+hi>>1;I[RL[md]].ya>=t?lo=md:hi=md}
+const t0=I[RL[lo]].ya,D=t0-I[RL[hi]].ya;if(!(D>0))return lo;const T=RG[lo],u=(t0-t)/D;let j=0;while(j<NS-1&&T[j+1]<u)j++;return lo+(j+(u-T[j])/((T[j+1]-T[j])||1))/NS};
+const applyRail=()=>{const m=RL.length;if(!m)return;rail.p=clamp(rail.p,0,m-1);const k=Math.min(Math.floor(rail.p),m-2),f=rail.p-k;
+if(k<0){ttc=tc=I[RL[0]].ya;tzs=RS[0]+zoff}else{const t0=I[RL[k]].ya,D=t0-I[RL[k+1]].ya,T=RG[k],x=f*NS,j=Math.min(NS-1,Math.floor(x));ttc=tc=t0-D*(T[j]+(T[j+1]-T[j])*(x-j));tzs=prof(k,f)+zoff}
+tzs=clamp(tzs,Math.log(sMin),Math.log(SMAX));anc=null;fl=false;pick(RL[Math.round(rail.p)])};
+const startRail=()=>{const m=RL.length;if(!m)return false;if(rail.on)return true;const ix=sel>=0?IX.get(sel):null;
+const p=ix!=null&&Math.abs(I[sel].ya-tc)*Math.exp(zs)<1?ix:locate(tc),k=Math.min(Math.floor(p),m-2);
+rail.p=p;rail.v=0;rail.t=null;rail.on=true;zoff=far>.5||k<0?0:tzs-prof(k,p-k);return true};
+// aller à une pièce : l'échelle s'ajuste pour que ses voisines soient à quelques pièces de distance
+const fly=i=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;const k=IX.get(i);tzs=clamp(k!=null?RS[k]:0,Math.log(sMin),Math.log(SMAX));ttc=I[i].ya;fl=true;pick(i)};
+const step=g=>{hush();const on=rail.on;if(!startRail())return;rail.t=clamp(Math.round(on&&rail.t!=null?rail.t:rail.p)+(sel<0?0:g),0,RL.length-1);rail.v=0};
+const V=new T.Vector3(),V2=new T.Vector3(),toS=v=>(V.copy(v).project(cam),[(V.x+1)*W/2,(1-V.y)*Ht/2,V.z]);
+const ray=new T.Raycaster(),ndc=new T.Vector2();
+const rayX=(px,py)=>{ndc.set(px/W*2-1,1-py/Ht*2);ray.setFromCamera(ndc,cam);const o=ray.ray.origin,d=ray.ray.direction,t=-o.z/d.z;return t>0&&isFinite(t)?o.x+d.x*t:null};
+const nearS=(px,py)=>{let b=-1,m=1e9;for(let i=0;i<n;i++)if(I[i].vis&&Math.abs(I[i].wx)<300){const s=toS(V2.set(I[i].wx,I[i].y,0));if(s[2]>1)continue;const d=Math.hypot(s[0]-px,s[1]-py);if(d<m){m=d;b=i}}return[b,m]};
+const hit=(px,py,tol)=>{ndc.set(px/W*2-1,1-py/Ht*2);ray.setFromCamera(ndc,cam);const o=ray.ray.origin,d=ray.ray.direction;
+if(sel>=0&&I[sel].a>.5&&ray.ray.distanceToPoint(I[sel].p)<I[sel].sc)return sel;if(tcl)return-1;
+let b=-1,m=1e9;for(let i=0;i<n;i++)if(I[i].vis&&Math.abs(I[i].wx)<300)for(const k of[-H,H]){const t=(I[i].wx+k-o.x)/d.x;if(t>0&&t<m&&Math.hypot(o.y+d.y*t-I[i].y,o.z+d.z*t)<1.04){m=t;b=i}}
+if(b<0){const[c,e]=nearS(px,py);if(e<tol)b=c}return b};
+const zoom=(k,px,py)=>{hush();rail.on=false;vel=0;fl=false;if(tcl){if(k>1)tcl=0;return}
+const lo=Math.log(sMin)-ZO,hi=Math.log(SMAX);if(k<1&&tzs>=hi-1e-6){const i=sel>=0&&I[sel].vis?sel:nearVis();if(i>=0){pick(i);ttc=I[i].ya;tcl=1;anc=null}return}
+tzs=clamp(tzs-Math.log(k),lo,hi);const xw=px==null?null:rayX(px,py);anc=xw==null?null:{t:tc-xw/Math.exp(zs),px,py}};
+const open=h=>{let lo=I[h].ya,hi=lo;for(const o of I)if(o.rep===h){lo=Math.min(lo,o.ya);hi=Math.max(hi,o.ya)}
+ttc=(lo+hi)/2;tzs=clamp(Math.max(tzs+.7,Math.log((vr?.8*cdN*hh:13*hh*cam.aspect)/Math.max(hi-lo,.4))),Math.log(sMin),Math.log(SMAX));anc=null;vel=0;hush();pick(h)};
+// gestes
+const P3=new Map();let moved=0,pinch=0,lt=0;
+const pan=(dx,dy)=>{rail.on=false;const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],l=Math.max(ux*ux+uy*uy,30),d=-(dx*ux+dy*uy)/l,s=Math.exp(zs);tc=ttc=clampT(tc-d/s,s);anc=null;fl=false;return d};
+const drag=(dx,dy)=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],d=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(phone?95:120);if(!startRail())return 0;rail.t=null;rail.p+=d;applyRail();return d};
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size)moved=0;P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99}cv.classList.add('g')});
+cv.addEventListener('pointermove',e=>{const p=P3.get(e.pointerId);
+if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);if(h>=0&&!tcl){pick(h);hush()}}return}
+const dx=e.clientX-p[0],dy=e.clientY-p[1];P3.set(e.pointerId,[e.clientX,e.clientY]);
+if(P3.size===2){const[a,b]=[...P3.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0&&d>0)zoom(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;return}
+moved+=Math.hypot(dx,dy);if(moved>6){hush();const t=performance.now();if(tcl){const d=drag(dx,dy);rail.v=clamp(d/Math.max(8,t-lt)*16,-1.2,1.2)}else{const d=pan(dx,dy);vel=d/Math.max(8,t-lt)*16;snap=1;if(touch)pick(nearVis())}lt=t}});
+const up=e=>{const was=P3.delete(e.pointerId);if(!P3.size)cv.classList.remove('g');if(!was||e.type==='pointercancel')return;
+if(moved<=6){const lb=LB.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
+const h=hit(e.clientX,e.clientY,touch?34:14);
+if(h<0){if(tcl)tcl=0;else if(far>.9)pick(-1)}else if(tcl&&h===sel)tcl=0;else if(I[h].cnt&&h===sel||I[h].cnt>3)open(h);else if(h!==sel||Math.abs(I[h].wx)>1.5){hush();pick(h);ttc=I[h].ya;anc=null;rail.on=false}else{hush();tcl=1;rail.on=false;ttc=I[h].ya;anc=null}}
+else if(performance.now()-lt>60){rail.v=0;vel=0}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();wh=true;const u=e.deltaMode===1?18:e.deltaMode===2?300:1;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){hush();rail.on=false;anc=null;snap=1;const d=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;ttc=clampT(ttc-d*u*cdR*.0009/Math.exp(zs),Math.exp(zs));return}zoom(Math.exp(clamp(e.deltaY*u,-240,240)*(e.ctrlKey?.012:.0035)),e.clientX,e.clientY)},{passive:false});
+{const el=$('rl'),go=e=>{const q=el.getBoundingClientRect();if(!RL.length)return;hush();tcl=0;zoff=0;rail.on=true;rail.t=null;rail.v=0;rail.hold=performance.now()+250;rail.p=clamp((e.clientX-q.left)/q.width,0,1)*(RL.length-1);applyRail()};
+el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}el.dataset.d=1;go(e)});el.addEventListener('pointermove',e=>{if(el.dataset.d)go(e)});
+for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{delete el.dataset.d;rail.hold=0})}
+cv.addEventListener('pointerleave',()=>{ms=null;wh=false});
+const all=()=>{tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
+addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const a={ArrowRight:()=>step(1),ArrowLeft:()=>step(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
+$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('zi').onclick=()=>zoom(.25);$('zo').onclick=()=>zoom(4);$('al').onclick=all;
+$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour aller de pièce en pièce. La barre colorée saute d\'une époque à l\'autre.':'Glissez le long du fil, molette pour zoomer, flèches ou ‹ › pièce par pièce. La barre colorée saute d\'une époque à l\'autre.';
+on3=q=>{I.forEach((o,i)=>o.ok=!L[i][0].hidden);build();dirty=true;if(sel>=0&&!I[sel].ok)pick(-1);if(q){const i=ord.find(i=>I[i].ok);if(i!=null){tcl=0;fly(i)}}};
+$('eras').innerHTML=E.map((r,j)=>`<button style="--k:${KC[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
+const EB=[...$('eras').children].map((b,j)=>{const o={b,j,A:EA[j],Z:j<9?EA[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>{hush();tcl=0;anc=null;rail.on=false;fl=false;ttc=(o.A+o.Z)/2;tzs=clamp(Math.log((vr?1.5*cdN*hh:1.5*13*hh*cam.aspect)/(o.A-o.Z)),Math.log(sMin),Math.log(SMAX))};return o});
+const scL=()=>$('sc').textContent='Échelle : '+MODES[mi][1];scL();
+$('sc').onclick=()=>{hush();const k=sel;mi=(mi+1)%3;WP=MODES[mi][0];try{localStorage.setItem('frise-echelle',mi)}catch(_){}const keep=WI(clamp(tc,0,UB));warp();EB.forEach(o=>{o.A=EA[o.j];o.Z=o.j<9?EA[o.j+1]:-1});build();dirty=true;rail.on=false;vel=0;anc=null;size();
+if(k>=0){tcl=0;fly(k);tc=ttc;zs=tzs}else{const wasFar=far>.9;tzs=zs=wasFar?Math.log(sMin):clamp(zs,Math.log(sMin),Math.log(SMAX));tc=ttc=wasFar?UB/2:clampT(WF(keep),Math.exp(zs))}scL()};
+build();const RT_=()=>$('rl').lastChild;
+const LL=[...$('lanes').children].map(b=>({b,w:b.offsetWidth||90}));
+$('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
+// boucle
+const M=new T.Matrix4(),Q0=new T.Quaternion().setFromEuler(new T.Euler(0,-Math.PI/2,0)),Q=new T.Quaternion(),PO=new T.Vector3(),SC=new T.Vector3(),UP=new T.Vector3(),FW=new T.Vector3(),DR=new T.Vector3(),TG=new T.Vector3(),N=new T.Vector3(),RT=new T.Vector3(),Q0v=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,-1),new T.Vector3(-1,0,0)));
+let snap=0,last=0,slow=0,cnt=0,swT='',vo=.04;
+tick=now=>{if(!running)return;requestAnimationFrame(tick);const dt=clamp((now-last)/1000||.016,.001,.05),raw=now-last;last=now;
+if(!document.hidden&&raw<500){slow+=raw;if(++cnt===50){if(slow/50>30&&dpr>1){dpr=Math.max(1,dpr-.5);R.setPixelRatio(dpr);size()}slow=cnt=0}}
+const ez=calm?1:1-Math.exp(-dt*9);
+if(rail.on&&!P3.size&&!$('rl').dataset.d&&now>rail.hold){const m=RL.length-1;if(rail.t==null){if(Math.abs(rail.v)>.012&&rail.p>0&&rail.p<m){rail.p+=rail.v*dt*60;rail.v*=Math.exp(-dt*3.5)}else rail.t=clamp(Math.round(rail.p),0,m)}
+if(rail.t!=null){rail.p+=(rail.t-rail.p)*(calm?1:1-Math.exp(-dt*10));if(Math.abs(rail.t-rail.p)<.004){rail.p=rail.t;applyRail();rail.on=false}}if(rail.on)applyRail()}
+if(!P3.size&&!rail.on){if(Math.abs(vel)>.002){tc=ttc=clampT(tc-vel/Math.exp(zs),Math.exp(zs));vel*=Math.exp(-dt*4);if(touch&&!tcl)pick(nearVis())}
+else if(snap&&Math.abs(ttc-tc)*Math.exp(zs)<.05){snap=0;vel=0;const i=nearVis();if(i>=0&&Math.abs(I[i].wx)<5){ttc=I[i].ya;pick(i)}}}
+{const k=rail.on?rail.p:sel>=0?IX.get(sel):null;if(k!=null&&RL.length>1)RT_().style.left=(k/(RL.length-1)*100).toFixed(2)+'%'}
+zs+=(tzs-zs)*ez;if(Math.abs(tzs-zs)<2e-4){zs=tzs;fl=false}cl+=(tcl-cl)*ez;
+const sR=Math.exp(zs),s=Math.max(sR,sMin);cdB=clamp(D0*sMin/sR,cdN,D0*2);far=ss((Math.min(cdB,D0)-cdN)/(D0-cdN));
+const clS=sel>=0?ss(cl):0;cdR=cdB+(minD-cdB)*clS;
+ttc=clampT(ttc,s);tc+=(ttc-tc)*ez;
+if(!phone&&W<1100)cam.setViewOffset(W,Ht,W*.19*clS,0,W,Ht);
+if(vr){vo+=((sel>=0?.17:.07)-vo)*ez;cam.setViewOffset(W,Ht,0,Ht*vo,W,Ht)}
+vr?DR.set(-.8,0,1).normalize():DR.set(-.95+.6*far,.34-.06*far,1).normalize();
+const sc=1+Math.max(0,cdR-cdN+1)*.034,lift=1.2+sc*1.2+clS*1.5;
+cy+=((sel>=0?I[sel].y:0)-cy)*ez;TG.set(0,vr?0:(cy+(sel>=0?(phone?2:1.1):0))*(1-far),0);
+if(sel>=0)TG.lerp(I[sel].p,clS*ss(I[sel].a));
+cam.position.copy(TG).addScaledVector(DR,cdR);cam.up.set(0,1,0);cam.lookAt(TG);cam.rotateZ(vr?Math.PI/2:-roll*far);cam.updateMatrixWorld();
+if(anc){const xw=rayX(anc.px,anc.py);if(xw!=null&&!P3.size||xw!=null&&P3.size===2)tc=ttc=clampT(anc.t+xw/s,s);if(zs===tzs)anc=null}
+UP.set(0,1,0).applyQuaternion(cam.quaternion);FW.set(0,0,1).applyQuaternion(cam.quaternion);RT.set(1,0,0).applyQuaternion(cam.quaternion);
+if(wh&&ms&&!P3.size&&!tcl&&zs===tzs){const h=hit(ms[0],ms[1],14);if(h>=0)pick(h);wh=false}
+if(dirty||zs!==zsL){cluster(s);zsL=zs;dirty=false;if(sel>=0&&!I[sel].vis&&!fl){const r=I[sel].rep;tcl=0;pick(r>=0?r:-1)}}
+if(sel>=0&&I[sel].cnt!==cardC)card();
+const ea=calm?1:1-Math.exp(-dt*11);
+for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
+if(Math.abs(o.wx)>300||o.v<.004){M.makeScale(0,0,0);bm.setMatrixAt(i,M);faces.setMatrixAt(i,M);if(i===sel)o.p.set(clamp(o.wx,-300,300),o.y,0);continue}
+o.sc=1+(sc-1)*o.a;const th=1+(o.th-1)*(1-o.a),k=o.j>=FK?1-.45*(1-clS):1,z=o.sc*o.v;
+PO.set(o.wx,o.y,0);vr?PO.addScaledVector(RT,(o.l>0?-1:1)*1.4*sc*o.a):PO.addScaledVector(UP,lift*k*o.a);PO.addScaledVector(FW,(o.j>=FK?1.9:.9)*sc*o.a);if(i===sel)o.p.copy(PO);
+Q.copy(vr?Q0v:Q0).slerp(cam.quaternion,o.a);SC.set(z,z,z*th);M.compose(PO,Q,SC);bm.setMatrixAt(i,M);N.set(0,0,1).applyQuaternion(Q);
+if(i===sel){hero.position.copy(PO).addScaledVector(N,(H*th-.02)*z);hero.quaternion.copy(Q);hero.scale.setScalar(z)}
+PO.addScaledVector(N,(H*th-.033)*z);SC.setScalar(z);M.compose(PO,Q,SC);faces.setMatrixAt(i,M)}
+hero.visible=sel>=0&&I[sel].v>.01&&Math.abs(I[sel].wx)<300;bm.instanceMatrix.needsUpdate=faces.instanceMatrix.needsUpdate=true;
+// fils : principal, puis trois fils à partir de l'agriculture
+const r=.022+cdR*.0009,c4=x=>clamp(x,-400,400),xB=c4((tc-UB)*s-3),xN=c4(tc*s+3),xf=(tc-FT)*s-1;
+setW(wires[0],xB,0,xN,0,r);for(const k of[1,-1]){const a=k>0?1:3;setW(wires[a],c4(xf),k*LY,xN,k*LY,r);setW(wires[a+1],xf-1.8,0,xf,k*LY,r);wires[a+1].visible=Math.abs(xf)<400}
+R.render(S,cam);
+$('ti').style.opacity=far>.85&&!(phone&&Ht<600)?1:0;
+// largeur de temps visible
+const xs=[rayX(0,Ht/2),rayX(W,Ht/2),rayX(W/2,70),rayX(W/2,Ht-90)].filter(v=>v!=null),xL=Math.min(...xs),xR=Math.max(...xs);
+if(xs.length>1){const t='À l\'écran : environ '+fmt(Math.min(BB,Math.abs(WI(clamp(tc-xL/s,0,UB))-WI(clamp(tc-xR/s,0,UB)))));if(t!==swT)$('sw').textContent=swT=t}
+const used=[];if(sel>=0){const p=toS(I[sel].p),z=Math.abs(p[1]-toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc))[1]);used.push([p[0]-z,p[1]-z,p[0]+z,p[1]+z])}
+// pastilles « + N » sur les piles
+const cls=[];if(clS<.3)for(let i=0;i<n;i++){const o=I[i];if(o.vis&&o.cnt&&i!==sel&&o.wx>xL-2&&o.wx<xR+2)cls.push(o)}cls.sort((a,b)=>b.cnt-a.cnt);
+BD.forEach((b,k)=>{const o=cls[k];let ok=false;if(o){const p=toS(V2.set(o.wx,o.y,0).addScaledVector(vr?RT:UP,vr?(o.l>0?-1.1:1.1):1.05)),t='+ '+o.cnt,w=14+t.length*7,q=vr?(o.l>0?[p[0]-w,p[1]-11,p[0],p[1]+11]:[p[0],p[1]-11,p[0]+w,p[1]+11]):[p[0]-w/2,p[1]-22,p[0]+w/2,p[1]];
+ok=p[2]<1&&q[1]>60&&q[3]<Ht-120&&!used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]);if(ok){used.push(q);if(b.textContent!==t)b.textContent=t;b.style.transform=`translate(${q[0]|0}px,${q[1]|0}px)`}}b.style.visibility=ok?'visible':'hidden'});
+LB=[];const steep=vr||roll*far>.5,off=1.5+cdR*.02;
+LL.forEach((o,k)=>{const p=toS(V2.set(xf,(1-k)*LY,0)),bx=vr?clamp(p[0]-o.w/2,4,W-o.w-4):p[0]-o.w-8,by=p[1]-(vr?40:28),ok=far<.5&&clS<.3&&Math.abs(xf)<300&&p[2]<1&&bx>4&&p[0]<W&&by>66&&by<Ht-128;o.b.style.visibility=ok?'visible':'hidden';if(ok){o.b.style.transform=`translate(${bx|0}px,${by|0}px)`;used.push([bx,by,bx+o.w,by+22])}});
+for(const o of EB){let ok=false;const x1=Math.max((tc-o.A)*s,xL),x2=Math.min((tc-o.Z)*s,xR);
+if(x2>x1&&clS<.3){const m=(x1+x2)/2,e=m>xf?LY:0,pa=toS(V2.set(x1,0,0)),pb=toS(V2.set(x2,0,0));
+if(Math.hypot(pb[0]-pa[0],pb[1]-pa[1])>(steep?30:o.w*.5))for(const side of[-1,1]){const p0=toS(V2.set(m,0,0)),p=toS(V2.set(m,side*e,0).addScaledVector(UP,steep?0:side*off));if(p[2]>1)break;
+const dr=e?(p[0]>=p0[0]?1:-1):-side,bx=steep?(dr>0?p[0]+16:p[0]-o.w-16):p[0]-o.w/2,by=p[1]-(steep?13:side<0?4:24),q=[bx,by,bx+o.w,by+26,o.b];
+ok=bx>2&&bx+o.w<W-2&&by>(steep&&side>0?130:66)&&by<Ht-128&&!used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]);if(ok){used.push(q);LB.push(q);o.b.style.transform=`translate(${bx|0}px,${by-9|0}px)`;break}}}
+o.b.style.visibility=ok?'visible':'hidden'}
+if(sel>=0&&!phone){const c=$('cd'),p=toS(I[sel].p),e=toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc)),z=Math.abs(e[1]-p[1])+18,w=330,h=c.offsetHeight;let l=p[0]+z;if(l+w>W-12)l=p[0]-z-w;l=clamp(l,12,W-w-12);c.style.transform=`translate(${l|0}px,${clamp(p[1]-h/2,118,Math.max(118,Ht-h-118))|0}px)`}};
+addEventListener('resize',size);size();zs=tzs=Math.log(sMin);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();view(false)});
+document.fonts?.ready.then(paint);self.dbg=()=>({sel,s:Math.exp(zs),far,tcl,tc,vis:I.filter(o=>o.vis).length,bad:ord.map(i=>I[i]).filter((o,k,a)=>k&&o.ya>a[k-1].ya).length,ya:I.map(o=>Math.round(o.ya))})};
+for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>{if(B.classList.contains('d3'))e.preventDefault()},{passive:false});
+$('tg').onclick=()=>view(!B.classList.contains('d3'));
+try{if(!self.THREE)throw 0;start();view(true)}catch(e){console.warn(e);$('v3').remove();$('tg').remove();B.classList.remove('d3')}
+}</script></body></html>
