@@ -37,6 +37,8 @@ body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
 #et.on{animation:et 2.8s ease forwards}
 @keyframes et{0%{opacity:0;transform:scale(.94);filter:blur(8px)}16%{opacity:1;transform:none;filter:none}68%{opacity:1}100%{opacity:0;transform:scale(1.03)}}
 #cl{position:absolute;left:0;top:0;height:2px;margin-top:-1px;background:#fff6ea8c;transform-origin:0 50%;pointer-events:none;visibility:hidden}
+#tt{position:absolute;left:0;top:0;padding:5px 11px;border-radius:12px;background:#0b0818e6;color:#fff6ea;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:2}#tt i{font-style:normal;font-weight:500;opacity:.75}#tt b{color:#ffd27a}#tt[hidden]{display:none}
+#lanes span{cursor:pointer}
 #cd .mo{display:none}
 @media(max-width:699px){#cd{pointer-events:auto;cursor:pointer}#cd:not(.x) p{display:none}#cd:not(.x) h2{margin-bottom:0}#cd:not(.x) .mo{display:block;margin-top:2px;font-size:14px;font-weight:700;color:#a82d09}#ep{font-size:14px;max-width:calc(100% - 200px)}}
 @media(max-width:699px){#cd{left:12px;right:12px;width:auto;top:auto;bottom:114px;padding:13px 16px;transform:none!important}#cd h2{font-size:22px}}
@@ -44,7 +46,7 @@ body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
 </style>
 <div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
 <p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. Dès l'apparition de la vie, un fil parallèle suit les espèces ; à partir de l'agriculture, le fil se divise en trois.</p></div>
-<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><p id="hi"><span id="hn"></span><span id="sw"></span></p><div id="cl"></div><div id="cd" aria-live="polite" hidden></div>
+<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><p id="hi"><span id="hn"></span><span id="sw"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden></div>
 <div id="rl" aria-hidden="true"></div><button id="sc"></button><div id="ct"><button id="pv" aria-label="Pièce précédente">‹</button><button id="zo" aria-label="Dézoomer">−</button><button id="al">Tout voir</button><button id="zi" aria-label="Zoomer">+</button><button id="nx" aria-label="Pièce suivante">›</button></div></div>
 <button id="tg">Liste</button>
 <div id="list">
@@ -608,18 +610,23 @@ let dpr=Math.min(devicePixelRatio||1,2);R.setPixelRatio(dpr);
 const clampT=(t,s)=>{const a=hh*cam.aspect,m=(.4+.45*far)*cdB*(vr?hh:a+(halfF-a)*far)/s;return clamp(t,Math.min(UB/2,m),Math.max(UB/2,UB-m))};
 const fmt=y=>{const f=(v,u)=>(v<10?v.toFixed(1).replace('.',','):Math.round(v))+u;if(y>=1e9)return f(y/1e9," Md d'années");if(y>=1e6)return f(y/1e6," M d'années");
 if(y<1.5)return'1 an';const p=10**Math.max(0,Math.floor(Math.log10(y))-1);return(Math.round(y/p)*p).toLocaleString('fr-FR')+' ans'};
-const cluster=s=>{const vis=[[],[],[]];for(const o of I){o.cnt=0;o.vis=false;o.rep=-1}
-for(const i of sel>=0?[sel,...prio]:prio){const o=I[i];if(!o.ok||o.vis)continue;let b=-1,m=GAP/s;for(const k of vis[o.l+1]){const d=Math.abs(I[k].ya-o.ya);if(d<m){m=d;b=k}}
-if(b<0){o.vis=true;vis[o.l+1].push(i)}else{I[b].cnt++;o.rep=b}}};
+// piles stables : chaque pièce a un seuil d'échelle fixe (o.rv, calculé dans build) ; zoomer ne fait qu'ajouter des pièces, dézoomer les retire dans l'ordre inverse
+const same=(a,b)=>a.l===b.l&&a.sp===b.sp;
+const cluster=s=>{const V=[];for(const o of I){o.cnt=0;o.rep=-1;o.vis=o.ok&&s>=o.rv}if(sel>=0&&I[sel].ok)I[sel].vis=true;for(let i=0;i<n;i++)if(I[i].vis)V.push(i);
+for(let i=0;i<n;i++){const o=I[i];if(!o.ok||o.vis)continue;let b=-1,m=1e99;for(const k of V)if(same(I[k],o)){const d=Math.abs(I[k].ya-o.ya);if(d<m){m=d;b=k}}if(b>=0){I[b].cnt++;o.rep=b}}};
+// survol à la souris : la pièce s'éclaire et son titre s'affiche, sans changer la sélection
+let hov=-1;const tip=(h,x,y)=>{hov=h;const t=$('tt');if(h<0){t.hidden=true;return}const o=I[h];t.innerHTML=`<i>${o.e[0]}</i> ${o.e[2]}`+(o.cnt?` <b>+ ${o.cnt}</b>`:'');t.hidden=false;
+const w=t.offsetWidth;t.style.transform=`translate(${clamp(x+14,8,W-w-8)|0}px,${clamp(y-38,8,Ht-40)|0}px)`};
 const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${E[j].n}</span><span>${rk[i]+1} / ${n}</span></div><b>${e[0]} · ${K[e[1]]}</b><h2>${e[2]}</h2><p>${e[3]}</p>`+`<span class="mo">Lire la suite</span>`+(cnt?`<p class="m">+ ${cnt} autre${cnt>1?'s':''} au même endroit à cette échelle. ${touch?'Touchez':'Cliquez'} pour ouvrir la pile.</p>`:'')};
 const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;tcl=0;return}$('cd').hidden=false;card();face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
 const hush=()=>{if(!seen){seen=true;$('hn').hidden=true}};
 const nearAny=t=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].ok){const d=Math.abs(I[i].ya-t);if(d<m){m=d;b=i}}return b};
-const nearVis=()=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].vis){const d=Math.abs(I[i].wx)+(sel>=0&&I[i].l!==I[sel].l?.3:0);if(d<m){m=d;b=i}}return b};
+const nearVis=()=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].vis){const d=Math.abs(I[i].wx)+(sel>=0&&!same(I[i],I[sel])?3:0);if(d<m){m=d;b=i}}return b};
 // rail : on avance de pièce en pièce ; entre deux pièces, l'échelle s'adapte pour que le fil défile à vitesse constante à l'écran
 const NS=16,rail={on:false,p:0,t:null,v:0,hold:0};let RL=[],RS=[],RG=[],RP=[],IX=new Map(),zoff=0;
 const prof=(k,f)=>{const L=RS[k]+(RS[k+1]-RS[k])*f;return L-Math.sin(Math.PI*f)*Math.max(0,L-RP[k])};
-const build=()=>{RL=ord.filter(i=>I[i].ok);const m=RL.length;IX=new Map(RL.map((i,k)=>[i,k]));rail.on=false;
+const build=()=>{{const sn=[];for(const i of prio){const o=I[i];if(!o.ok){o.rv=1e9;continue}let m=1e99;for(const k of sn)if(same(I[k],o))m=Math.min(m,Math.abs(I[k].ya-o.ya));o.rv=m>=1e99?0:GAP/Math.max(m,1e-9);sn.push(i)}}
+RL=ord.filter(i=>I[i].ok);const m=RL.length;IX=new Map(RL.map((i,k)=>[i,k]));rail.on=false;
 const lg=v=>Math.min(Math.log(SMAX),Math.log(v>0&&isFinite(v)?v:1e-9)),HD=[];
 const R0=RL.map((i,k)=>{const o=I[i],ds=[];let same=1e99;for(let j=Math.max(0,k-6);j<Math.min(m,k+7);j++)if(j!==k){const q=I[RL[j]],d=Math.abs(q.ya-o.ya);if(d>0)ds.push(d);if(q.l===o.l)same=Math.min(same,d)}
 ds.sort((a,b)=>a-b);HD[k]=lg(1.05*GAP/same);return lg(Math.max(1.2*GAP/same,3/(ds[1]||ds[0]||1e9)))});
@@ -641,8 +648,10 @@ const fly=i=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;const k=IX.get(
 // changer de fil (↑ ↓) ou avancer dans le même fil (Maj + ← →)
 // le fil visé doit exister à cette date : trois fils après l'agriculture, fil « Espèces » entre la première et la dernière espèce
 const has=(l,sp,ya)=>l===0?!sp:sp?ya<=SPA&&ya>=SPB:ya<=FT;
-const lane=g=>{if(sel<0)return;const o=I[sel],l=o.l+g,ss=o.j<FK&&l===-1;if(l<-1||l>1||!has(l,ss,o.ya))return;let b=-1,m=1e99;for(let i=0;i<n;i++){const q=I[i];if(q.ok&&q.l===l&&q.sp===ss&&(ss||l===0||q.j>=FK)){const d=Math.abs(q.ya-o.ya);if(d<m){m=d;b=i}}}if(b>=0){tcl=0;fly(b)}};
-const along=g=>{if(sel<0)return step(g);const l=I[sel].l,sp=I[sel].sp,k=rk[sel];for(let j=k+g;j>=0&&j<n;j+=g){const i=ord[j];if(I[i].ok&&I[i].l===l&&I[i].sp===sp){tcl=0;fly(i);return}}};
+const goLane=(l,ss)=>{const t=sel>=0?I[sel].ya:tc;if(l<-1||l>1||!has(l,ss,t))return;let b=-1,m=1e99;for(let i=0;i<n;i++){const q=I[i];if(q.ok&&q.l===l&&q.sp===ss&&(ss||l===0||q.j>=FK)){const d=Math.abs(q.ya-t);if(d<m){m=d;b=i}}}if(b>=0){hush();tcl=0;fly(b)}};
+const lane=g=>{if(sel<0)return;const o=I[sel],l=o.l+g;goLane(l,o.j<FK&&l===-1)};
+// ← → : pièce suivante du même fil (keep : rester en gros plan)
+const along=(g,keep)=>{hush();if(sel<0){const i=nearVis();if(i>=0)fly(i);return}const o=I[sel],k=rk[sel];for(let j=k+g;j>=0&&j<n;j+=g){const i=ord[j];if(I[i].ok&&same(I[i],o)){if(!keep)tcl=0;fly(i);return}}};
 const step=g=>{hush();const on=rail.on;if(!startRail())return;rail.t=clamp(Math.round(on&&rail.t!=null?rail.t:rail.p)+(sel<0?0:g),0,RL.length-1);rail.v=0};
 const V=new T.Vector3(),V2=new T.Vector3(),toS=v=>(V.copy(v).project(cam),[(V.x+1)*W/2,(1-V.y)*Ht/2,V.z]);
 const ray=new T.Raycaster(),ndc=new T.Vector2();
@@ -654,19 +663,20 @@ let b=-1,m=1e9;for(let i=0;i<n;i++)if(I[i].vis&&Math.abs(I[i].wx)<300)for(const 
 if(b<0){const[c,e]=nearS(px,py);if(e<tol)b=c}return b};
 const zoom=(k,px,py)=>{hush();rail.on=false;vel=0;fl=false;if(tcl){if(k>1)tcl=0;return}
 const lo=Math.log(sMin)-ZO,hi=Math.log(SMAX);if(k<1&&tzs>=hi-1e-6){const i=sel>=0&&I[sel].vis?sel:nearVis();if(i>=0){pick(i);ttc=I[i].ya;tcl=1;anc=null}return}
-tzs=clamp(tzs-Math.log(k),lo,hi);const xw=px==null?null:rayX(px,py);anc=xw==null?null:{t:tc-xw/Math.exp(zs),px,py}};
-const open=h=>{let lo=I[h].ya,hi=lo;for(const o of I)if(o.rep===h){lo=Math.min(lo,o.ya);hi=Math.max(hi,o.ya)}
-ttc=(lo+hi)/2;tzs=clamp(Math.max(tzs+.7,Math.log((vr?.8*cdN*hh:13*hh*cam.aspect)/Math.max(hi-lo,.4))),Math.log(sMin),Math.log(SMAX));anc=null;vel=0;hush();pick(h)};
+tzs=clamp(tzs-Math.log(k),lo,hi);if(px==null&&sel>=0)ttc=I[sel].ya;const xw=px==null?null:rayX(px,py);anc=xw==null?null:{t:tc-xw/Math.exp(zs),px,py}};
+const open=h=>{let lo=I[h].ya,hi=lo,rv=0;for(const o of I)if(o.rep===h){lo=Math.min(lo,o.ya);hi=Math.max(hi,o.ya);rv=Math.max(rv,o.rv)}
+ttc=(lo+hi)/2;tzs=clamp(Math.max(tzs+.7,Math.log(rv*1.05),Math.log((vr?.8*cdN*hh:13*hh*cam.aspect)/Math.max(hi-lo,.4))),Math.log(sMin),Math.log(SMAX));anc=null;vel=0;hush();pick(h)};
 // gestes
 const P3=new Map();let moved=0,pinch=0,lt=0;
 const pan=(dx,dy)=>{rail.on=false;const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],l=Math.max(ux*ux+uy*uy,30),d=-(dx*ux+dy*uy)/l,s=Math.exp(zs);tc=ttc=clampT(tc-d/s,s);anc=null;fl=false;return d};
-const drag=(dx,dy)=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],d=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(phone?95:120);if(!startRail())return 0;rail.t=null;rail.p+=d;applyRail();return d};
-cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size)moved=0;P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99}cv.classList.add('g')});
+// gros plan : glisser d'environ 100 px passe à la pièce voisine du même fil
+let cacc=0;const drag=(dx,dy)=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1];cacc+=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(phone?95:120);if(Math.abs(cacc)>=1){const g=Math.sign(cacc);cacc=0;along(g,1)}};
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size){moved=0;cacc=0}tip(-1);P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99}cv.classList.add('g')});
 cv.addEventListener('pointermove',e=>{const p=P3.get(e.pointerId);
-if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);if(h>=0&&!tcl){pick(h);hush()}}return}
+if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);tip(tcl?-1:h,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];P3.set(e.pointerId,[e.clientX,e.clientY]);
 if(P3.size===2){const[a,b]=[...P3.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0&&d>0)zoom(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;return}
-moved+=Math.hypot(dx,dy);if(moved>6){hush();const t=performance.now();if(tcl){const d=drag(dx,dy);rail.v=clamp(d/Math.max(8,t-lt)*16,-1.2,1.2)}else{const d=pan(dx,dy);vel=d/Math.max(8,t-lt)*16;snap=1;if(touch)pick(nearVis())}lt=t}});
+moved+=Math.hypot(dx,dy);if(moved>6){hush();const t=performance.now();if(tcl)drag(dx,dy);else{const d=pan(dx,dy);vel=d/Math.max(8,t-lt)*16;snap=1;if(touch)pick(nearVis())}lt=t}});
 const up=e=>{const was=P3.delete(e.pointerId);if(!P3.size)cv.classList.remove('g');if(!was||e.type==='pointercancel')return;
 if(moved<=6){const lb=LB.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
 const h=hit(e.clientX,e.clientY,touch?34:14);
@@ -678,18 +688,18 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 let wacc=0,wt=0;cv.addEventListener('wheel',e=>{e.preventDefault();const u=e.deltaMode===1?18:e.deltaMode===2?300:1;
 if(e.ctrlKey||e.metaKey||far>.9&&!tcl){wh=true;const y=e.deltaY*u;zoom(Math.exp(clamp(y,-240,240)*(e.ctrlKey&&Math.abs(y)<40?.012:.0035)),e.clientX,e.clientY);return}
 hush();const d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*u;
-if(e.deltaMode||Math.abs(d)>=40){step(Math.sign(d));return}
-if(tcl){const t=performance.now();if(t-wt>400)wacc=0;wt=t;wacc+=d;if(Math.abs(wacc)>=60){step(Math.sign(wacc));wacc=0}return}
+tip(-1);if(e.deltaMode||Math.abs(d)>=40){along(Math.sign(d),tcl);return}
+if(tcl){const t=performance.now();if(t-wt>400)wacc=0;wt=t;wacc+=d;if(Math.abs(wacc)>=60){along(Math.sign(wacc),1);wacc=0}return}
 rail.on=false;anc=null;snap=1;ttc=clampT(ttc-d*cdR*.0025/Math.exp(zs),Math.exp(zs))},{passive:false});
 {const el=$('rl'),go=e=>{const q=el.getBoundingClientRect();if(!RL.length)return;hush();tcl=0;zoff=0;rail.on=true;rail.t=null;rail.v=0;rail.hold=performance.now()+250;rail.p=clamp((e.clientX-q.left)/q.width,0,1)*(RL.length-1);applyRail()};
 el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}el.dataset.d=1;go(e)});el.addEventListener('pointermove',e=>{if(el.dataset.d)go(e)});
 for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{delete el.dataset.d;rail.hold=0})}
-cv.addEventListener('pointerleave',()=>{ms=null;wh=false});
+cv.addEventListener('pointerleave',()=>{ms=null;wh=false;tip(-1)});
 const all=()=>{tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
-addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?along(1):step(1),ArrowLeft:()=>sh?along(-1):step(-1),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
+addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?step(1):along(1,tcl),ArrowLeft:()=>sh?step(-1):along(-1,tcl),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
 $('cd').onclick=()=>{if(phone)$('cd').classList.toggle('x')};setTimeout(hush,12000);
-$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('zi').onclick=()=>zoom(.25);$('zo').onclick=()=>zoom(4);$('al').onclick=all;
-$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour aller de pièce en pièce. La barre colorée saute d\'une époque à l\'autre.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, flèches ou ‹ › pièce par pièce. Fils parallèles : ↑ ↓ changent de fil, Maj + ← → avancent dans le même fil.';
+$('pv').onclick=()=>along(-1,tcl);$('nx').onclick=()=>along(1,tcl);$('zi').onclick=()=>zoom(.25);$('zo').onclick=()=>zoom(4);$('al').onclick=all;
+$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour avancer dans le fil. Touchez le nom d\'un fil pour en changer. La barre colorée saute d\'une époque à l\'autre.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, ← → ou ‹ › avancent dans le fil, ↑ ↓ ou un clic sur son nom changent de fil, Maj + ← → suivent l\'ordre chronologique.';
 on3=q=>{I.forEach((o,i)=>o.ok=!L[i][0].hidden);build();dirty=true;if(sel>=0&&!I[sel].ok)pick(-1);if(q){const i=ord.find(i=>I[i].ok);if(i!=null){tcl=0;fly(i)}}};
 $('eras').innerHTML=E.map((r,j)=>`<button style="--k:${KC[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
 const EB=[...$('eras').children].map((b,j)=>{const o={b,j,A:EA[j],Z:j<9?EA[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>{hush();tcl=0;anc=null;rail.on=false;fl=false;ttc=(o.A+o.Z)/2;tzs=clamp(Math.log((vr?1.5*cdN*hh:1.5*13*hh*cam.aspect)/(o.A-o.Z)),Math.log(sMin),Math.log(SMAX))};return o});
@@ -697,7 +707,7 @@ const scL=()=>$('sc').textContent='Échelle : '+MODES[mi][1];scL();
 $('sc').onclick=()=>{hush();const k=sel;mi=(mi+1)%3;WP=MODES[mi][0];try{localStorage.setItem('frise-echelle',mi)}catch(_){}const keep=WI(clamp(tc,0,UB));warp();EB.forEach(o=>{o.A=EA[o.j];o.Z=o.j<9?EA[o.j+1]:-1});build();dirty=true;rail.on=false;vel=0;anc=null;size();
 if(k>=0){tcl=0;fly(k);tc=ttc;zs=tzs}else{const wasFar=far>.9;tzs=zs=wasFar?Math.log(sMin):clamp(zs,Math.log(sMin),Math.log(SMAX));tc=ttc=wasFar?UB/2:clampT(WF(keep),Math.exp(zs))}scL()};
 build();const RT_=()=>$('rl').lastChild;
-const LL=[...$('lanes').children].map((b,k)=>(b.style.color=k<3?LC[k]:KK.V,{b,w:b.offsetWidth||110,y:k<3?(1-k)*LY:-LY,sp:k===3}));
+const LL=[...$('lanes').children].map((b,k)=>(b.style.color=k<3?LC[k]:KK.V,b.onclick=()=>goLane(k<3?1-k:-1,k===3),{b,w:b.offsetWidth||110,y:k<3?(1-k)*LY:-LY,sp:k===3}));
 $('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
 // boucle
 const M=new T.Matrix4(),Q0=new T.Quaternion().setFromEuler(new T.Euler(0,-Math.PI/2,0)),Q=new T.Quaternion(),PO=new T.Vector3(),SC=new T.Vector3(),UP=new T.Vector3(),FW=new T.Vector3(),DR=new T.Vector3(),TG=new T.Vector3(),N=new T.Vector3(),RT=new T.Vector3(),Q0v=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,-1),new T.Vector3(-1,0,0)));
@@ -719,18 +729,19 @@ if(!phone&&W<1100)cam.setViewOffset(W,Ht,W*.19*clS,0,W,Ht);
 if(vr){vo+=((sel>=0?.17:.07)-vo)*ez;cam.setViewOffset(W,Ht,0,Ht*vo,W,Ht)}
 vr?DR.set(-.8,0,1).normalize():DR.set(-.95+.6*far,.34-.06*far,1).normalize();
 const sc=1+Math.max(0,cdR-cdN+1)*.034,lift=1.2+sc*1.2+clS*1.5;
-cy+=((sel>=0?I[sel].y*.35:0)-cy)*ez;TG.set(0,vr?0:(cy+(sel>=0?(phone?2:1.1):0))*(1-far),0);
+// cadrage fixe : milieu des fils présents à cette date (ne suit plus le fil de la pièce choisie)
+cy+=((tc<=FT?0:tc<=SPA&&tc>=SPB?-LY/2:0)-cy)*ez;TG.set(0,vr?cy*(1-far):(cy+(sel>=0?(phone?2:1.1):0))*(1-far),0);
 if(sel>=0)TG.lerp(I[sel].p,clS*ss(I[sel].a));
 cam.position.copy(TG).addScaledVector(DR,cdR);cam.up.set(0,1,0);cam.lookAt(TG);cam.rotateZ(vr?Math.PI/2:-roll*far);cam.updateMatrixWorld();
 if(anc){const xw=rayX(anc.px,anc.py);if(xw!=null&&!P3.size||xw!=null&&P3.size===2)tc=ttc=clampT(anc.t+xw/s,s);if(zs===tzs)anc=null}
 UP.set(0,1,0).applyQuaternion(cam.quaternion);FW.set(0,0,1).applyQuaternion(cam.quaternion);RT.set(1,0,0).applyQuaternion(cam.quaternion);
-if(wh&&ms&&!P3.size&&!tcl&&zs===tzs){const h=hit(ms[0],ms[1],14);if(h>=0)pick(h);wh=false}
+if(wh&&ms&&!P3.size&&!tcl&&zs===tzs){tip(hit(ms[0],ms[1],14),ms[0],ms[1]);wh=false}
 if(dirty||zs!==zsL){cluster(s);zsL=zs;dirty=false;if(sel>=0&&!I[sel].vis&&!fl){const r=I[sel].rep;tcl=0;pick(r>=0?r:-1)}}
 if(sel>=0&&I[sel].cnt!==cardC)card();
 const ea=calm?1:1-Math.exp(-dt*11);
-for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
+for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.hv=(o.hv||0)+((i===hov&&i!==sel?1:0)-(o.hv||0))*ez;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
 if(Math.abs(o.wx)>300||o.v<.004){M.makeScale(0,0,0);bm.setMatrixAt(i,M);M.toArray(FMx,i*16);o.dz=-1e9;if(i===sel)o.p.set(clamp(o.wx,-300,300),o.y,0);continue}
-o.sc=1+(sc-1)*o.a;const th=1+(o.th-1)*(1-o.a),k=o.j>=FK||o.sp?1-.45*(1-clS):1,z=o.sc*o.v*o.mj;
+o.sc=1+(sc-1)*o.a;const th=1+(o.th-1)*(1-o.a),k=o.j>=FK||o.sp?1-.45*(1-clS):1,z=o.sc*o.v*o.mj*(1+.16*o.hv);
 PO.set(o.wx,vr?o.y:o.y+(cy-o.y)*o.a,0);vr?PO.addScaledVector(RT,(o.l>0?-1:1)*1.4*sc*o.a):PO.addScaledVector(UP,lift*k*o.a);PO.addScaledVector(FW,(o.j>=FK||o.sp?1.9:.9)*sc*o.a);if(i===sel)o.p.copy(PO);
 Q.copy(vr?Q0v:Q0).slerp(cam.quaternion,o.a);SC.set(z,z,z*th);M.compose(PO,Q,SC);bm.setMatrixAt(i,M);N.set(0,0,1).applyQuaternion(Q);
 o.dz=PO.dot(FW);if(i===sel){hero.position.copy(PO).addScaledVector(N,(H*th-.02)*z);hero.quaternion.copy(Q);hero.scale.setScalar(z);M.makeScale(0,0,0);M.toArray(FMx,i*16);continue}
@@ -770,7 +781,7 @@ LB=[];const steep=vr||roll*far>.5,off=1.5+cdR*.02;
 const top=far<.85?112:66,pin=(y,c,v)=>{const f=x=>{V2.set(x,y,0);if(V.copy(V2).applyMatrix4(cam.matrixWorldInverse).z>-1)return NaN;const q=toS(V2);return c?-q[1]:q[0]};let a=xL-80,b=xR+12;if(!(f(b)>-1e9))return null;if(!(f(a)>-1e9)){let lo=a,hi=b;for(let k=0;k<30;k++){const m=(lo+hi)/2;f(m)>-1e9?hi=m:lo=m}a=hi}if(!(f(a)<v&&f(b)>v))return null;for(let k=0;k<24;k++){const m=(a+b)/2;f(m)<v?a=m:b=m}return(a+b)/2};
 const xS0=(tc-SPA)*s-1.5,xE0=(tc-SPB)*s+1.5;
 LL.forEach(o=>{const y=o.y,a0=o.sp?xS0:xf,e0=o.sp?xE0:xN;let xa=a0;if(!vr){const q=pin(y,0,16),u=pin(y,1,-(Ht-170));xa=Math.max(a0+.6,q==null?-1e9:q,u==null?-1e9:u)}
-const p=toS(V2.set(xa,y,0)),bx=vr?clamp(p[0]-o.w/2,4,W-o.w-4):p[0]+4,by=p[1]-(vr?40:32),ok=far<.5&&clS<.3&&Math.abs(xa)<300&&(vr?!o.sp||Math.abs(xa-a0)<1:xa<e0-6)&&p[2]<1&&bx>2&&bx+o.w<W-4&&by>top&&by<Ht-128;o.b.style.visibility=ok?'visible':'hidden';if(ok){o.b.style.transform=`translate(${bx|0}px,${by|0}px)`;used.push([bx,by,bx+o.w,by+22])}});
+const p=toS(V2.set(xa,y,0)),bx=vr?clamp(p[0]-o.w/2,4,W-o.w-4):p[0]+4,by=p[1]-(vr?40:32),ok=far<.5&&clS<.3&&Math.abs(xa)<300&&(vr?!o.sp||Math.abs(xa-a0)<1:xa<e0-6)&&p[2]<1&&bx>2&&bx+o.w<W-4&&by>top&&by<Ht-128;o.b.style.visibility=ok?'visible':'hidden';if(ok){o.b.style.transform=`translate(${bx|0}px,${by|0}px)`;used.push([bx,by,bx+o.w,by+22]);LB.push([bx,by,bx+o.w,by+22,o.b])}});
 for(const o of EB){let ok=false;const x1=Math.max((tc-o.A)*s,xL),x2=Math.min((tc-o.Z)*s,xR);
 if(x2>x1&&clS<.3){const m=(x1+x2)/2,e=m>xf?LY:0,pa=toS(V2.set(x1,0,0)),pb=toS(V2.set(x2,0,0));
 if(Math.hypot(pb[0]-pa[0],pb[1]-pa[1])>(steep?30:o.w*.5))for(const side of[-1,1]){const p0=toS(V2.set(m,0,0)),p=toS(V2.set(m,side*e,0).addScaledVector(UP,steep?0:side*off));if(p[2]>1)break;
