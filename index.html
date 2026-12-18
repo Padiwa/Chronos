@@ -20,7 +20,7 @@
 --n:#17102e;--w:#fff6ea;--a:#ff6b3d;--l-red:#b8330d;--l-field:#33294f;--l-hint:#d5cbe6;--l-shadow:#0008;--l-ink:#230a02;--l-edge:#fff6ea66;
 --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;
 --text-xs:.75rem;--text-sm:.875rem;--text-md:1rem;--text-lg:1.2rem;--text-xl:1.44rem;--text-2xl:1.728rem;
---ease-out:cubic-bezier(.16,1,.3,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;
+--ease-out:cubic-bezier(.16,1,.3,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;--dur-smoke:760ms;
 --color-paper:oklch(13.2% .022 258);--color-paper-2:oklch(16.4% .022 258);--color-paper-3:oklch(19.6% .022 258);
 --color-veil:oklch(13.2% .022 258 / .78);--color-veil-2:oklch(16.4% .022 258 / .9);--color-void:oklch(6% .015 258);--color-shade:oklch(5% .015 258 / .85);
 --color-ink:oklch(93.5% .012 85);--color-ink-2:oklch(84% .014 85);--color-muted:oklch(72% .02 255);--color-faint:oklch(93.5% .012 85 / .82);
@@ -108,7 +108,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #cd.on,#cd.ev{visibility:visible}
 /* la fiche est posée sur une fumée (canevas .sm, plus large que la fiche pour les volutes) ; le texte apparaît et s'efface en fondu */
 #cd .sm{position:absolute;left:calc(-1 * var(--smoke-pad));top:calc(-1 * var(--smoke-pad));width:calc(100% + 2 * var(--smoke-pad));height:calc(100% + 2 * var(--smoke-pad));pointer-events:none}
-#cd .cx,#cd .cr{position:relative;opacity:0;transition:opacity var(--dur-short) var(--ease-out)}#cd.on .cx,#cd.on .cr{opacity:1}#cd.on.sp .cx,#cd.on.sp .cr{opacity:0;transition:none}
+#cd .cx,#cd .cr{position:relative;transition:opacity var(--dur-smoke) var(--ease-out),filter var(--dur-smoke) var(--ease-out),transform var(--dur-smoke) var(--ease-out)}html.js #cd:not(.on) .cx,html.js #cd:not(.on) .cr{opacity:0;filter:blur(10px);transform:translateY(8px)}html.js #cd.ev:not(.on) .cx,html.js #cd.ev:not(.on) .cr{filter:blur(12px);transform:translateY(-18px);transition-duration:var(--dur-long)}html.js #cd.on.sp .cx,html.js #cd.on.sp .cr{opacity:0;transition:none}
 #cd .t{display:flex;justify-content:flex-end;padding-right:88px;align-items:baseline;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}#cd .t span+span{flex:none;font-variant-numeric:tabular-nums}
 #cd .t em{font-style:normal;margin-right:var(--space-xs);padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent)}
 #cd b{display:block;margin-top:var(--space-sm);font:600 var(--text-2xl)/1.15 var(--font-display);color:var(--color-accent)}#cd b span{display:block;margin-left:0;font-weight:500;color:var(--color-muted);font:500 var(--text-md)/1.3 var(--font-body)}
@@ -229,6 +229,7 @@ h1{font-size:clamp(36px,6vw,52px)}.hero p{margin-top:14px;max-width:44ch;font-si
 <script src="three.min.js"></script>
 <script>
 // données : evenements.json (époques, événements, espèces, articles de Wikipédia)
+document.documentElement.classList.add('js');
 const go=D=>{let on3=null;
 const K={U:'Univers et Terre',V:'Vivant',H:'Humanité',T:'Histoire',S:'Science',C:'Construction'};
 // [date, catégorie, titre, texte, majeur?]
@@ -398,24 +399,26 @@ const evf=()=>{EV.raf=0;const now=performance.now(),cd=$('cd'),c=EV.c||(EV.c=cd.
 const P=parseFloat(getComputedStyle(cd).getPropertyValue('--smoke-pad'))||36,w=cd.offsetWidth+2*P,h=cd.offsetHeight+2*P,r=Math.min(devicePixelRatio||1,1.5),cw=Math.round(w*r),ch=Math.round(h*r);
 if(!EV.col){const g=getComputedStyle(document.documentElement);EV.col=[g.getPropertyValue('--color-paper-3').trim(),g.getPropertyValue('--color-paper-2').trim()]}
 if(c.width!==cw||c.height!==ch){c.width=OA.width=OB.width=cw;c.height=OA.height=OB.height=ch}
-const GH=Math.max(16,Math.min(90,Math.round(GW*h/w)));for(const M of[MA,MB])if(M.h!==GH){M.c=document.createElement('canvas');M.c.width=GW;M.c.height=GH;M.x=M.c.getContext('2d');M.d=M.x.createImageData(GW,GH);M.h=GH}
 const el=now-EV.ts,t=calm?0:now/1000;let K=6,up=0;
-let O=null,R0=0,gk=0;if(EV.st==='in'&&EV.o&&!calm){const k=Math.min(1,el/620),e=1-Math.pow(1-k,3);O=EV.o;R0=-20+e*1.08*Math.hypot(Math.max(O[0],w-O[0]),Math.max(O[1],h-O[1]));gk=k;K=6;if(k>=1){EV.st='on';EV.o=null}}
-else if(EV.st==='in'){const k=calm?1:sst(el/650);K=-70+76*k;if(k>=1)EV.st='on'}
-else if(EV.st==='out'){const k=calm?1:sst(el/800);K=6-110*k;up=46*k;if(k>=1){EV.st='off';cd.classList.remove('ev');c.getContext('2d').clearRect(0,0,cw,ch);return}}
+// passage : tk va de 0 (rien) à 1 (fumée formée) ; des volutes naissent dans un bruit turbulent, côté étoile d'abord, et s'épaississent ;
+// en sortie, la fumée se troue, s'étire et monte en filaments (wa : force de la turbulence, up : montée)
+let O=null,tk=1,wa=0;if(EV.st==='in'){const k=calm?1:Math.min(1,el/1150);tk=k;O=EV.o;if(k>=1){EV.st='on';EV.o=null}}
+else if(EV.st==='out'){const k=calm?1:Math.min(1,el/1050);tk=1-k;wa=k;up=70*k*k;if(k>=1){EV.st='off';cd.classList.remove('ev');c.getContext('2d').clearRect(0,0,cw,ch);return}}
+// grille plus fine pendant les passages, pour des volutes sans marches
+const gw=tk<1&&!calm?GW*2:GW,GH=Math.max(16,Math.min(gw*1.1,Math.round(gw*h/w)));for(const M of[MA,MB])if(M.h!==GH||M.w!==gw){M.c=document.createElement('canvas');M.c.width=gw;M.c.height=GH;M.x=M.c.getContext('2d');M.d=M.x.createImageData(gw,GH);M.h=GH;M.w=gw}
+const DM=O?Math.hypot(Math.max(O[0],w-O[0]),Math.max(O[1],h-O[1])):1;
 // rectangle de l'image : à gauche sur ordinateur, bande du haut (repère .ph) dans le tiroir du téléphone
 let im=null;if(EV.v){if(!phone)im=[P,P,P+(parseFloat(getComputedStyle(cd).paddingLeft)||264)-12,h-P];else{const q=cd.querySelector('.ph');if(q&&q.offsetHeight){const a=q.getBoundingClientRect(),b=cd.getBoundingClientRect();im=[a.left-b.left+P,a.top-b.top+P,a.right-b.left+P,a.bottom-b.top+P]}}}
-const fz=Math.min(1,Math.min(w,h)/(260+2*P)),A=MA.d.data,B=MB.d.data,sx=w/GW,sy=h/GH;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const px=(i+.5)*sx,py=(j+.5)*sy,o=(j*GW+i)*4,qy=py+up+t*14,
-n=fbm(px/62,qy/62),dO=O?Math.hypot(px-O[0],py-O[1])-R0+(fbm(px/40+9,py/40-t)-.5)*22:-1e9,d=Math.max(rr(px,py,P,P,w-P,h-P,20),dO);A[o+3]=255*sst((-d+(n-.5)*56*fz+K)/(6+32*fz))*(.96+.04*fbm(px/120+5,qy/120));
-if(im){const di=Math.max(rr(px,py,im[0],im[1],im[2],im[3],16),dO+30),fw=(phone?.3:.18)*(phone?im[3]-im[1]:im[2]-im[0]),fd=phone?1-sst((py-(im[3]-fw))/fw):1-sst((px-(im[2]-fw))/fw);B[o+3]=255*sst((-di+(n-.5)*26+K*.6)/14)*fd}else B[o+3]=0}
+const fz=Math.min(1,Math.min(w,h)/(260+2*P)),A=MA.d.data,B=MB.d.data,sx=w/gw,sy=h/GH;for(let j=0;j<GH;j++)for(let i=0;i<gw;i++){const px=(i+.5)*sx,py=(j+.5)*sy,o=(j*gw+i)*4,qy=py+up+t*14,
+n=fbm(px/62,qy/62),pu=py+up;let m=1,mi=1;if(tk<1){const s2=90*(1+2.2*wa),ux=px+(fbm(px/110+t*.3,qy/110)-.5)*s2,uy=qy+(fbm(px/110-4,qy/110+t*.3)-.5)*s2*(1+wa),n3=fbm(ux/72,uy/72-t*.7),b=O?Math.min(1,Math.hypot(px-O[0],py-O[1])/DM):wa?1-pu/h:.5;
+m=sst((tk*1.8-n3-b*.45-.05)/.3)*(1-.55*wa);mi=sst((tk*1.8-n3-b*.45-.3)/.3)}
+const d=rr(px,pu,P,P,w-P,h-P,20);A[o+3]=255*m*sst((-d+(n-.5)*56*fz+K)/(6+32*fz))*(.96+.04*fbm(px/120+5,qy/120));
+if(im){const di=rr(px,pu,im[0],im[1],im[2],im[3],16),fw=(phone?.3:.18)*(phone?im[3]-im[1]:im[2]-im[0]),fd=phone?1-sst((py-(im[3]-fw))/fw):1-sst((px-(im[2]-fw))/fw);B[o+3]=255*mi*sst((-di+(n-.5)*26+K*.6)/14)*fd}else B[o+3]=0}
 MA.x.putImageData(MA.d,0,0);MB.x.putImageData(MB.d,0,0);
 const x=c.getContext('2d'),a=OA.getContext('2d'),q=OB.getContext('2d');for(const g of[a,q,x]){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,cw,ch);g.imageSmoothingEnabled=true}
 const gr=q.createLinearGradient(0,0,0,ch);gr.addColorStop(0,EV.col[0]);gr.addColorStop(1,EV.col[1]);q.fillStyle=gr;q.fillRect(0,0,cw,ch);q.globalCompositeOperation='destination-in';q.drawImage(MA.c,0,0,cw,ch);
 x.globalAlpha=1;x.drawImage(OB,0,0);
 if(im){const b=EV.v.bm,iw0=(im[2]-im[0])*r,ih0=(im[3]-im[1])*r,s=Math.max(iw0/b.width,ih0/b.height),iw=b.width*s,ih=b.height*s;a.drawImage(b,im[0]*r+(iw0-iw)/2,im[1]*r-up*r+(ih0-ih)/2,iw,ih);a.globalCompositeOperation='destination-in';a.drawImage(MB.c,0,0,cw,ch);x.globalAlpha=.8;x.drawImage(OA,0,0)}
-// onde de choc : anneau lumineux sur le front, flash au point de départ
-if(O&&gk<1){x.globalCompositeOperation='lighter';const ox=O[0]*r,oy=O[1]*r,R1=Math.max(1,R0)*r,g=x.createRadialGradient(ox,oy,Math.max(0,R1-46*r),ox,oy,R1+8*r);g.addColorStop(0,'rgba(255,236,190,0)');g.addColorStop(.8,`rgba(255,236,190,${.12*(1-gk)})`);g.addColorStop(1,'rgba(160,210,255,0)');x.fillStyle=g;x.fillRect(0,0,cw,ch);
-const f=x.createRadialGradient(ox,oy,0,ox,oy,(30+70*gk)*r);f.addColorStop(0,`rgba(255,250,235,${.15*(1-gk)*(1-gk)})`);f.addColorStop(1,'rgba(255,250,235,0)');x.fillStyle=f;x.fillRect(0,0,cw,ch);x.globalCompositeOperation='source-over'}
 x.globalAlpha=1;evGo()};
 const phIn=v=>{const c=$('cd');c.classList.add('im');c.querySelector('.cx').insertAdjacentHTML('afterbegin','<i class="ph"></i>');c.querySelector('.sm').insertAdjacentHTML('afterend',`<a class="cr" href="https://fr.wikipedia.org/wiki/Fichier:${encodeURIComponent(v.f)}" target="_blank" rel="noopener">Image : Wikipédia</a>`);{const es=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;'),cut=(t,n)=>t.length>n?(t.slice(0,n).replace(/[^.!?]*$/,'')||t.slice(0,n)+'…'):t,src=phone?cut(v.x||'',320):cut(v.x2||v.x||'',1500);
 if(src){const ps=src.split(/\n+/).filter(Boolean).map(p=>`<p>${es(p)}</p>`).join('');c.querySelector('.cx').insertAdjacentHTML('beforeend',`<div class="wk"><div class="wt">${ps}</div>${v.u?`<a href="${es(v.u)}" target="_blank" rel="noopener">Lire l'article sur Wikipédia</a>`:''}</div>`)}}EV.v=v;evGo()};
@@ -650,7 +653,7 @@ if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();{const c=$('cd'),was=c.classList
 // fiche rangée sur la moitié gauche ; la caméra décale la scène (VXO) pour poser la pièce choisie au tiers droit, ses voisines visibles autour
 if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),w=c.offsetWidth||460,h=c.offsetHeight,l=32,t=clamp((Ht-DKH-h)/2+24,128,Math.max(128,Ht-DKH-h-16));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6]}
 // la fiche jaillit de la pièce et grandit jusqu'à sa place, au premier plan ; elle laisse passer les clics (sauf ses liens)
-if(EV.pop){EV.pop=false;const c=$('cd');if(!calm&&sel>=0){const r=c.getBoundingClientRect(),q=toS(I[sel].p),P=parseFloat(getComputedStyle(c).getPropertyValue('--smoke-pad'))||36;EV.o=[q[0]-r.left+P,q[1]-r.top+P];EV.ts=performance.now();c.classList.add('sp');clearTimeout(EV.spT);EV.spT=setTimeout(()=>c.classList.remove('sp'),420)}}
+if(EV.pop){EV.pop=false;const c=$('cd');if(!calm&&sel>=0){const r=c.getBoundingClientRect(),q=toS(I[sel].p),P=parseFloat(getComputedStyle(c).getPropertyValue('--smoke-pad'))||36;EV.o=[q[0]-r.left+P,q[1]-r.top+P];EV.ts=performance.now();c.classList.add('sp');clearTimeout(EV.spT);EV.spT=setTimeout(()=>c.classList.remove('sp'),520)}}
 CL.style.visibility=lv?'visible':'hidden'};
 addEventListener('resize',size);size();zs=tzs=Math.log(sMin);
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();view(false)});
