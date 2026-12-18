@@ -553,36 +553,42 @@ const gT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;con
 const glow=(c,o)=>{const m=new T.Sprite(new T.SpriteMaterial({map:gT,color:lin(c),transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));m.visible=false;S.add(m);return m};
 // pièces
 const q2=a=>new T.Vector2(a[0],a[1]);
-const body=new T.LatheGeometry([[0,-H],[.95,-H],[.95,-H],[1,-H+.04],[1,-H+.04],[1,H-.04],[1,H-.04],[.96,H],[.96,H],[.9,H],[.9,H],[.87,H-.035]].map(q2),56);body.rotateX(Math.PI/2);
+const body=new T.LatheGeometry([[.86,-H],[.95,-H],[.95,-H],[1,-H+.04],[1,-H+.04],[1,H-.04],[1,H-.04],[.96,H],[.96,H],[.9,H],[.9,H],[.87,H-.035]].map(q2),56);body.rotateX(Math.PI/2);
 const bm=new T.InstancedMesh(body,new T.MeshStandardMaterial({metalness:.75,roughness:.32,side:T.DoubleSide}),n);
 I.forEach((o,i)=>bm.setColorAt(i,lin(o.j<FK?KC[o.j]:o.e[4]?GOLD:KK[o.e[1]])));// tranche : couleur de l'époque, puis de la catégorie sur les trois fils
 const CE=Math.ceil(Math.sqrt(n)),AS=Math.min(CE>12?3072:2048,R.capabilities.maxTextureSize),A=document.createElement('canvas');A.width=A.height=AS;const cs=AS/CE;
 const atlas=new T.CanvasTexture(A);atlas.encoding=T.sRGBEncoding;atlas.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
 const fg=new T.CircleGeometry(.885,48),cell=new Float32Array(n*2);I.forEach((o,i)=>{cell[i*2]=(i%CE)/CE;cell[i*2+1]=1-(Math.floor(i/CE)+1)/CE});
 fg.setAttribute('cell',new T.InstancedBufferAttribute(cell,2));
-const fm=new T.MeshStandardMaterial({map:atlas,metalness:.1,roughness:.75,envMapIntensity:.35});
+const fm=new T.MeshStandardMaterial({map:atlas,metalness:0,roughness:.3,envMapIntensity:.7,transparent:true,depthWrite:false});
 fm.onBeforeCompile=s=>{s.vertexShader='attribute vec2 cell;\n'+s.vertexShader.replace('#include <uv_vertex>',`vUv=uv/${CE}.+cell;`)};
-const faces=new T.InstancedMesh(fg,fm,n);bm.frustumCulled=faces.frustumCulled=false;S.add(bm,faces);
+const faces=new T.InstancedMesh(fg,fm,n);faces.renderOrder=1;const FMx=new Float32Array(n*16),FO=I.map((_,i)=>i),cellA=fg.getAttribute('cell'),CELL=cell.slice();bm.frustumCulled=faces.frustumCulled=false;S.add(bm,faces);
 const HC=document.createElement('canvas');HC.width=HC.height=640;const hT=new T.CanvasTexture(HC);hT.encoding=T.sRGBEncoding;hT.anisotropy=4;
+const spT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,40);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);
+g.fillStyle='#fff';for(const a of[0,Math.PI/2]){g.save();g.translate(64,64);g.rotate(a);g.beginPath();g.moveTo(-62,0);g.quadraticCurveTo(0,-4,62,0);g.quadraticCurveTo(0,4,-62,0);g.fill();g.restore()}return new T.CanvasTexture(c)})();
+const spark=(c,o)=>{const m=new T.Sprite(new T.SpriteMaterial({map:spT,color:lin(c),transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));m.visible=false;m.renderOrder=4;S.add(m);return m};
+const STAR={m:spark('#fff3c4',.7),tr:[...Array(14)].map((_,k)=>spark('#ffd27a',.3*(1-k/14))),p:[0,0],v:[0,0],h:[],sel:-2},AX=new T.Vector3(),AY=new T.Vector3();
 const halo=glow('#ffe2b0',.9),MJ=I.map((o,i)=>o.e[4]?i:-1).filter(i=>i>=0),MH=MJ.map(i=>glow(I[i].j<FK?KC[I[i].j]:GOLD,.4));
-const hero=new T.Mesh(new T.CircleGeometry(.885,64),new T.MeshStandardMaterial({map:hT,metalness:.1,roughness:.75,envMapIntensity:.35}));hero.visible=false;S.add(hero);
+const hero=new T.Mesh(new T.CircleGeometry(.885,64),new T.MeshStandardMaterial({map:hT,metalness:0,roughness:.3,envMapIntensity:.7,transparent:true,depthWrite:false}));hero.renderOrder=3;hero.visible=false;S.add(hero);
 const wmat=(c,a)=>new T.MeshBasicMaterial({color:lin(c),transparent:true,opacity:a,depthWrite:false}),wg=new T.CylinderGeometry(1,1,1,8);
 // 0 : fil principal ; 1-2 Histoire, 3-4 Constructions (fil + raccord) ; 5 : Sciences, dans le prolongement du fil principal
 const wires=[wmat('#ffe2bd',.3),wmat(LC[0],.45),wmat(LC[0],.45),wmat(LC[2],.45),wmat(LC[2],.45),wmat(LC[1],.45)].map(wm=>{const m=new T.Mesh(wg,wm);m.frustumCulled=false;S.add(m);return m});
 const setW=(m,x1,y1,x2,y2,r)=>{m.visible=x2>x1;m.position.set((x1+x2)/2,(y1+y2)/2,0);m.rotation.z=Math.atan2(y2-y1,x2-x1)-Math.PI/2;m.scale.set(r,Math.hypot(x2-x1,y2-y1)||1,r)};
 // face gravée : pictogramme de la catégorie + date ; anneau gravé pour les événements majeurs
 const imgs={};let sel=-1;
-const face=(c,i,px,py,s)=>{const o=I[i],col=new T.Color(KC[o.j]);c.save();c.translate(px,py);
-c.fillStyle='#'+col.clone().lerp(new T.Color('#0a0612'),.12).getHexString();c.fillRect(0,0,s,s);
-{const g=c.createRadialGradient(s*.32,s*.28,0,s/2,s/2,s*.5);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.6,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.2)');c.fillStyle=g;c.fillRect(0,0,s,s)}
-c.shadowColor='rgba(255,255,255,.55)';c.shadowOffsetY=s*.008;// gravure : liseré clair sous les motifs
-const im=imgs[o.e[1]];if(im){const w=s*.3;c.drawImage(im,(s-w)/2,s*.19,w,w)}if(o.e[4]){c.strokeStyle='#8a5a0a';c.globalAlpha=.8;c.lineWidth=s*.022;c.beginPath();c.arc(s/2,s/2,s*.45,0,7);c.stroke();c.globalAlpha=1}
-c.fillStyle='#17102e';c.textAlign='center';c.textBaseline='middle';
+// face de verre : fond teinté translucide (plus dense pour la pièce sélectionnée), motifs clairs ombrés
+const face=(c,i,px,py,s,hi)=>{const o=I[i],col=new T.Color(KC[o.j]);if(hi)col.lerp(new T.Color('#0a0612'),.45);c.save();c.translate(px,py);c.clearRect(0,0,s,s);
+const rgb=`${col.r*255|0},${col.g*255|0},${col.b*255|0}`;c.fillStyle=`rgba(${rgb},${hi?.72:.4})`;c.fillRect(0,0,s,s);
+{const g=c.createRadialGradient(s*.32,s*.28,0,s/2,s/2,s*.5);g.addColorStop(0,'rgba(255,255,255,.3)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(10,6,18,.25)');c.fillStyle=g;c.fillRect(0,0,s,s)}
+c.strokeStyle=`rgba(${rgb},.9)`;c.lineWidth=s*.03;c.beginPath();c.arc(s/2,s/2,s*.485,0,7);c.stroke();
+c.shadowColor='rgba(10,6,18,.8)';c.shadowBlur=s*.025;c.shadowOffsetY=s*.006;
+const im=imgs[o.e[1]];if(im){const w=s*.3;c.drawImage(im,(s-w)/2,s*.19,w,w)}if(o.e[4]){c.strokeStyle='#f0c05a';c.globalAlpha=.9;c.lineWidth=s*.022;c.beginPath();c.arc(s/2,s/2,s*.45,0,7);c.stroke();c.globalAlpha=1}
+c.fillStyle='#fff6ea';c.textAlign='center';c.textBaseline='middle';
 const d=o.e[0],w=d.split(' ');let ls=[d];if(d.length>12){let k=1,b=99;for(let m=1;m<w.length;m++){const z=Math.max(w.slice(0,m).join(' ').length,w.slice(m).join(' ').length);if(z<b){b=z;k=m}}ls=[w.slice(0,k).join(' '),w.slice(k).join(' ')].filter(Boolean)}
 const mx=Math.max(...ls.map(l=>l.length)),fs=Math.min(s*.15,s*.72/(mx*.54));c.font=`700 ${fs}px "Familjen Grotesk",system-ui,sans-serif`;
 ls.forEach((l,k)=>c.fillText(l,s/2,s*.68+(k-(ls.length-1)/2)*fs*1.08));c.restore()};
-let pq=0;const paint=()=>{if(!pq)pq=setTimeout(paint2,60)},paint2=()=>{pq=0;const c=A.getContext('2d');I.forEach((o,i)=>face(c,i,(i%CE)*cs,Math.floor(i/CE)*cs,cs));atlas.needsUpdate=true;if(sel>=0){face(HC.getContext('2d'),sel,0,0,640);hT.needsUpdate=true}};
-for(const k in KI){const im=new Image();im.onload=()=>{imgs[k]=im;paint()};im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100"><g fill="#17102e">${KI[k]}</g></svg>`)}
+let pq=0;const paint=()=>{if(!pq)pq=setTimeout(paint2,60)},paint2=()=>{pq=0;const c=A.getContext('2d');I.forEach((o,i)=>face(c,i,(i%CE)*cs,Math.floor(i/CE)*cs,cs));atlas.needsUpdate=true;if(sel>=0){face(HC.getContext('2d'),sel,0,0,640,1);hT.needsUpdate=true}};
+for(const k in KI){const im=new Image();im.onload=()=>{imgs[k]=im;paint()};im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100"><g fill="#fff6ea">${KI[k].replace(/#17102e/g,'#fff6ea')}</g></svg>`)}
 // état : temps au centre (années avant aujourd'hui), échelle (unités par an, en log), gros plan
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ss=t=>(t=clamp(t,0,1),t*t*(3-2*t));
 let halfF=.4,W=1,Ht=1,phone=false,minD=4.5,roll=0,hh=.36,sMin=1e-9,zs=-99,tzs=-99,zsL=1,tc=UB/2,ttc=UB/2,cl=0,tcl=0,cdB=D0,cdR=D0,far=1,cy=0,vel=0,anc=null,dirty=true,fl=false,cardC=-1;
@@ -600,7 +606,7 @@ const cluster=s=>{const vis=[[],[],[]];for(const o of I){o.cnt=0;o.vis=false;o.r
 for(const i of sel>=0?[sel,...prio]:prio){const o=I[i];if(!o.ok||o.vis)continue;let b=-1,m=GAP/s;for(const k of vis[o.l+1]){const d=Math.abs(I[k].ya-o.ya);if(d<m){m=d;b=k}}
 if(b<0){o.vis=true;vis[o.l+1].push(i)}else{I[b].cnt++;o.rep=b}}};
 const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${E[j].n}</span><span>${rk[i]+1} / ${n}</span></div><b>${e[0]} · ${K[e[1]]}</b><h2>${e[2]}</h2><p>${e[3]}</p>`+`<span class="mo">Lire la suite</span>`+(cnt?`<p class="m">+ ${cnt} autre${cnt>1?'s':''} au même endroit à cette échelle. ${touch?'Touchez':'Cliquez'} pour ouvrir la pile.</p>`:'')};
-const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;tcl=0;return}$('cd').hidden=false;card();face(HC.getContext('2d'),i,0,0,640);hT.needsUpdate=true};
+const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;tcl=0;return}$('cd').hidden=false;card();face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
 const hush=()=>{if(!seen){seen=true;$('hn').hidden=true}};
 const nearAny=t=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].ok){const d=Math.abs(I[i].ya-t);if(d<m){m=d;b=i}}return b};
 const nearVis=()=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].vis){const d=Math.abs(I[i].wx)+(sel>=0&&I[i].l!==I[sel].l?.3:0);if(d<m){m=d;b=i}}return b};
@@ -715,14 +721,24 @@ if(dirty||zs!==zsL){cluster(s);zsL=zs;dirty=false;if(sel>=0&&!I[sel].vis&&!fl){c
 if(sel>=0&&I[sel].cnt!==cardC)card();
 const ea=calm?1:1-Math.exp(-dt*11);
 for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
-if(Math.abs(o.wx)>300||o.v<.004){M.makeScale(0,0,0);bm.setMatrixAt(i,M);faces.setMatrixAt(i,M);if(i===sel)o.p.set(clamp(o.wx,-300,300),o.y,0);continue}
+if(Math.abs(o.wx)>300||o.v<.004){M.makeScale(0,0,0);bm.setMatrixAt(i,M);M.toArray(FMx,i*16);o.dz=-1e9;if(i===sel)o.p.set(clamp(o.wx,-300,300),o.y,0);continue}
 o.sc=1+(sc-1)*o.a;const th=1+(o.th-1)*(1-o.a),k=o.j>=FK?1-.45*(1-clS):1,z=o.sc*o.v*o.mj;
 PO.set(o.wx,vr?o.y:o.y+(cy-o.y)*o.a,0);vr?PO.addScaledVector(RT,(o.l>0?-1:1)*1.4*sc*o.a):PO.addScaledVector(UP,lift*k*o.a);PO.addScaledVector(FW,(o.j>=FK?1.9:.9)*sc*o.a);if(i===sel)o.p.copy(PO);
 Q.copy(vr?Q0v:Q0).slerp(cam.quaternion,o.a);SC.set(z,z,z*th);M.compose(PO,Q,SC);bm.setMatrixAt(i,M);N.set(0,0,1).applyQuaternion(Q);
-if(i===sel){hero.position.copy(PO).addScaledVector(N,(H*th-.02)*z);hero.quaternion.copy(Q);hero.scale.setScalar(z)}
-PO.addScaledVector(N,(H*th-.033)*z);SC.setScalar(z);M.compose(PO,Q,SC);faces.setMatrixAt(i,M)}
+o.dz=PO.dot(FW);if(i===sel){hero.position.copy(PO).addScaledVector(N,(H*th-.02)*z);hero.quaternion.copy(Q);hero.scale.setScalar(z);M.makeScale(0,0,0);M.toArray(FMx,i*16);continue}
+PO.addScaledVector(N,(H*th-.033)*z);SC.setScalar(z);M.compose(PO,Q,SC);M.toArray(FMx,i*16)}
+// verre : faces dessinées de la plus lointaine à la plus proche
+FO.sort((a,b)=>I[a].dz-I[b].dz);{const ma=faces.instanceMatrix.array,ca=cellA.array;FO.forEach((i,k)=>{ma.set(FMx.subarray(i*16,i*16+16),k*16);ca[k*2]=CELL[i*2];ca[k*2+1]=CELL[i*2+1]});cellA.needsUpdate=true}
 hero.visible=sel>=0&&I[sel].v>.01&&Math.abs(I[sel].wx)<300;
-const pu=calm?1:1+.06*Math.sin(now*.0028);halo.visible=hero.visible;if(halo.visible){const o=I[sel];halo.position.copy(o.p).addScaledVector(FW,-1.2);halo.scale.setScalar(3.7*o.sc*o.mj*pu);halo.material.opacity=.7*o.a*o.v}
+const pu=calm?1:1+.06*Math.sin(now*.0028);halo.visible=hero.visible;if(halo.visible){const o=I[sel];halo.position.copy(o.p).addScaledVector(FW,-1.2);halo.scale.setScalar(3.7*o.sc*o.mj*pu);halo.material.opacity=.42*o.a*o.v}
+// étoile : se promène dans le verre de la pièce sélectionnée et rebondit sur le bord
+{const on=halo.visible&&I[sel].a>.6;if(sel!==STAR.sel){STAR.sel=sel;const a=Math.random()*6.283;STAR.p=[0,0];STAR.v=[Math.cos(a)*.5,Math.sin(a)*.5];STAR.h.length=0}
+if(on){const P2=STAR.p,v=STAR.v;if(!calm){P2[0]+=v[0]*dt;P2[1]+=v[1]*dt;const r=Math.hypot(P2[0],P2[1]),Rm=.72;if(r>Rm){const nx=P2[0]/r,ny=P2[1]/r,d=v[0]*nx+v[1]*ny,b=(Math.random()-.5)*.6,c=Math.cos(b),sn=Math.sin(b);let vx=v[0]-2*d*nx,vy=v[1]-2*d*ny;v[0]=vx*c-vy*sn;v[1]=vx*sn+vy*c;P2[0]=nx*Rm;P2[1]=ny*Rm}
+STAR.h.unshift([P2[0],P2[1]]);if(STAR.h.length>STAR.tr.length*2)STAR.h.pop()}
+const o=I[sel],z=hero.scale.x*.885;AX.set(1,0,0).applyQuaternion(hero.quaternion);AY.set(0,1,0).applyQuaternion(hero.quaternion);
+const put=(m,q,sz)=>{m.position.copy(o.p).addScaledVector(AX,q[0]*z).addScaledVector(AY,q[1]*z);m.scale.setScalar(sz*z)};
+put(STAR.m,P2,.42*(1+.15*Math.sin(now*.012)));STAR.tr.forEach((m,k)=>{const q=STAR.h[k*2+2];m.visible=!!q;if(q)put(m,q,.18*(1-k/STAR.tr.length))})}
+STAR.m.visible=on;if(!on)STAR.tr.forEach(m=>m.visible=false)}
 MJ.forEach((i,k)=>{const o=I[i],h=MH[k];h.visible=i!==sel&&o.v>.05&&Math.abs(o.wx)<300&&clS<.9;if(h.visible){h.position.set(o.wx,o.y,0).addScaledVector(FW,-1);h.scale.setScalar(3.6*o.mj);h.material.opacity=.4*o.v*(1-clS)}});bm.instanceMatrix.needsUpdate=faces.instanceMatrix.needsUpdate=true;
 // fils : principal, puis trois fils à partir de l'agriculture
 const r=.022+cdR*.0009,c4=x=>clamp(x,-400,400),xB=c4((tc-UB)*s-3),xN=c4(tc*s+3),xf=(tc-FT)*s-1;
