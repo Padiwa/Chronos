@@ -100,7 +100,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #tt{position:absolute;left:0;top:0;padding:var(--space-2xs) var(--space-sm);border:var(--rule-hair) solid var(--color-rule-2);border-radius:var(--radius-part);background:var(--color-paper-2);box-shadow:var(--shadow-part);color:var(--color-ink);font:500 var(--text-sm)/1.4 var(--font-body);white-space:nowrap;pointer-events:none;z-index:2}
 #tt i{font-style:normal;color:var(--color-muted);margin-right:var(--space-2xs)}#tt b{font-weight:600;color:var(--color-gold);margin-left:var(--space-2xs)}#tt[hidden]{display:none}
 /* survol d'une pièce illustrée : aperçu avec l'image en grand */
-#tt.im{width:340px;padding:0;overflow:hidden;white-space:normal;border-radius:var(--radius-card)}#tt img{display:block;width:100%;height:220px;object-fit:cover;opacity:.92;-webkit-mask-image:linear-gradient(var(--color-ink) 62%,transparent);mask-image:linear-gradient(var(--color-ink) 62%,transparent)}#tt.im span{display:block;margin-top:calc(-1 * var(--space-lg));padding:0 var(--space-md) var(--space-sm);position:relative;font:500 var(--text-lg)/1.3 var(--font-display)}#tt.im i{display:block;font:500 var(--text-sm)/1.4 var(--font-body)}
+#tt.im{display:grid;grid-template-columns:220px minmax(0,1fr);width:min(560px,100% - 32px);padding:0;overflow:hidden;white-space:normal;border-radius:var(--radius-card);background:var(--color-paper-2);box-shadow:var(--shadow-panel)}#tt img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover;opacity:.92;-webkit-mask-image:linear-gradient(to right,var(--color-ink) 70%,transparent);mask-image:linear-gradient(to right,var(--color-ink) 70%,transparent)}#tt.im span{display:block;padding:var(--space-md) var(--space-md) var(--space-md) var(--space-xs);font:500 var(--text-xl)/1.15 var(--font-display)}#tt.im i{display:block;margin-bottom:var(--space-2xs);font:600 var(--text-sm)/1.4 var(--font-body);color:var(--color-accent)}#tt.im em{display:block;margin-top:var(--space-xs);font:400 var(--text-md)/1.5 var(--font-body);font-style:normal;color:var(--color-ink-2)}
 
 /* fiche de la pièce choisie */
 #cd{position:absolute;left:0;top:0;width:460px;padding:var(--space-md) var(--space-lg) var(--space-lg);border:0;border-radius:var(--radius-card);background:none;color:var(--color-ink);pointer-events:none;user-select:text;visibility:hidden}
@@ -115,12 +115,13 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #cd p{font-size:var(--text-lg);line-height:1.5;color:var(--color-ink-2)}
 #cd .mo{display:none}
 /* image de la pièce : posée à gauche de la fiche, elle s'évapore vers le texte (canevas masqué par un bruit qui monte) */
-#cd.im{width:min(980px,100% - 96px);min-height:min(400px,100% - 300px);padding-left:460px}
-#cd.im h2{font-size:2.5rem}
-@media(max-width:1099px){#cd.im{padding-left:400px}}
+#cd.im{width:min(1200px,100% - 64px);min-height:min(520px,100% - 240px);padding-left:540px}
+#cd.im h2{font-size:2.75rem}
+@media(max-width:1279px){#cd.im{padding-left:420px}}
+#cd .wt{max-height:max(120px,100vh - var(--dock) - 420px);overflow-y:auto;pointer-events:auto;overscroll-behavior:contain;scrollbar-width:thin}#cd .wt p+p{margin-top:var(--space-xs)}
 #cd .ph{display:none}
 #cd .cr{position:absolute;z-index:1;left:var(--space-md);top:var(--space-sm);font:500 var(--text-xs)/1.2 var(--font-body);color:var(--color-ink-2);text-decoration:none;text-shadow:var(--shadow-text);pointer-events:auto}
-#cd .wk{margin-top:var(--space-md);padding-top:var(--space-sm);border-top:var(--rule-hair) solid var(--color-rule)}#cd .wk p{font-size:var(--text-sm);line-height:1.55;color:var(--color-muted)}#cd .wk a{display:inline-block;margin-top:var(--space-xs);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent);text-decoration:none;pointer-events:auto}#cd .wk a:hover{text-decoration:underline}
+#cd .wk{margin-top:var(--space-md);padding-top:var(--space-sm);border-top:var(--rule-hair) solid var(--color-rule)}#cd .wk p{font-size:var(--text-md);line-height:1.6;color:var(--color-muted)}#cd .wk a{display:inline-block;margin-top:var(--space-xs);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent);text-decoration:none;pointer-events:auto}#cd .wk a:hover{text-decoration:underline}
 #cd .cr:hover{color:var(--color-ink);text-decoration:underline}
 #cl{position:absolute;left:0;top:0;height:1px;background:var(--color-line);transform-origin:0 50%;pointer-events:none;visibility:hidden}
 
@@ -162,7 +163,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #cd{left:var(--space-sm);right:var(--space-sm);width:auto;top:auto;bottom:calc(var(--dock) + var(--space-xl));padding:var(--space-sm) var(--space-md) var(--space-md);transform:none!important;pointer-events:auto;cursor:pointer}
 #cd h2{font-size:1.75rem}#cd p{font-size:var(--text-md)}#cd:not(.x) p,#cd:not(.x) .wk{display:none}#cd:not(.x) h2{margin-bottom:0}
 #cd.im{width:auto;min-height:0;padding-left:var(--space-md)}#cd .ph{display:none}
-#cd.im h2{font-size:1.75rem}#cd.x.im .ph{display:block;height:min(240px,26vh);margin:calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-xs)}
+#cd.im h2{font-size:1.75rem}#cd .wt{max-height:none;overflow:visible}#cd.x.im .ph{display:block;height:min(240px,26vh);margin:calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-xs)}
 #cd .cr{display:none}#cd.x.im .cr{display:block;position:absolute;top:var(--space-md);left:auto;right:var(--space-md)}
 #cd:not(.x) .mo{display:block;margin-top:var(--space-2xs);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent)}
 }
@@ -740,11 +741,14 @@ const same=(a,b)=>a.l===b.l&&a.sp===b.sp;
 const cluster=s=>{const V=[];for(const o of I){o.cnt=0;o.rep=-1;o.vis=o.ok&&s>=o.rv}if(sel>=0&&I[sel].ok)I[sel].vis=true;for(let i=0;i<n;i++)if(I[i].vis)V.push(i);
 for(let i=0;i<n;i++){const o=I[i];if(!o.ok||o.vis)continue;let b=-1,m=1e99;for(const k of V)if(same(I[k],o)){const d=Math.abs(I[k].ya-o.ya);if(d<m){m=d;b=k}}if(b>=0){I[b].cnt++;o.rep=b}}};
 // survol à la souris : la pièce s'éclaire et son titre s'affiche, sans changer la sélection
-let hov=-1,ttT=0,TX=0,TY=0;const tip=(h,x,y)=>{const t=$('tt');if(h<0){hov=-1;clearTimeout(ttT);t.hidden=true;return}
-if(h!==hov){hov=h;const o=I[h],a=W_[o.e[2]],v=a&&IR.get(a);t.classList.toggle('im',!!v);t.innerHTML=(v?`<img alt="" src="${v.ou}">`:'')+`<span><i>${o.e[0]}</i> ${o.e[2]}`+(o.cnt?` <b>+ ${o.cnt}</b>`:'')+'</span>';t.hidden=false;clearTimeout(ttT);
+let hov=-1,ttT=0,TX=0,TY=0;const tip=(h,x,y)=>{const t=$('tt');if(h>=0&&CR&&x>=CR[0]&&x<=CR[2]&&y>=CR[1]&&y<=CR[3])h=-1;if(h<0){hov=-1;clearTimeout(ttT);t.hidden=true;return}
+if(h!==hov){hov=h;const o=I[h],a=W_[o.e[2]],v=a&&IR.get(a);t.classList.toggle('im',!!v);t.innerHTML=(v?`<img alt="" src="${v.ou}">`:'')+`<span><i>${o.e[0]}</i> ${o.e[2]}`+(o.cnt?` <b>+ ${o.cnt}</b>`:'')+(v?`<em>${o.e[3]}</em>`:'')+'</span>';t.hidden=false;clearTimeout(ttT);
 // image pas encore en cache : on la demande si le survol dure un peu (évite de solliciter Wikipédia à chaque pièce frôlée)
 if(a&&!v)ttT=setTimeout(()=>illus(o.e[2]).then(v=>{if(v&&hov===h){hov=-2;tip(h,TX,TY)}}),250)}
-TX=x;TY=y;const w=t.offsetWidth,hh=t.offsetHeight;let ty=y-hh-16;if(ty<8)ty=y+24;t.style.transform=`translate(${clamp(x+14,8,W-w-8)|0}px,${clamp(ty,8,Ht-hh-8)|0}px)`};
+TX=x;TY=y;const w=t.offsetWidth,hh=t.offsetHeight;
+// aperçu illustré : rangé à gauche de la pièce survolée, c'est-à-dire du pointeur (à droite s'il n'y a pas la place), centré sur elle
+if(t.classList.contains('im')){let l=x-56-w;if(l<8)l=x+56;t.style.transform=`translate(${clamp(l,8,W-w-8)|0}px,${clamp(y-hh/2,72,Ht-DKH-hh-8)|0}px)`;return}
+let ty=y-hh-16;if(ty<8)ty=y+24;t.style.transform=`translate(${clamp(x+14,8,W-w-8)|0}px,${clamp(ty,8,Ht-hh-8)|0}px)`};
 // ---------- Images des pièces ----------
 // W_ : titre de l'événement -> article de Wikipédia en français (vérifiés : article existant et illustré ; trois pièces sans image). L'image de l'article est téléchargée à la sélection,
 // rangée dans IndexedDB (base « frise », magasin « illus ») et réaffichée sans réseau ensuite. Sans réseau ni cache : pas d'image.
@@ -754,9 +758,10 @@ const db=()=>idb||(idb=new Promise(r=>{try{const q=indexedDB.open('frise',1);q.o
 const dget=async k=>{const d=await db();if(!d)return;return new Promise(r=>{try{const q=d.transaction('illus').objectStore('illus').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(_){r()}})};
 const dput=async(k,v)=>{const d=await db();if(d)try{d.transaction('illus','readwrite').objectStore('illus').put(v,k)}catch(_){}};
 const illus=t=>{const a=W_[t];if(!a)return Promise.resolve(null);if(!IL.has(a))IL.set(a,(async()=>{let v=await dget(a);
-if(!v||v.none&&Date.now()-v.at>6048e5||!v.none&&!('x' in v)){try{const r=await fetch('https://fr.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a.replace(/ /g,'_')));if(!r.ok)throw 0;
+if(!v||v.none&&Date.now()-v.at>6048e5||!v.none&&!('x2' in v)){try{const r=await fetch('https://fr.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a.replace(/ /g,'_')));if(!r.ok)throw 0;
 const j=await r.json(),th=j.thumbnail&&j.thumbnail.source;if(!th)v={none:1,at:Date.now()};else{let b=null;for(const u of[th.replace(/\/\d+px-/,'/500px-'),th]){try{const q=await fetch(u);if(q.ok){b=await q.blob();break}}catch(_){}}
-if(!b)throw 0;const o=(j.originalimage||j.thumbnail).source.split('?')[0];v={b,f:decodeURIComponent(o.slice(o.lastIndexOf('/')+1)),x:j.extract||'',u:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||'',at:Date.now()}}dput(a,v)}catch(_){IL.delete(a);return null}}
+if(!b)throw 0;const o=(j.originalimage||j.thumbnail).source.split('?')[0];let x2='';try{const q=await fetch('https://fr.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(a));if(q.ok){const d=await q.json();x2=(d.query&&d.query.pages&&d.query.pages[0].extract)||''}}catch(_){}
+v={b,f:decodeURIComponent(o.slice(o.lastIndexOf('/')+1)),x:j.extract||'',x2,u:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||'',at:Date.now()}}dput(a,v)}catch(_){IL.delete(a);return null}}
 if(v.none)return null;try{v.bm=await createImageBitmap(v.b)}catch(_){return null}v.ou=URL.createObjectURL(v.b);
 const k=document.createElement('canvas');k.width=k.height=8;const x=k.getContext('2d');x.drawImage(v.bm,0,0,8,8);const d=x.getImageData(0,0,8,8).data;v.bl=document.createElement('canvas');{const g=v.bl.getContext('2d'),f='filter'in g,bw=f?96:32;v.bl.width=bw;v.bl.height=Math.max(2,Math.round(bw*v.bm.height/v.bm.width));if(f)g.filter='blur(3px)';g.drawImage(v.bm,0,0,v.bl.width,v.bl.height)}v.pal=[];for(let i=0;i<64;i++)v.pal.push(`rgb(${d[i*4]},${d[i*4+1]},${d[i*4+2]})`);
 IR.set(a,v);return v})());return IL.get(a)};
@@ -788,7 +793,8 @@ const gr=q.createLinearGradient(0,0,0,ch);gr.addColorStop(0,EV.col[0]);gr.addCol
 x.globalAlpha=1;x.drawImage(OB,0,0);
 if(im){const b=EV.v.bm,iw0=(im[2]-im[0])*r,ih0=(im[3]-im[1])*r,s=Math.max(iw0/b.width,ih0/b.height),iw=b.width*s,ih=b.height*s;a.drawImage(b,im[0]*r+(iw0-iw)/2,im[1]*r-up*r+(ih0-ih)/2,iw,ih);a.globalCompositeOperation='destination-in';a.drawImage(MB.c,0,0,cw,ch);x.globalAlpha=.8;x.drawImage(OA,0,0)}
 x.globalAlpha=1;evGo()};
-const phIn=v=>{const c=$('cd');c.classList.add('im');c.querySelector('.cx').insertAdjacentHTML('afterbegin','<i class="ph"></i>');c.querySelector('.sm').insertAdjacentHTML('afterend',`<a class="cr" href="https://fr.wikipedia.org/wiki/Fichier:${encodeURIComponent(v.f)}" target="_blank" rel="noopener">Image : Wikipédia</a>`);if(v.x){const x=v.x.length>320?v.x.slice(0,320).replace(/[^.!?]*$/,'')||v.x.slice(0,320)+'…':v.x,es=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');c.querySelector('.cx').insertAdjacentHTML('beforeend',`<div class="wk"><p>${es(x)}</p>${v.u?`<a href="${es(v.u)}" target="_blank" rel="noopener">Lire l'article sur Wikipédia</a>`:''}</div>`)}EV.v=v;evGo()};
+const phIn=v=>{const c=$('cd');c.classList.add('im');c.querySelector('.cx').insertAdjacentHTML('afterbegin','<i class="ph"></i>');c.querySelector('.sm').insertAdjacentHTML('afterend',`<a class="cr" href="https://fr.wikipedia.org/wiki/Fichier:${encodeURIComponent(v.f)}" target="_blank" rel="noopener">Image : Wikipédia</a>`);{const es=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;'),cut=(t,n)=>t.length>n?(t.slice(0,n).replace(/[^.!?]*$/,'')||t.slice(0,n)+'…'):t,src=phone?cut(v.x||'',320):cut(v.x2||v.x||'',1500);
+if(src){const ps=src.split(/\n+/).filter(Boolean).map(p=>`<p>${es(p)}</p>`).join('');c.querySelector('.cx').insertAdjacentHTML('beforeend',`<div class="wk"><div class="wt">${ps}</div>${v.u?`<a href="${es(v.u)}" target="_blank" rel="noopener">Lire l'article sur Wikipédia</a>`:''}</div>`)}}EV.v=v;evGo()};
 const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;const c=$('cd');c.classList.remove('im');EV.v=null;c.querySelector('.cr')?.remove();c.querySelector('.cx').innerHTML=`<div class="t"><span>${cnt?`<em title="${touch?'Touchez':'Cliquez'} la pièce pour ouvrir la pile">+ ${cnt} ici</em> `:''}${rk[i]+1} / ${n}</span></div><b>${e[0]} <span>${K[e[1]]}</span></b><h2>${e[2]}</h2><p>${e[3]}</p><span class="mo">Lire la suite</span>`;cardF=i;const a=W_[e[2]];if(!a)return;const v=IR.get(a);if(v)phIn(v);else illus(e[2]).then(v=>{if(v&&cardF===i&&sel===i)phIn(v)})};
 const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on','ev');EV.st='off';tcl=0;return}$('cd').hidden=false;illus(I[i].e[2]);face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
 const hush=()=>{FZ=null;if(!seen){seen=true;$('hn').hidden=true}};
