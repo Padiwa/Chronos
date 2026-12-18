@@ -37,6 +37,8 @@ body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
 #et.on{animation:et 2.8s ease forwards}
 @keyframes et{0%{opacity:0;transform:scale(.94);filter:blur(8px)}16%{opacity:1;transform:none;filter:none}68%{opacity:1}100%{opacity:0;transform:scale(1.03)}}
 #cl{position:absolute;left:0;top:0;height:2px;margin-top:-1px;background:#fff6ea8c;transform-origin:0 50%;pointer-events:none;visibility:hidden}
+#rl u{position:absolute;top:5px;height:30px;min-width:8px;margin-left:-2px;border:2px solid #fff6eadd;border-radius:7px;background:#fff6ea22;pointer-events:none;box-sizing:content-box;visibility:hidden}
+#tl span{position:absolute;left:0;top:0;font-size:12px;font-weight:700;line-height:18px;white-space:nowrap;color:#fff6eacc;pointer-events:none;visibility:hidden;text-shadow:0 0 5px #05040c,0 0 2px #05040c}#tl span.mj{color:#ffe2a6}
 #tt{position:absolute;left:0;top:0;padding:5px 11px;border-radius:12px;background:#0b0818e6;color:#fff6ea;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:2}#tt i{font-style:normal;font-weight:500;opacity:.75}#tt b{color:#ffd27a}#tt[hidden]{display:none}
 #lanes span{cursor:pointer}
 #cd .mo{display:none}
@@ -46,7 +48,7 @@ body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
 </style>
 <div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
 <p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. Dès l'apparition de la vie, un fil parallèle suit les espèces ; à partir de l'agriculture, le fil se divise en trois.</p></div>
-<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><p id="hi"><span id="hn"></span><span id="sw"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden></div>
+<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><div id="tl" aria-hidden="true"></div><p id="hi"><span id="hn"></span><span id="sw"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden></div>
 <div id="rl" aria-hidden="true"></div><button id="sc"></button><div id="ct"><button id="pv" aria-label="Pièce précédente">‹</button><button id="zo" aria-label="Dézoomer">−</button><button id="al">Tout voir</button><button id="zi" aria-label="Zoomer">+</button><button id="nx" aria-label="Pièce suivante">›</button></div></div>
 <button id="tg">Liste</button>
 <div id="list">
@@ -620,7 +622,14 @@ let hov=-1;const tip=(h,x,y)=>{hov=h;const t=$('tt');if(h<0){t.hidden=true;retur
 const w=t.offsetWidth;t.style.transform=`translate(${clamp(x+14,8,W-w-8)|0}px,${clamp(y-38,8,Ht-40)|0}px)`};
 const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${E[j].n}</span><span>${rk[i]+1} / ${n}</span></div><b>${e[0]} · ${K[e[1]]}</b><h2>${e[2]}</h2><p>${e[3]}</p>`+`<span class="mo">Lire la suite</span>`+(cnt?`<p class="m">+ ${cnt} autre${cnt>1?'s':''} au même endroit à cette échelle. ${touch?'Touchez':'Cliquez'} pour ouvrir la pile.</p>`:'')};
 const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;tcl=0;return}$('cd').hidden=false;card();face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
-const hush=()=>{if(!seen){seen=true;$('hn').hidden=true}};
+const hush=()=>{FZ=null;if(!seen){seen=true;$('hn').hidden=true}};
+// vol vers (u1 : temps déformé, z1 : log de l'échelle) le long du chemin « optimal » de van Wijk & Nuij (2003) :
+// pour aller loin, on dézoome puis on rezoome, au lieu de faire défiler la scène à toute vitesse. VW = largeur visible (unités 3D)
+let FZ=null,VW=30;const flyTo=(u1,z1)=>{FZ=null;const u0=tc,w0=VW/Math.exp(zs),w1=VW/Math.exp(z1),d=Math.abs(u1-u0),Rh=1.4,R2=Rh*Rh;let S,uf,wf;
+if(d<1e-6*Math.max(w0,w1)){const k=w1<w0?-1:1;S=Math.abs(Math.log(w1/w0))/Rh;uf=()=>u0;wf=v=>w0*Math.exp(k*Rh*v)}
+else{const b=(wi,g)=>(w1*w1-w0*w0+g*R2*R2*d*d)/(2*wi*R2*d),r0=-Math.asinh(b(w0,1)),r1=-Math.asinh(b(w1,-1)),sg=Math.sign(u1-u0),c0=Math.cosh(r0),s0=Math.sinh(r0);
+S=(r1-r0)/Rh;uf=v=>u0+sg*(w0/R2)*(c0*Math.tanh(Rh*v+r0)-s0);wf=v=>w0*c0/Math.cosh(Rh*v+r0)}
+if(calm||!(S>.05)||!isFinite(S)){ttc=u1;tzs=z1;return}FZ={t:0,dur:clamp(.3+S*.35,.4,2.4),S,uf,wf,u1,z1}};
 const nearAny=t=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].ok){const d=Math.abs(I[i].ya-t);if(d<m){m=d;b=i}}return b};
 const nearVis=()=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].vis){const d=Math.abs(I[i].wx)+(sel>=0&&!same(I[i],I[sel])?3:0);if(d<m){m=d;b=i}}return b};
 // rail : on avance de pièce en pièce ; entre deux pièces, l'échelle s'adapte pour que le fil défile à vitesse constante à l'écran
@@ -635,7 +644,7 @@ ds.sort((a,b)=>a-b);HD[k]=lg(1.05*GAP/same);return lg(Math.max(1.2*GAP/same,3/(d
 RS=R0.map((_,k)=>{let a=0,c=0,h=-99;for(let j=Math.max(0,k-4);j<=Math.min(m-1,k+4);j++){a+=R0[j];c++;if(Math.abs(j-k)<=2)h=Math.max(h,HD[j])}return Math.max(h,a/c)});
 RP=[];RG=[];for(let k=0;k<m-1;k++){const D=I[RL[k]].ya-I[RL[k+1]].ya;RP[k]=D>0?Math.log(4/D):1e9;const T=new Float64Array(NS+1);let pv=Math.exp(-prof(k,0));
 for(let j=1;j<=NS;j++){const c=Math.exp(-prof(k,j/NS));T[j]=T[j-1]+(pv+c)/2;pv=c}for(let j=1;j<=NS;j++)T[j]/=T[NS]||1;RG[k]=T}
-$('rl').innerHTML=E.map((r,j)=>`<i style="flex:${RL.filter(i=>I[i].j===j).length} 0 0;background:${KC[j]}"></i>`).join('')+'<b></b>'};
+$('rl').innerHTML=E.map((r,j)=>`<i style="flex:${RL.filter(i=>I[i].j===j).length} 0 0;background:${KC[j]}"></i>`).join('')+'<u></u><b></b>'};
 const locate=t=>{const m=RL.length;if(m<2||t>=I[RL[0]].ya)return 0;if(t<=I[RL[m-1]].ya)return m-1;let lo=0,hi=m-1;while(hi-lo>1){const md=lo+hi>>1;I[RL[md]].ya>=t?lo=md:hi=md}
 const t0=I[RL[lo]].ya,D=t0-I[RL[hi]].ya;if(!(D>0))return lo;const T=RG[lo],u=(t0-t)/D;let j=0;while(j<NS-1&&T[j+1]<u)j++;return lo+(j+(u-T[j])/((T[j+1]-T[j])||1))/NS};
 const applyRail=()=>{const m=RL.length;if(!m)return;rail.p=clamp(rail.p,0,m-1);const k=Math.min(Math.floor(rail.p),m-2),f=rail.p-k;
@@ -645,7 +654,7 @@ const startRail=()=>{const m=RL.length;if(!m)return false;if(rail.on)return true
 const p=ix!=null&&Math.abs(I[sel].ya-tc)*Math.exp(zs)<1?ix:locate(tc),k=Math.min(Math.floor(p),m-2);
 rail.p=p;rail.v=0;rail.t=null;rail.on=true;zoff=far>.5||k<0?0:tzs-prof(k,p-k);return true};
 // aller à une pièce : l'échelle s'ajuste pour que ses voisines soient à quelques pièces de distance
-const fly=i=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;const k=IX.get(i);tzs=clamp(k!=null?RS[k]:0,Math.log(sMin),Math.log(SMAX));ttc=I[i].ya;fl=true;pick(i)};
+const fly=i=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;vel=0;const k=IX.get(i);flyTo(I[i].ya,clamp(k!=null?RS[k]:0,Math.log(sMin),Math.log(SMAX)));fl=true;pick(i)};
 // changer de fil (↑ ↓) ou avancer dans le même fil (Maj + ← →)
 // le fil visé doit exister à cette date : trois fils après l'agriculture, fil « Espèces » entre la première et la dernière espèce
 const has=(l,sp,ya)=>l===0?!sp:sp?ya<=SPA&&ya>=SPB:ya<=FT;
@@ -672,7 +681,7 @@ const P3=new Map();let moved=0,pinch=0,lt=0;
 const pan=(dx,dy)=>{rail.on=false;const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],l=Math.max(ux*ux+uy*uy,30),d=-(dx*ux+dy*uy)/l,s=Math.exp(zs);tc=ttc=clampT(tc-d/s,s);anc=null;fl=false;return d};
 // gros plan : glisser d'environ 100 px passe à la pièce voisine du même fil
 let cacc=0;const drag=(dx,dy)=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1];cacc+=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(phone?95:120);if(Math.abs(cacc)>=1){const g=Math.sign(cacc);cacc=0;along(g,1)}};
-cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size){moved=0;cacc=0}tip(-1);P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99}cv.classList.add('g')});
+cv.addEventListener('pointerdown',e=>{FZ=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size){moved=0;cacc=0}tip(-1);P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99}cv.classList.add('g')});
 cv.addEventListener('pointermove',e=>{const p=P3.get(e.pointerId);
 if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);tip(tcl?-1:h,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];P3.set(e.pointerId,[e.clientX,e.clientY]);
@@ -696,23 +705,26 @@ rail.on=false;anc=null;snap=1;ttc=clampT(ttc-d*cdR*.0025/Math.exp(zs),Math.exp(z
 el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}el.dataset.d=1;go(e)});el.addEventListener('pointermove',e=>{if(el.dataset.d)go(e)});
 for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{delete el.dataset.d;rail.hold=0})}
 cv.addEventListener('pointerleave',()=>{ms=null;wh=false;tip(-1)});
-const all=()=>{tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
-addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?step(1):along(1,tcl),ArrowLeft:()=>sh?step(-1):along(-1,tcl),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
+const all=()=>{FZ=null;tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
+addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?step(1):along(1,tcl),ArrowLeft:()=>sh?step(-1):along(-1,tcl),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),PageDown:()=>eraGo((epJ<0?0:epJ)+1),PageUp:()=>eraGo((epJ<0?0:epJ)-1),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
 $('cd').onclick=()=>{if(phone)$('cd').classList.toggle('x')};setTimeout(hush,12000);
 $('pv').onclick=()=>along(-1,tcl);$('nx').onclick=()=>along(1,tcl);$('zi').onclick=()=>zoom(.25);$('zo').onclick=()=>zoom(4);$('al').onclick=all;
-$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour avancer dans le fil. Touchez le nom d\'un fil pour en changer. La barre colorée saute d\'une époque à l\'autre.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, ← → ou ‹ › avancent dans le fil, ↑ ↓ ou un clic sur son nom changent de fil, Maj + ← → suivent l\'ordre chronologique.';
+$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour avancer dans le fil. Touchez le nom d\'un fil pour en changer. La barre colorée saute d\'une époque à l\'autre.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, ← → ou ‹ › avancent dans le fil, ↑ ↓ ou un clic sur son nom changent de fil, Maj + ← → suivent l\'ordre chronologique, Page préc. / suiv. sautent d\'une époque à l\'autre.';
 on3=q=>{I.forEach((o,i)=>o.ok=!L[i][0].hidden);build();dirty=true;if(sel>=0&&!I[sel].ok)pick(-1);if(q){const i=ord.find(i=>I[i].ok);if(i!=null){tcl=0;fly(i)}}};
 $('eras').innerHTML=E.map((r,j)=>`<button style="--k:${KC[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
-const EB=[...$('eras').children].map((b,j)=>{const o={b,j,A:EA[j],Z:j<9?EA[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>{hush();tcl=0;anc=null;rail.on=false;fl=false;ttc=(o.A+o.Z)/2;tzs=clamp(Math.log((vr?1.5*cdN*hh:1.5*13*hh*cam.aspect)/(o.A-o.Z)),Math.log(sMin),Math.log(SMAX))};return o});
+const EB=[...$('eras').children].map((b,j)=>{const o={b,j,A:EA[j],Z:j<9?EA[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>eraGo(j);return o});
+// aller à une époque : vol vers son milieu, à l'échelle qui la montre en entier
+const eraGo=j=>{if(j<0||j>9)return;const o=EB[j];hush();tcl=0;anc=null;rail.on=false;fl=false;vel=0;pick(-1);flyTo((o.A+o.Z)/2,clamp(Math.log((vr?1.5*cdN*hh:1.5*13*hh*cam.aspect)/(o.A-o.Z)),Math.log(sMin),Math.log(SMAX)))};
 const scL=()=>$('sc').textContent='Échelle : '+MODES[mi][1];scL();
 $('sc').onclick=()=>{hush();const k=sel;mi=(mi+1)%3;WP=MODES[mi][0];try{localStorage.setItem('frise-echelle',mi)}catch(_){}const keep=WI(clamp(tc,0,UB));warp();EB.forEach(o=>{o.A=EA[o.j];o.Z=o.j<9?EA[o.j+1]:-1});build();dirty=true;rail.on=false;vel=0;anc=null;size();
 if(k>=0){tcl=0;fly(k);tc=ttc;zs=tzs}else{const wasFar=far>.9;tzs=zs=wasFar?Math.log(sMin):clamp(zs,Math.log(sMin),Math.log(SMAX));tc=ttc=wasFar?UB/2:clampT(WF(keep),Math.exp(zs))}scL()};
 build();const RT_=()=>$('rl').lastChild;
 const LL=[...$('lanes').children].map((b,k)=>(b.style.color=k<3?LC[k]:KK.V,b.onclick=()=>goLane(k<3?1-k:-1,k===3),{b,w:b.offsetWidth||110,y:k<3?(1-k)*LY:-LY,sp:k===3}));
 $('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
+$('tl').innerHTML='<span></span>'.repeat(9);const TL=[...$('tl').children];
 // boucle
 const M=new T.Matrix4(),Q0=new T.Quaternion().setFromEuler(new T.Euler(0,-Math.PI/2,0)),Q=new T.Quaternion(),PO=new T.Vector3(),SC=new T.Vector3(),UP=new T.Vector3(),FW=new T.Vector3(),DR=new T.Vector3(),TG=new T.Vector3(),N=new T.Vector3(),RT=new T.Vector3(),Q0v=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,-1),new T.Vector3(-1,0,0)));
-let snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
+let CR=null,snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
 tick=now=>{if(!running)return;requestAnimationFrame(tick);const dt=clamp((now-last)/1000||.016,.001,.05),raw=now-last;last=now;
 if(!document.hidden&&raw<500){slow+=raw;if(++cnt===50){if(slow/50>30&&dpr>1){dpr=Math.max(1,dpr-.5);R.setPixelRatio(dpr);size()}slow=cnt=0}}
 const ez=calm?1:1-Math.exp(-dt*9);
@@ -720,7 +732,8 @@ if(rail.on&&!P3.size&&!$('rl').dataset.d&&now>rail.hold){const m=RL.length-1;if(
 if(rail.t!=null){rail.p+=(rail.t-rail.p)*(calm?1:1-Math.exp(-dt*10));if(Math.abs(rail.t-rail.p)<.004){rail.p=rail.t;applyRail();rail.on=false}}if(rail.on)applyRail()}
 if(!P3.size&&!rail.on){if(Math.abs(vel)>.002){tc=ttc=clampT(tc-vel/Math.exp(zs),Math.exp(zs));vel*=Math.exp(-dt*4);if(touch&&!tcl)pick(nearVis())}
 else if(snap&&Math.abs(ttc-tc)*Math.exp(zs)<.05){snap=0;vel=0;const i=nearVis();if(i>=0&&Math.abs(I[i].wx)<5){ttc=I[i].ya;pick(i)}}}
-{const k=rail.on?rail.p:sel>=0?IX.get(sel):null;if(k!=null&&RL.length>1)RT_().style.left=(k/(RL.length-1)*100).toFixed(2)+'%'}
+{const k=rail.on?rail.p:sel>=0?IX.get(sel):locate(tc);if(k!=null&&RL.length>1)RT_().style.left=(k/(RL.length-1)*100).toFixed(2)+'%'}
+if(FZ){FZ.t+=dt;const v=ss(FZ.t/FZ.dur)*FZ.S;if(FZ.t>=FZ.dur){tc=ttc=FZ.u1;zs=tzs=FZ.z1;FZ=null}else{tc=ttc=FZ.uf(v);zs=tzs=Math.max(Math.log(sMin)-ZO,Math.log(VW/FZ.wf(v)))}}
 zs+=(tzs-zs)*ez;if(Math.abs(tzs-zs)<2e-4){zs=tzs;fl=false}cl+=(tcl-cl)*ez;
 const sR=Math.exp(zs),s=Math.max(sR,sMin);cdB=clamp(D0*sMin/sR,cdN,D0*2);far=ss((Math.min(cdB,D0)-cdN)/(D0-cdN));
 const clS=sel>=0?ss(cl):0;cdR=cdB+(minD-cdB)*clS;
@@ -768,8 +781,11 @@ sky.position.copy(cam.position);R.render(S,cam);
 $('ti').style.opacity=far>.85&&!(phone&&Ht<600)?1:0;
 // largeur de temps visible
 const xs=[rayX(0,Ht/2),rayX(W,Ht/2),rayX(W/2,70),rayX(W/2,Ht-90)].filter(v=>v!=null),xL=Math.min(...xs),xR=Math.max(...xs);
+if(xs.length>1&&xR>xL)VW=xR-xL;
+// barre des époques : cadre de la portion de temps visible à l'écran (vue d'ensemble + détail)
+{const u=$('rl').children[E.length],m=RL.length-1;if(m>0&&xs.length>1){const a=locate(tc-xL/s)/m,b=locate(tc-xR/s)/m,l=Math.min(a,b),w=Math.abs(b-a);u.style.visibility=w<.97?'visible':'hidden';u.style.left=(l*100).toFixed(2)+'%';u.style.width=(w*100).toFixed(2)+'%'}}
 if(xs.length>1){const t='À l\'écran : environ '+fmt(Math.min(BB,Math.abs(WI(clamp(tc-xL/s,0,UB))-WI(clamp(tc-xR/s,0,UB)))));if(t!==swT)$('sw').textContent=swT=t}
-const used=[];if(sel>=0){const p=toS(I[sel].p),z=Math.abs(p[1]-toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc*I[sel].mj))[1]);used.push([p[0]-z,p[1]-z,p[0]+z,p[1]+z])}
+const used=[];if(CR&&sel>=0)used.push(CR);if(sel>=0){const p=toS(I[sel].p),z=Math.abs(p[1]-toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc*I[sel].mj))[1]);used.push([p[0]-z,p[1]-z,p[0]+z,p[1]+z])}
 // emprise des pièces à l'écran : les noms d'époque ne s'y posent pas
 const coins=[];if(clS<.3)for(let i=0;i<n;i++){const o=I[i];if(!o.vis||o.v<.5||i===sel||o.wx<xL-3||o.wx>xR+3)continue;const p=toS(V2.set(o.wx,o.y,0));if(p[2]>1)continue;const q=toS(V2.set(o.wx,o.y+o.mj,0)),r=Math.hypot(q[0]-p[0],q[1]-p[1])*.85;coins.push([p[0]-r,p[1]-r,p[0]+r,p[1]+r])}
 // pastilles « + N » sur les piles
@@ -789,6 +805,12 @@ if(Math.hypot(pb[0]-pa[0],pb[1]-pa[1])>(steep?30:o.w*.5))for(const side of[-1,1]
 const dr=e?(p[0]>=p0[0]?1:-1):-side,bx=steep?(dr>0?p[0]+16:p[0]-o.w-16):p[0]-o.w/2,by=p[1]-(steep?13:side<0?4:24),q=[bx,by,bx+o.w,by+26,o.b];
 ok=bx>2&&bx+o.w<W-2&&by>(steep&&side>0?130:top)&&by<Ht-128&&!used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1])&&!coins.some(u=>q[0]+8<u[2]&&q[2]-8>u[0]&&q[1]+8<u[3]&&q[3]-8>u[1]);if(ok){used.push(q);LB.push(q);o.b.style.transform=`translate(${bx|0}px,${by-9|0}px)`;break}}}
 o.b.style.visibility=ok?'visible':'hidden'}
+// zoom sémantique : le titre s'affiche sous les pièces visibles proches du centre, s'il y a la place
+{let k=0;if(far<.4&&clS<.3){const cand=[];for(let i=0;i<n;i++){const o=I[i];if(o.vis&&o.v>.6&&i!==sel&&o.wx>xL&&o.wx<xR)cand.push(i)}cand.sort((a,b)=>Math.abs(I[a].wx)-Math.abs(I[b].wx));
+for(const i of cand){if(k>=TL.length)break;const o=I[i],p=toS(V2.set(o.wx,o.y,0));if(p[2]>1)continue;const q=toS(V2.set(o.wx,o.y+o.mj,0)),r=Math.hypot(q[0]-p[0],q[1]-p[1]),el=TL[k];
+const t=o.e[2].length>26?o.e[2].slice(0,25)+'…':o.e[2];if(el.textContent!==t){el.textContent=t;el.classList.toggle('mj',!!o.e[4])}const w=el.offsetWidth,bx=p[0]-w/2,by=p[1]+r*.95+2,qq=[bx,by,bx+w,by+18];
+if(bx<4||bx+w>W-4||by<top||by+18>Ht-130||used.some(u=>qq[0]<u[2]&&qq[2]>u[0]&&qq[1]<u[3]&&qq[3]>u[1])||coins.some(u=>qq[0]<u[2]&&qq[2]>u[0]&&qq[1]<u[3]&&qq[3]>u[1]&&!(Math.abs((u[0]+u[2])/2-p[0])<2&&Math.abs((u[1]+u[3])/2-p[1])<2)))continue;
+used.push(qq);el.style.transform=`translate(${bx|0}px,${by|0}px)`;el.style.visibility='visible';k++}}for(;k<TL.length;k++)TL[k].style.visibility='hidden'}
 // époque en cours, en haut à gauche dès qu'on n'est plus en vue d'ensemble
 {let ej=0;if(sel>=0)ej=I[sel].j;else while(ej<9&&tc<EA[ej+1])ej++;if(ej!==epJ){epJ=ej;$('ep').innerHTML=`<span style="color:${KC[ej]}">${E[ej].n}</span> <i>· ${E[ej].p}</i>`}$('ep').style.opacity=far<.85?1:0;
 // titre d'époque façon cinéma en entrant dans une époque
@@ -798,7 +820,7 @@ const P=PAL[far>.85?0:ej],kk=calm?1:1-Math.exp(-dt*1.6);SKY.t.lerp(P.t,kk);SKY.h
 S.fog.color.copy(SKY.h).multiplyScalar(.7);S.fog.near=cdR*(2.4+3*far);S.fog.far=cdR*(10+10*far)}
 // fiche : rangée sur le bord droit, reliée à la pièce par un trait (bascule à gauche si la pièce est trop à droite)
 let lv=false;if(sel>=0&&!phone){const c=$('cd'),p=toS(I[sel].p),e=toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc*I[sel].mj)),z=Math.abs(e[1]-p[1])+18,w=300,h=c.offsetHeight;let l=W-w-24,rt=true;if(l<p[0]+z){l=p[0]-z-w;rt=false}l=clamp(l,12,W-w-12);
-const t=clamp(p[1]-h/2,118,Math.max(118,Ht-h-118));c.style.transform=`translate(${l|0}px,${t|0}px)`;
+const t=clamp(p[1]-h/2,118,Math.max(118,Ht-h-118));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6];
 const x1=rt?p[0]+z-10:p[0]-z+10,x2=rt?l:l+w,y2=clamp(p[1],t+20,t+h-20),dx=x2-x1,dy=y2-p[1];if(rt?dx>24:dx<-24){lv=true;CL.style.width=Math.hypot(dx,dy)+'px';CL.style.transform=`translate(${x1|0}px,${p[1]|0}px) rotate(${Math.atan2(dy,dx)}rad)`}}
 CL.style.visibility=lv?'visible':'hidden'};
 addEventListener('resize',size);size();zs=tzs=Math.log(sMin);
