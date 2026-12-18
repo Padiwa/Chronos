@@ -31,6 +31,11 @@ body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
 #hi{position:absolute;left:16px;right:16px;bottom:114px;text-align:center;pointer-events:none;text-shadow:0 0 6px #05040c}
 #hi #hn{display:table;margin:0 auto 8px;padding:7px 16px;border-radius:18px;background:#0b0818e6;font-size:14px;text-shadow:none;max-width:680px}#hi #hn[hidden]{display:none}
 #ep{position:absolute;left:max(16px,4vw);top:70px;margin:0;padding:7px 14px;border-radius:18px;background:#0b0818d9;font-size:15px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .3s;max-width:calc(100% - 230px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ep i{font-style:normal;font-weight:500;opacity:.75}
+#et{position:absolute;left:16px;right:16px;top:17%;text-align:center;pointer-events:none;opacity:0}
+#et b{display:block;font-size:clamp(34px,7.5vw,92px);letter-spacing:.05em;text-transform:uppercase;line-height:1;text-wrap:balance;text-shadow:0 0 28px currentColor,0 0 3px #000}
+#et span{display:block;margin-top:12px;font-size:clamp(14px,1.8vw,20px);font-weight:700;color:#fff6ea;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 8px #000}
+#et.on{animation:et 2.8s ease forwards}
+@keyframes et{0%{opacity:0;transform:scale(.94);filter:blur(8px)}16%{opacity:1;transform:none;filter:none}68%{opacity:1}100%{opacity:0;transform:scale(1.03)}}
 #cl{position:absolute;left:0;top:0;height:2px;margin-top:-1px;background:#fff6ea8c;transform-origin:0 50%;pointer-events:none;visibility:hidden}
 #cd .mo{display:none}
 @media(max-width:699px){#cd{pointer-events:auto;cursor:pointer}#cd:not(.x) p{display:none}#cd:not(.x) h2{margin-bottom:0}#cd:not(.x) .mo{display:block;margin-top:2px;font-size:14px;font-weight:700;color:#a82d09}#ep{font-size:14px;max-width:calc(100% - 200px)}}
@@ -38,7 +43,7 @@ body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
 @media(max-height:520px){#ti p{display:none}}
 </style>
 <div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
-<p id="ep" aria-hidden="true"></p><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. À partir de l'agriculture, le fil se divise en trois.</p></div>
+<p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. À partir de l'agriculture, le fil se divise en trois.</p></div>
 <div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span></div><div id="bd"></div><p id="hi"><span id="hn"></span><span id="sw"></span></p><div id="cl"></div><div id="cd" aria-live="polite" hidden></div>
 <div id="rl" aria-hidden="true"></div><button id="sc"></button><div id="ct"><button id="pv" aria-label="Pièce précédente">‹</button><button id="zo" aria-label="Dézoomer">−</button><button id="al">Tout voir</button><button id="zi" aria-label="Zoomer">+</button><button id="nx" aria-label="Pièce suivante">›</button></div></div>
 <button id="tg">Liste</button>
@@ -509,6 +514,7 @@ const WF=y=>WP>=1?y:WP<=0?Y0*Math.log1p(y/Y0):(Math.pow(1+y/Y0,WP)-1)*Y0/WP,WI=u
 const warp=()=>{I.forEach(o=>o.ya=WF(o.yr));const last={};for(const i of ord){const o=I[i];if(last[o.l]!=null&&o.ya>last[o.l]-.4)o.ya=last[o.l]-.4;last[o.l]=o.ya}
 UB=WF(BB);EA=E.map((r,j)=>I.find(o=>o.j===j).ya);FT=EA[FK]};warp();
 ord.sort((a,b)=>I[b].ya-I[a].ya||I[b].l-I[a].l||a-b);ord.forEach((i,k)=>rk[i]=k);
+const GOLD='#f0c05a';
 const prio=I.map((_,i)=>i).sort((a,b)=>(I[b].e[4]|0)-(I[a].e[4]|0)||a-b);
 const lin=h=>new T.Color(h).convertSRGBToLinear();
 const S=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.5,900);
@@ -516,11 +522,40 @@ const S=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.5,900);
 for(const[c,px,py,pz,sx,sy,sz]of[[6,0,9,2,9,.2,6],[4,-9,2,5,.2,7,5],[2,9,-1,4,.2,5,4],[1.5,0,0,10,10,2,.2]]){const m=new T.Mesh(g,new T.MeshBasicMaterial({color:new T.Color(c,c*.96,c*.9)}));m.position.set(px,py,pz);m.scale.set(sx,sy,sz);s.add(m)}
 const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(s,.03).texture;pm.dispose()}
 const sun=new T.DirectionalLight(0xfff0dd,.95);sun.position.set(-6,8,9);S.add(sun,new T.AmbientLight(0xffffff,.25));
+// ---------- décor : ciel propre à chaque époque (fondu en avançant), étoiles en parallaxe, brouillard ----------
+// [haut, horizon, bas, nébuleuse, intensité de la nébuleuse, étoiles]
+const PAL=[['#04020c','#1a0b3a','#020108','#7b3fe4',.6,1],['#0b0306','#4a140a','#140403','#ff5a1f',.45,.45],['#020a14','#0b3350','#01060c','#1fa3b8',.35,.3],
+['#03100a','#0f4029','#020805','#3ccf6e',.3,.25],['#120a03','#4a3110','#0a0602','#f2a93b',.3,.25],['#120806','#5a3220','#0b0504','#f3b07a',.32,.3],
+['#0d0612','#3c1a3e','#07040a','#d160ad',.3,.35],['#050a1a','#1b2f66','#03050d','#4c86f5',.32,.4],['#0b0b0e','#3a3d45','#050506','#c9d3da',.25,.25],
+['#120507','#4a1a14','#060203','#ff7f4a',.3,.5]].map(a=>({t:lin(a[0]),h:lin(a[1]),b:lin(a[2]),n:lin(a[3]),k:a[4],st:a[5]}));
+const SKY={t:PAL[0].t.clone(),h:PAL[0].h.clone(),b:PAL[0].b.clone(),n:PAL[0].n.clone()};
+S.fog=new T.Fog(SKY.h.clone(),60,400);
+const skyU={uT:{value:SKY.t},uH:{value:SKY.h},uB:{value:SKY.b},uN:{value:SKY.n},uK:{value:PAL[0].k},uS:{value:0}};
+const sky=new T.Mesh(new T.SphereGeometry(800,32,16),new T.ShaderMaterial({uniforms:skyU,side:T.BackSide,depthWrite:false,depthTest:false,
+vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform vec3 uT,uH,uB,uN;uniform float uK,uS;varying vec3 vD;
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){vec3 d=normalize(vD);float y=d.y;vec3 c=y>0.?mix(uH,uT,smoothstep(0.,.7,y)):mix(uH,uB,smoothstep(0.,.5,-y));
+vec3 q=d*2.6+vec3(uS,0.,uS*.3);float n=n3(q)*.55+n3(q*2.1)*.3+n3(q*4.3)*.15;n=smoothstep(.42,.86,n);
+c+=uN*n*uK*(.55+.45*(1.-abs(y)));gl_FragColor=linearToOutputTexel(vec4(c,1.));}`}));
+sky.renderOrder=-10;sky.frustumCulled=false;S.add(sky);
+const NST=matchMedia('(pointer:coarse)').matches?700:1500,stP=new Float32Array(NST*3),stK=new Float32Array(NST);
+for(let i=0;i<NST;i++){stP[i*3]=(Math.random()*2-1)*260;stP[i*3+1]=(Math.random()*2-1)*150;stP[i*3+2]=-25-Math.random()*380;stK[i]=.35+Math.random()*Math.random()*1.6}
+const stG=new T.BufferGeometry();stG.setAttribute('position',new T.BufferAttribute(stP,3));stG.setAttribute('k',new T.BufferAttribute(stK,1));
+const stU={uSh:{value:0},uO:{value:1},uPR:{value:1}};
+const stars=new T.Points(stG,new T.ShaderMaterial({uniforms:stU,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+vertexShader:'attribute float k;uniform float uSh,uPR;varying float vA;void main(){vec3 p=position;p.x=mod(p.x+uSh*40./(-p.z)+260.,520.)-260.;vA=min(1.,k);gl_PointSize=(1.2+k*1.8)*uPR;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+fragmentShader:'uniform float uO;varying float vA;void main(){float a=smoothstep(.5,.05,length(gl_PointCoord-.5));gl_FragColor=vec4(1.,.96,.9,a*vA*uO);}'}));
+stars.frustumCulled=false;stars.renderOrder=-9;S.add(stars);
+// halos : pièce sélectionnée et événements majeurs
+const gT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.32)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+const glow=(c,o)=>{const m=new T.Sprite(new T.SpriteMaterial({map:gT,color:lin(c),transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));m.visible=false;S.add(m);return m};
 // pièces
 const q2=a=>new T.Vector2(a[0],a[1]);
 const body=new T.LatheGeometry([[0,-H],[.95,-H],[.95,-H],[1,-H+.04],[1,-H+.04],[1,H-.04],[1,H-.04],[.96,H],[.96,H],[.9,H],[.9,H],[.87,H-.035]].map(q2),56);body.rotateX(Math.PI/2);
 const bm=new T.InstancedMesh(body,new T.MeshStandardMaterial({metalness:.75,roughness:.32,side:T.DoubleSide}),n);
-I.forEach((o,i)=>bm.setColorAt(i,lin(o.j<FK?KC[o.j]:KK[o.e[1]])));// tranche : couleur de l'époque, puis de la catégorie sur les trois fils
+I.forEach((o,i)=>bm.setColorAt(i,lin(o.j<FK?KC[o.j]:o.e[4]?GOLD:KK[o.e[1]])));// tranche : couleur de l'époque, puis de la catégorie sur les trois fils
 const CE=Math.ceil(Math.sqrt(n)),AS=Math.min(CE>12?3072:2048,R.capabilities.maxTextureSize),A=document.createElement('canvas');A.width=A.height=AS;const cs=AS/CE;
 const atlas=new T.CanvasTexture(A);atlas.encoding=T.sRGBEncoding;atlas.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
 const fg=new T.CircleGeometry(.885,48),cell=new Float32Array(n*2);I.forEach((o,i)=>{cell[i*2]=(i%CE)/CE;cell[i*2+1]=1-(Math.floor(i/CE)+1)/CE});
@@ -529,6 +564,7 @@ const fm=new T.MeshStandardMaterial({map:atlas,metalness:.1,roughness:.75,envMap
 fm.onBeforeCompile=s=>{s.vertexShader='attribute vec2 cell;\n'+s.vertexShader.replace('#include <uv_vertex>',`vUv=uv/${CE}.+cell;`)};
 const faces=new T.InstancedMesh(fg,fm,n);bm.frustumCulled=faces.frustumCulled=false;S.add(bm,faces);
 const HC=document.createElement('canvas');HC.width=HC.height=640;const hT=new T.CanvasTexture(HC);hT.encoding=T.sRGBEncoding;hT.anisotropy=4;
+const halo=glow('#ffe2b0',.9),MJ=I.map((o,i)=>o.e[4]?i:-1).filter(i=>i>=0),MH=MJ.map(i=>glow(I[i].j<FK?KC[I[i].j]:GOLD,.4));
 const hero=new T.Mesh(new T.CircleGeometry(.885,64),new T.MeshStandardMaterial({map:hT,metalness:.1,roughness:.75,envMapIntensity:.35}));hero.visible=false;S.add(hero);
 const wmat=(c,a)=>new T.MeshBasicMaterial({color:lin(c),transparent:true,opacity:a,depthWrite:false}),wg=new T.CylinderGeometry(1,1,1,8);
 // 0 : fil principal ; 1-2 Histoire, 3-4 Constructions (fil + raccord) ; 5 : Sciences, dans le prolongement du fil principal
@@ -538,7 +574,9 @@ const setW=(m,x1,y1,x2,y2,r)=>{m.visible=x2>x1;m.position.set((x1+x2)/2,(y1+y2)/
 const imgs={};let sel=-1;
 const face=(c,i,px,py,s)=>{const o=I[i],col=new T.Color(KC[o.j]);c.save();c.translate(px,py);
 c.fillStyle='#'+col.clone().lerp(new T.Color('#0a0612'),.12).getHexString();c.fillRect(0,0,s,s);
-const im=imgs[o.e[1]];if(im){const w=s*.3;c.drawImage(im,(s-w)/2,s*.19,w,w)}if(o.e[4]){c.strokeStyle='#17102e';c.globalAlpha=.55;c.lineWidth=s*.022;c.beginPath();c.arc(s/2,s/2,s*.45,0,7);c.stroke();c.globalAlpha=1}
+{const g=c.createRadialGradient(s*.32,s*.28,0,s/2,s/2,s*.5);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.6,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.2)');c.fillStyle=g;c.fillRect(0,0,s,s)}
+c.shadowColor='rgba(255,255,255,.55)';c.shadowOffsetY=s*.008;// gravure : liseré clair sous les motifs
+const im=imgs[o.e[1]];if(im){const w=s*.3;c.drawImage(im,(s-w)/2,s*.19,w,w)}if(o.e[4]){c.strokeStyle='#8a5a0a';c.globalAlpha=.8;c.lineWidth=s*.022;c.beginPath();c.arc(s/2,s/2,s*.45,0,7);c.stroke();c.globalAlpha=1}
 c.fillStyle='#17102e';c.textAlign='center';c.textBaseline='middle';
 const d=o.e[0],w=d.split(' ');let ls=[d];if(d.length>12){let k=1,b=99;for(let m=1;m<w.length;m++){const z=Math.max(w.slice(0,m).join(' ').length,w.slice(m).join(' ').length);if(z<b){b=z;k=m}}ls=[w.slice(0,k).join(' '),w.slice(k).join(' ')].filter(Boolean)}
 const mx=Math.max(...ls.map(l=>l.length)),fs=Math.min(s*.15,s*.72/(mx*.54));c.font=`700 ${fs}px "Familjen Grotesk",system-ui,sans-serif`;
@@ -649,7 +687,7 @@ const LL=[...$('lanes').children].map((b,k)=>(b.style.color=LC[k],{b,w:b.offsetW
 $('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
 // boucle
 const M=new T.Matrix4(),Q0=new T.Quaternion().setFromEuler(new T.Euler(0,-Math.PI/2,0)),Q=new T.Quaternion(),PO=new T.Vector3(),SC=new T.Vector3(),UP=new T.Vector3(),FW=new T.Vector3(),DR=new T.Vector3(),TG=new T.Vector3(),N=new T.Vector3(),RT=new T.Vector3(),Q0v=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,-1),new T.Vector3(-1,0,0)));
-let snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1;const CL=$('cl');
+let snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
 tick=now=>{if(!running)return;requestAnimationFrame(tick);const dt=clamp((now-last)/1000||.016,.001,.05),raw=now-last;last=now;
 if(!document.hidden&&raw<500){slow+=raw;if(++cnt===50){if(slow/50>30&&dpr>1){dpr=Math.max(1,dpr-.5);R.setPixelRatio(dpr);size()}slow=cnt=0}}
 const ez=calm?1:1-Math.exp(-dt*9);
@@ -662,6 +700,7 @@ zs+=(tzs-zs)*ez;if(Math.abs(tzs-zs)<2e-4){zs=tzs;fl=false}cl+=(tcl-cl)*ez;
 const sR=Math.exp(zs),s=Math.max(sR,sMin);cdB=clamp(D0*sMin/sR,cdN,D0*2);far=ss((Math.min(cdB,D0)-cdN)/(D0-cdN));
 const clS=sel>=0?ss(cl):0;cdR=cdB+(minD-cdB)*clS;
 ttc=clampT(ttc,s);tc+=(ttc-tc)*ez;
+{const d=clamp((tc-pTc)*s,-3,3);pTc=tc;stU.uSh.value+=d;skyU.uS.value=stU.uSh.value*.002;stU.uPR.value=dpr}
 if(!phone&&W<1100)cam.setViewOffset(W,Ht,W*.19*clS,0,W,Ht);
 if(vr){vo+=((sel>=0?.17:.07)-vo)*ez;cam.setViewOffset(W,Ht,0,Ht*vo,W,Ht)}
 vr?DR.set(-.8,0,1).normalize():DR.set(-.95+.6*far,.34-.06*far,1).normalize();
@@ -682,11 +721,13 @@ PO.set(o.wx,vr?o.y:o.y+(cy-o.y)*o.a,0);vr?PO.addScaledVector(RT,(o.l>0?-1:1)*1.4
 Q.copy(vr?Q0v:Q0).slerp(cam.quaternion,o.a);SC.set(z,z,z*th);M.compose(PO,Q,SC);bm.setMatrixAt(i,M);N.set(0,0,1).applyQuaternion(Q);
 if(i===sel){hero.position.copy(PO).addScaledVector(N,(H*th-.02)*z);hero.quaternion.copy(Q);hero.scale.setScalar(z)}
 PO.addScaledVector(N,(H*th-.033)*z);SC.setScalar(z);M.compose(PO,Q,SC);faces.setMatrixAt(i,M)}
-hero.visible=sel>=0&&I[sel].v>.01&&Math.abs(I[sel].wx)<300;bm.instanceMatrix.needsUpdate=faces.instanceMatrix.needsUpdate=true;
+hero.visible=sel>=0&&I[sel].v>.01&&Math.abs(I[sel].wx)<300;
+const pu=calm?1:1+.06*Math.sin(now*.0028);halo.visible=hero.visible;if(halo.visible){const o=I[sel];halo.position.copy(o.p).addScaledVector(FW,-1.2);halo.scale.setScalar(3.7*o.sc*o.mj*pu);halo.material.opacity=.7*o.a*o.v}
+MJ.forEach((i,k)=>{const o=I[i],h=MH[k];h.visible=i!==sel&&o.v>.05&&Math.abs(o.wx)<300&&clS<.9;if(h.visible){h.position.set(o.wx,o.y,0).addScaledVector(FW,-1);h.scale.setScalar(3.6*o.mj);h.material.opacity=.4*o.v*(1-clS)}});bm.instanceMatrix.needsUpdate=faces.instanceMatrix.needsUpdate=true;
 // fils : principal, puis trois fils à partir de l'agriculture
 const r=.022+cdR*.0009,c4=x=>clamp(x,-400,400),xB=c4((tc-UB)*s-3),xN=c4(tc*s+3),xf=(tc-FT)*s-1;
 const xF=c4(xf);setW(wires[0],xB,0,Math.min(xN,xF),0,r);setW(wires[5],xF,0,xN,0,r*1.2);for(const k of[1,-1]){const a=k>0?1:3;setW(wires[a],xF,k*LY,xN,k*LY,r*1.2);setW(wires[a+1],xf-1.8,0,xf,k*LY,r*1.2);wires[a+1].visible=Math.abs(xf)<400}
-R.render(S,cam);
+sky.position.copy(cam.position);R.render(S,cam);
 $('ti').style.opacity=far>.85&&!(phone&&Ht<600)?1:0;
 // largeur de temps visible
 const xs=[rayX(0,Ht/2),rayX(W,Ht/2),rayX(W/2,70),rayX(W/2,Ht-90)].filter(v=>v!=null),xL=Math.min(...xs),xR=Math.max(...xs);
@@ -711,7 +752,12 @@ const dr=e?(p[0]>=p0[0]?1:-1):-side,bx=steep?(dr>0?p[0]+16:p[0]-o.w-16):p[0]-o.w
 ok=bx>2&&bx+o.w<W-2&&by>(steep&&side>0?130:top)&&by<Ht-128&&!used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1])&&!coins.some(u=>q[0]+8<u[2]&&q[2]-8>u[0]&&q[1]+8<u[3]&&q[3]-8>u[1]);if(ok){used.push(q);LB.push(q);o.b.style.transform=`translate(${bx|0}px,${by-9|0}px)`;break}}}
 o.b.style.visibility=ok?'visible':'hidden'}
 // époque en cours, en haut à gauche dès qu'on n'est plus en vue d'ensemble
-{let ej=0;if(sel>=0)ej=I[sel].j;else while(ej<9&&tc<EA[ej+1])ej++;if(ej!==epJ){epJ=ej;$('ep').innerHTML=`<span style="color:${KC[ej]}">${E[ej].n}</span> <i>· ${E[ej].p}</i>`}$('ep').style.opacity=far<.85?1:0}
+{let ej=0;if(sel>=0)ej=I[sel].j;else while(ej<9&&tc<EA[ej+1])ej++;if(ej!==epJ){epJ=ej;$('ep').innerHTML=`<span style="color:${KC[ej]}">${E[ej].n}</span> <i>· ${E[ej].p}</i>`}$('ep').style.opacity=far<.85?1:0;
+// titre d'époque façon cinéma en entrant dans une époque
+if(far<.8&&ej!==shE){shE=ej;const t=$('et');t.style.color=KC[ej];t.firstChild.textContent=E[ej].n;t.lastChild.textContent=E[ej].p;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}if(far>.95)shE=-1;
+// ciel : fondu vers la palette de l'époque (le cosmos en vue d'ensemble)
+const P=PAL[far>.85?0:ej],kk=calm?1:1-Math.exp(-dt*1.6);SKY.t.lerp(P.t,kk);SKY.h.lerp(P.h,kk);SKY.b.lerp(P.b,kk);SKY.n.lerp(P.n,kk);skyU.uK.value+=(P.k-skyU.uK.value)*kk;stU.uO.value+=(P.st-stU.uO.value)*kk;
+S.fog.color.copy(SKY.h).multiplyScalar(.7);S.fog.near=cdR*(2.4+3*far);S.fog.far=cdR*(10+10*far)}
 // fiche : rangée sur le bord droit, reliée à la pièce par un trait (bascule à gauche si la pièce est trop à droite)
 let lv=false;if(sel>=0&&!phone){const c=$('cd'),p=toS(I[sel].p),e=toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc*I[sel].mj)),z=Math.abs(e[1]-p[1])+18,w=300,h=c.offsetHeight;let l=W-w-24,rt=true;if(l<p[0]+z){l=p[0]-z-w;rt=false}l=clamp(l,12,W-w-12);
 const t=clamp(p[1]-h/2,118,Math.max(118,Ht-h-118));c.style.transform=`translate(${l|0}px,${t|0}px)`;
