@@ -558,8 +558,11 @@ const nearVis=()=>{let b=-1,m=1e99;for(let i=0;i<n;i++)if(I[i].vis){const d=Math
 const NS=16,rail={on:false,p:0,t:null,v:0,hold:0};let RL=[],RS=[],RG=[],RP=[],IX=new Map(),zoff=0;
 const prof=(k,f)=>{const L=RS[k]+(RS[k+1]-RS[k])*f;return L-Math.sin(Math.PI*f)*Math.max(0,L-RP[k])};
 const build=()=>{RL=ord.filter(i=>I[i].ok);const m=RL.length;IX=new Map(RL.map((i,k)=>[i,k]));rail.on=false;
-RS=RL.map((i,k)=>{const o=I[i],ds=[];let same=1e99;for(let j=Math.max(0,k-6);j<Math.min(m,k+7);j++)if(j!==k){const q=I[RL[j]],d=Math.abs(q.ya-o.ya);if(d>0)ds.push(d);if(q.l===o.l)same=Math.min(same,d)}
-ds.sort((a,b)=>a-b);const v=Math.max(1.2*GAP/same,3/(ds[1]||ds[0]||1e9));return Math.min(Math.log(SMAX),Math.log(v>0&&isFinite(v)?v:1e-9))});
+const lg=v=>Math.min(Math.log(SMAX),Math.log(v>0&&isFinite(v)?v:1e-9)),HD=[];
+const R0=RL.map((i,k)=>{const o=I[i],ds=[];let same=1e99;for(let j=Math.max(0,k-6);j<Math.min(m,k+7);j++)if(j!==k){const q=I[RL[j]],d=Math.abs(q.ya-o.ya);if(d>0)ds.push(d);if(q.l===o.l)same=Math.min(same,d)}
+ds.sort((a,b)=>a-b);HD[k]=lg(1.05*GAP/same);return lg(Math.max(1.2*GAP/same,3/(ds[1]||ds[0]||1e9)))});
+// lissage : moyenne sur les voisines (pas de « pompage » d'une pièce à l'autre), sans descendre sous l'échelle qui sépare les voisines d'un même fil
+RS=R0.map((_,k)=>{let a=0,c=0,h=-99;for(let j=Math.max(0,k-4);j<=Math.min(m-1,k+4);j++){a+=R0[j];c++;if(Math.abs(j-k)<=2)h=Math.max(h,HD[j])}return Math.max(h,a/c)});
 RP=[];RG=[];for(let k=0;k<m-1;k++){const D=I[RL[k]].ya-I[RL[k+1]].ya;RP[k]=D>0?Math.log(4/D):1e9;const T=new Float64Array(NS+1);let pv=Math.exp(-prof(k,0));
 for(let j=1;j<=NS;j++){const c=Math.exp(-prof(k,j/NS));T[j]=T[j-1]+(pv+c)/2;pv=c}for(let j=1;j<=NS;j++)T[j]/=T[NS]||1;RG[k]=T}
 $('rl').innerHTML=E.map((r,j)=>`<i style="flex:${RL.filter(i=>I[i].j===j).length} 0 0;background:${KC[j]}"></i>`).join('')+'<b></b>'};
@@ -573,6 +576,9 @@ const p=ix!=null&&Math.abs(I[sel].ya-tc)*Math.exp(zs)<1?ix:locate(tc),k=Math.min
 rail.p=p;rail.v=0;rail.t=null;rail.on=true;zoff=far>.5||k<0?0:tzs-prof(k,p-k);return true};
 // aller à une pièce : l'échelle s'ajuste pour que ses voisines soient à quelques pièces de distance
 const fly=i=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;const k=IX.get(i);tzs=clamp(k!=null?RS[k]:0,Math.log(sMin),Math.log(SMAX));ttc=I[i].ya;fl=true;pick(i)};
+// changer de fil (↑ ↓) ou avancer dans le même fil (Maj + ← →)
+const lane=g=>{if(sel<0||I[sel].j<FK)return;const o=I[sel],l=o.l+g;let b=-1,m=1e99;for(let i=0;i<n;i++){const q=I[i];if(q.ok&&q.l===l&&q.j>=FK){const d=Math.abs(q.ya-o.ya);if(d<m){m=d;b=i}}}if(b>=0){tcl=0;fly(b)}};
+const along=g=>{if(sel<0)return step(g);const l=I[sel].l,k=rk[sel];for(let j=k+g;j>=0&&j<n;j+=g){const i=ord[j];if(I[i].ok&&I[i].l===l){tcl=0;fly(i);return}}};
 const step=g=>{hush();const on=rail.on;if(!startRail())return;rail.t=clamp(Math.round(on&&rail.t!=null?rail.t:rail.p)+(sel<0?0:g),0,RL.length-1);rail.v=0};
 const V=new T.Vector3(),V2=new T.Vector3(),toS=v=>(V.copy(v).project(cam),[(V.x+1)*W/2,(1-V.y)*Ht/2,V.z]);
 const ray=new T.Raycaster(),ndc=new T.Vector2();
@@ -603,15 +609,22 @@ const h=hit(e.clientX,e.clientY,touch?34:14);
 if(h<0){if(tcl)tcl=0;else if(far>.9)pick(-1)}else if(tcl&&h===sel)tcl=0;else if(I[h].cnt&&h===sel||I[h].cnt>3)open(h);else if(h!==sel||Math.abs(I[h].wx)>1.5){hush();pick(h);ttc=I[h].ya;anc=null;rail.on=false}else{hush();tcl=1;rail.on=false;ttc=I[h].ya;anc=null}}
 else if(performance.now()-lt>60){rail.v=0;vel=0}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{e.preventDefault();wh=true;const u=e.deltaMode===1?18:e.deltaMode===2?300:1;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){hush();rail.on=false;anc=null;snap=1;const d=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;ttc=clampT(ttc-d*u*cdR*.0009/Math.exp(zs),Math.exp(zs));return}zoom(Math.exp(clamp(e.deltaY*u,-240,240)*(e.ctrlKey?.012:.0035)),e.clientX,e.clientY)},{passive:false});
+// molette : avancer dans le temps (vers le bas = vers aujourd'hui) : un cran de souris = une pièce, pavé tactile = défilement continu
+// Ctrl + molette, pincement du pavé tactile, ou molette en vue d'ensemble (rien à faire défiler) : zoom
+let wacc=0,wt=0;cv.addEventListener('wheel',e=>{e.preventDefault();const u=e.deltaMode===1?18:e.deltaMode===2?300:1;
+if(e.ctrlKey||e.metaKey||far>.9&&!tcl){wh=true;const y=e.deltaY*u;zoom(Math.exp(clamp(y,-240,240)*(e.ctrlKey&&Math.abs(y)<40?.012:.0035)),e.clientX,e.clientY);return}
+hush();const d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*u;
+if(e.deltaMode||Math.abs(d)>=40){step(Math.sign(d));return}
+if(tcl){const t=performance.now();if(t-wt>400)wacc=0;wt=t;wacc+=d;if(Math.abs(wacc)>=60){step(Math.sign(wacc));wacc=0}return}
+rail.on=false;anc=null;snap=1;ttc=clampT(ttc-d*cdR*.0025/Math.exp(zs),Math.exp(zs))},{passive:false});
 {const el=$('rl'),go=e=>{const q=el.getBoundingClientRect();if(!RL.length)return;hush();tcl=0;zoff=0;rail.on=true;rail.t=null;rail.v=0;rail.hold=performance.now()+250;rail.p=clamp((e.clientX-q.left)/q.width,0,1)*(RL.length-1);applyRail()};
 el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}el.dataset.d=1;go(e)});el.addEventListener('pointermove',e=>{if(el.dataset.d)go(e)});
 for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{delete el.dataset.d;rail.hold=0})}
 cv.addEventListener('pointerleave',()=>{ms=null;wh=false});
 const all=()=>{tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
-addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const a={ArrowRight:()=>step(1),ArrowLeft:()=>step(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
+addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?along(1):step(1),ArrowLeft:()=>sh?along(-1):step(-1),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
 $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('zi').onclick=()=>zoom(.25);$('zo').onclick=()=>zoom(4);$('al').onclick=all;
-$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour aller de pièce en pièce. La barre colorée saute d\'une époque à l\'autre.':'Glissez le long du fil, molette pour zoomer, flèches ou ‹ › pièce par pièce. La barre colorée saute d\'une époque à l\'autre.';
+$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour aller de pièce en pièce. La barre colorée saute d\'une époque à l\'autre.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, flèches ou ‹ › pièce par pièce. Sur les trois fils : ↑ ↓ changent de fil, Maj + ← → avancent dans le même fil.';
 on3=q=>{I.forEach((o,i)=>o.ok=!L[i][0].hidden);build();dirty=true;if(sel>=0&&!I[sel].ok)pick(-1);if(q){const i=ord.find(i=>I[i].ok);if(i!=null){tcl=0;fly(i)}}};
 $('eras').innerHTML=E.map((r,j)=>`<button style="--k:${KC[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
 const EB=[...$('eras').children].map((b,j)=>{const o={b,j,A:EA[j],Z:j<9?EA[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>{hush();tcl=0;anc=null;rail.on=false;fl=false;ttc=(o.A+o.Z)/2;tzs=clamp(Math.log((vr?1.5*cdN*hh:1.5*13*hh*cam.aspect)/(o.A-o.Z)),Math.log(sMin),Math.log(SMAX))};return o});
@@ -640,7 +653,7 @@ if(!phone&&W<1100)cam.setViewOffset(W,Ht,W*.19*clS,0,W,Ht);
 if(vr){vo+=((sel>=0?.17:.07)-vo)*ez;cam.setViewOffset(W,Ht,0,Ht*vo,W,Ht)}
 vr?DR.set(-.8,0,1).normalize():DR.set(-.95+.6*far,.34-.06*far,1).normalize();
 const sc=1+Math.max(0,cdR-cdN+1)*.034,lift=1.2+sc*1.2+clS*1.5;
-cy+=((sel>=0?I[sel].y:0)-cy)*ez;TG.set(0,vr?0:(cy+(sel>=0?(phone?2:1.1):0))*(1-far),0);
+cy+=((sel>=0?I[sel].y*.35:0)-cy)*ez;TG.set(0,vr?0:(cy+(sel>=0?(phone?2:1.1):0))*(1-far),0);
 if(sel>=0)TG.lerp(I[sel].p,clS*ss(I[sel].a));
 cam.position.copy(TG).addScaledVector(DR,cdR);cam.up.set(0,1,0);cam.lookAt(TG);cam.rotateZ(vr?Math.PI/2:-roll*far);cam.updateMatrixWorld();
 if(anc){const xw=rayX(anc.px,anc.py);if(xw!=null&&!P3.size||xw!=null&&P3.size===2)tc=ttc=clampT(anc.t+xw/s,s);if(zs===tzs)anc=null}
@@ -652,7 +665,7 @@ const ea=calm?1:1-Math.exp(-dt*11);
 for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
 if(Math.abs(o.wx)>300||o.v<.004){M.makeScale(0,0,0);bm.setMatrixAt(i,M);faces.setMatrixAt(i,M);if(i===sel)o.p.set(clamp(o.wx,-300,300),o.y,0);continue}
 o.sc=1+(sc-1)*o.a;const th=1+(o.th-1)*(1-o.a),k=o.j>=FK?1-.45*(1-clS):1,z=o.sc*o.v;
-PO.set(o.wx,o.y,0);vr?PO.addScaledVector(RT,(o.l>0?-1:1)*1.4*sc*o.a):PO.addScaledVector(UP,lift*k*o.a);PO.addScaledVector(FW,(o.j>=FK?1.9:.9)*sc*o.a);if(i===sel)o.p.copy(PO);
+PO.set(o.wx,vr?o.y:o.y+(cy-o.y)*o.a,0);vr?PO.addScaledVector(RT,(o.l>0?-1:1)*1.4*sc*o.a):PO.addScaledVector(UP,lift*k*o.a);PO.addScaledVector(FW,(o.j>=FK?1.9:.9)*sc*o.a);if(i===sel)o.p.copy(PO);
 Q.copy(vr?Q0v:Q0).slerp(cam.quaternion,o.a);SC.set(z,z,z*th);M.compose(PO,Q,SC);bm.setMatrixAt(i,M);N.set(0,0,1).applyQuaternion(Q);
 if(i===sel){hero.position.copy(PO).addScaledVector(N,(H*th-.02)*z);hero.quaternion.copy(Q);hero.scale.setScalar(z)}
 PO.addScaledVector(N,(H*th-.033)*z);SC.setScalar(z);M.compose(PO,Q,SC);faces.setMatrixAt(i,M)}
@@ -681,7 +694,7 @@ o.b.style.visibility=ok?'visible':'hidden'}
 if(sel>=0&&!phone){const c=$('cd'),p=toS(I[sel].p),e=toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc)),z=Math.abs(e[1]-p[1])+18,w=330,h=c.offsetHeight;let l=p[0]+z;if(l+w>W-12)l=p[0]-z-w;l=clamp(l,12,W-w-12);c.style.transform=`translate(${l|0}px,${clamp(p[1]-h/2,118,Math.max(118,Ht-h-118))|0}px)`}};
 addEventListener('resize',size);size();zs=tzs=Math.log(sMin);
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();view(false)});
-document.fonts?.ready.then(paint);self.dbg=()=>({sel,s:Math.exp(zs),far,tcl,tc,vis:I.filter(o=>o.vis).length,bad:ord.map(i=>I[i]).filter((o,k,a)=>k&&o.ya>a[k-1].ya).length,ya:I.map(o=>Math.round(o.ya))})};
+document.fonts?.ready.then(paint);self.dbg=()=>({sel,cy,s:Math.exp(zs),far,tcl,tc,vis:I.filter(o=>o.vis).length,bad:ord.map(i=>I[i]).filter((o,k,a)=>k&&o.ya>a[k-1].ya).length,ya:I.map(o=>Math.round(o.ya))})};
 for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>{if(B.classList.contains('d3'))e.preventDefault()},{passive:false});
 $('tg').onclick=()=>view(!B.classList.contains('d3'));
 try{if(!self.THREE)throw 0;start();view(true)}catch(e){console.warn(e);$('v3').remove();$('tg').remove();B.classList.remove('d3')}
