@@ -9,7 +9,7 @@
  * nav: one floating pill holding filters and search, the view switch and the scale beside it · signature: the timeline itself, the interface steps back around it · states: hover, focus, active, pressed on every control · ribbon: two-in-the-morning
  * axes: dark/grotesk-sans/amber · posture: committed · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, the bottom dock follows the media-player pattern; kept because the timeline is the product and familiar controls let it lead */
-/* Hallmark · finish-review: subagent · 6 findings · 5 resolved 1 unresolved (the era name in the card head is the owner's content, kept and flagged) · gap: none */
+/* Hallmark · finish-review: subagent · 6 findings · 6 resolved (the era name left the card head at the owner's request) · gap: none */
 /* Hallmark · waive 24b · every off-scale length sits in the list view, kept as found · the redesign covers the 3D interface only, the list view's spacing stays the owner's */
 /* Hallmark · dismissed 29 · the blur sits on the one floating filter pill over the 3D canvas, the genre's single glass licence */
 /* Hallmark · dismissed F7 · the pill radius sits on the filter bar and on controls only: the search field, the view switch and the scale button */
@@ -102,7 +102,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 /* fiche de la pièce choisie */
 #cd{position:absolute;left:0;top:0;width:320px;padding:var(--space-md) var(--space-lg) var(--space-lg);border:0;border-radius:var(--radius-card);background:linear-gradient(var(--color-paper-3),var(--color-paper-2));box-shadow:var(--edge-light),var(--shadow-panel);color:var(--color-ink);pointer-events:none;user-select:text;opacity:0;visibility:hidden;transition:opacity var(--dur-short) var(--ease-out),visibility 0s var(--dur-short)}
 #cd.on{opacity:1;visibility:visible;transition:opacity var(--dur-short) var(--ease-out)}
-#cd .t{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}#cd .t span+span{flex:none;font-variant-numeric:tabular-nums}
+#cd .t{display:flex;justify-content:flex-end;align-items:baseline;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}#cd .t span+span{flex:none;font-variant-numeric:tabular-nums}
 #cd .t em{font-style:normal;margin-right:var(--space-xs);padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent)}
 #cd b{display:block;margin-top:var(--space-sm);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent)}#cd b span{margin-left:var(--space-xs);font-weight:500;color:var(--color-muted)}
 #cd h2{margin:var(--space-2xs) 0 var(--space-xs);font:400 1.75rem/1.08 var(--font-display);letter-spacing:-.02em}
@@ -717,7 +717,7 @@ for(let i=0;i<n;i++){const o=I[i];if(!o.ok||o.vis)continue;let b=-1,m=1e99;for(c
 // survol à la souris : la pièce s'éclaire et son titre s'affiche, sans changer la sélection
 let hov=-1;const tip=(h,x,y)=>{hov=h;const t=$('tt');if(h<0){t.hidden=true;return}const o=I[h];t.innerHTML=`<i>${o.e[0]}</i> ${o.e[2]}`+(o.cnt?` <b>+ ${o.cnt}</b>`:'');t.hidden=false;
 const w=t.offsetWidth;t.style.transform=`translate(${clamp(x+14,8,W-w-8)|0}px,${clamp(y-38,8,Ht-40)|0}px)`};
-const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${E[j].n}</span><span>${cnt?`<em title="${touch?'Touchez':'Cliquez'} la pièce pour ouvrir la pile">+ ${cnt} ici</em> `:''}${rk[i]+1} / ${n}</span></div><b>${e[0]} <span>${K[e[1]]}</span></b><h2>${e[2]}</h2><p>${e[3]}</p><span class="mo">Lire la suite</span>`;cardF=i};
+const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${cnt?`<em title="${touch?'Touchez':'Cliquez'} la pièce pour ouvrir la pile">+ ${cnt} ici</em> `:''}${rk[i]+1} / ${n}</span></div><b>${e[0]} <span>${K[e[1]]}</span></b><h2>${e[2]}</h2><p>${e[3]}</p><span class="mo">Lire la suite</span>`;cardF=i};
 const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on');tcl=0;return}$('cd').hidden=false;face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
 const hush=()=>{FZ=null;if(!seen){seen=true;$('hn').hidden=true}};
 // vol vers (u1 : temps déformé, z1 : log de l'échelle) le long du chemin « optimal » de van Wijk & Nuij (2003) :
