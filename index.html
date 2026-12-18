@@ -43,8 +43,8 @@ body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
 @media(max-height:520px){#ti p{display:none}}
 </style>
 <div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
-<p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. À partir de l'agriculture, le fil se divise en trois.</p></div>
-<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span></div><div id="bd"></div><p id="hi"><span id="hn"></span><span id="sw"></span></p><div id="cl"></div><div id="cd" aria-live="polite" hidden></div>
+<p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. Dès l'apparition de la vie, un fil parallèle suit les espèces ; à partir de l'agriculture, le fil se divise en trois.</p></div>
+<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><p id="hi"><span id="hn"></span><span id="sw"></span></p><div id="cl"></div><div id="cd" aria-live="polite" hidden></div>
 <div id="rl" aria-hidden="true"></div><button id="sc"></button><div id="ct"><button id="pv" aria-label="Pièce précédente">‹</button><button id="zo" aria-label="Dézoomer">−</button><button id="al">Tout voir</button><button id="zi" aria-label="Zoomer">+</button><button id="nx" aria-label="Pièce suivante">›</button></div></div>
 <button id="tg">Liste</button>
 <div id="list">
@@ -497,22 +497,28 @@ H:'<circle cx="50" cy="27" r="16"/><path d="M18 92c0-28 14-44 32-44s32 16 32 44z
 T:'<path d="M15 72 8 26l25 21 17-31 17 31 25-21-7 46z"/><rect x="15" y="78" width="70" height="11" rx="3"/>',
 S:'<path d="M37 8h26v9h-5v22l27 43c3 6-1 11-8 11H23c-7 0-11-5-8-11l27-43V17h-5z"/>',
 C:'<path d="M50 6 92 30H8z"/><rect x="9" y="34" width="82" height="7"/><rect x="15" y="45" width="10" height="34"/><rect x="34" y="45" width="10" height="34"/><rect x="56" y="45" width="10" height="34"/><rect x="75" y="45" width="10" height="34"/><rect x="7" y="83" width="86" height="9"/>'};
+// espèces (organismes nommés) : elles quittent le fil principal pour le fil « Espèces », sous lui, de LUCA à l'Homme de Florès
+const SP=new Set(['LUCA, notre ancêtre commun','Stromatolithes','Bangiomorpha','Ourasphaira','Dickinsonia','Kimberella','Cloudina',
+'Trilobites','Haikouichthys','Anomalocaris','Nautiloïdes géants','Cooksonia','Entelognathus','Jaekelopterus','Dunkleosteus','Tiktaalik','Acanthostega et Ichthyostega','Hylonomus','Arthropodes géants','Dimétrodon','Gorgonopsiens',
+'Lystrosaurus','Ichtyosaures','Ptérosaures','Odontochelys','Plateosaurus','Juramaia','Géants du Jurassique','Archéoptéryx','Sinosauropteryx','Iguanodon','Spinosaure','Argentinosaurus','Vélociraptor','Mosasaure','Quetzalcoatlus','Tyrannosaure et Tricératops',
+'Titanoboa','Eohippus','Onychonycteris','Pakicetus','Basilosaurus','Paraceratherium','Mégalodon','Smilodon','Mammouth laineux',
+'Toumaï','Ardi','Lucy','Genre Homo','Homo habilis','Homo erectus','Lignée de Néandertal','Homo sapiens','Homo naledi','Dénisoviens','Homme de Florès']);
 const BB=13.8e9,NOW=2026,GAP=.62,FK=5,LY=2.7,H=.1,SMAX=5,ZO=Math.log(2);let vr=false,cdN=13,D0=34;
 // date affichée -> années avant aujourd'hui
 const yr=d=>{if(/^Première|minutes/.test(d))return BB;if(/aujourd/.test(d))return 0;
 const m=d.match(/\d[\d\u00a0 ]*\d(?:,\d+)?|\d(?:,\d+)?/),v=m?parseFloat(m[0].replace(/[\u00a0 ]/g,'').replace(',','.')):0;
 if(d[0]==='+')return BB-v;if(/Md d/.test(d))return v*1e9;if(/M d/.test(d))return v*1e6;if(/ ans$/.test(d))return v;
 if(/^Ier/.test(d))return NOW+50;if(/^Xe/.test(d))return NOW-950;return /av\./.test(d)?NOW+v:NOW-v};
-const I=[];E.forEach((r,j)=>r.e.forEach(e=>I.push({j,e,ya:yr(e[0]),l:j<FK||e[1]==='S'?0:e[1]==='C'?-1:1,mj:e[4]?1.22:1,a:0,v:0,th:1,cnt:0,vis:false,ok:true,wx:1e9,sc:1,rep:-1,p:new T.Vector3()})));
+const I=[];E.forEach((r,j)=>r.e.forEach(e=>I.push({j,e,ya:yr(e[0]),sp:j<FK&&SP.has(e[2]),l:j<FK?(SP.has(e[2])?-1:0):e[1]==='S'?0:e[1]==='C'?-1:1,mj:e[4]?1.22:1,a:0,v:0,th:1,cnt:0,vis:false,ok:true,wx:1e9,sc:1,rep:-1,p:new T.Vector3()})));
 const n=I.length;I.forEach(o=>o.y=o.l*LY);$('nb').textContent=n;
 const ord=I.map((_,i)=>i).sort((a,b)=>I[b].ya-I[a].ya||I[b].l-I[a].l||a-b),rk=[];
 {const last={};for(const i of ord){const o=I[i];const g=o.ya>12e3&&o.ya<13e9?Math.max(.4,o.ya*.003):.4;if(last[o.l]!=null&&o.ya>last[o.l]-g)o.ya=last[o.l]-g;last[o.l]=o.ya}}
 // échelle du temps : réelle (p=1), atténuée (0<p<1) ou logarithmique (p=0) ; près d'aujourd'hui, 1 an reste 1 an
 const Y0=500,MODES=[[.25,'atténuée'],[0,'logarithmique'],[1,'réelle']];let mi=0;try{mi=+localStorage.getItem('frise-echelle')||0}catch(_){}mi=mi%3;
-let WP=MODES[mi][0],UB=BB,EA=[],FT=0;I.forEach(o=>o.yr=o.ya);
+let WP=MODES[mi][0],UB=BB,EA=[],FT=0,SPA=0,SPB=0;I.forEach(o=>o.yr=o.ya);
 const WF=y=>WP>=1?y:WP<=0?Y0*Math.log1p(y/Y0):(Math.pow(1+y/Y0,WP)-1)*Y0/WP,WI=u=>WP>=1?u:WP<=0?Y0*Math.expm1(u/Y0):Y0*(Math.pow(1+WP*u/Y0,1/WP)-1);
 const warp=()=>{I.forEach(o=>o.ya=WF(o.yr));const last={};for(const i of ord){const o=I[i];if(last[o.l]!=null&&o.ya>last[o.l]-.4)o.ya=last[o.l]-.4;last[o.l]=o.ya}
-UB=WF(BB);EA=E.map((r,j)=>I.find(o=>o.j===j).ya);FT=EA[FK]};warp();
+UB=WF(BB);EA=E.map((r,j)=>I.find(o=>o.j===j).ya);FT=EA[FK];const sp=I.filter(o=>o.sp).map(o=>o.ya);SPA=Math.max(...sp);SPB=Math.min(...sp)};warp();
 ord.sort((a,b)=>I[b].ya-I[a].ya||I[b].l-I[a].l||a-b);ord.forEach((i,k)=>rk[i]=k);
 const GOLD='#f0c05a';
 const prio=I.map((_,i)=>i).sort((a,b)=>(I[b].e[4]|0)-(I[a].e[4]|0)||a-b);
@@ -572,7 +578,7 @@ const halo=glow('#ffe2b0',.9),MJ=I.map((o,i)=>o.e[4]?i:-1).filter(i=>i>=0),MH=MJ
 const hero=new T.Mesh(new T.CircleGeometry(.885,64),new T.MeshStandardMaterial({map:hT,metalness:0,roughness:.3,envMapIntensity:.7,transparent:true,depthWrite:false}));hero.renderOrder=3;hero.visible=false;S.add(hero);
 const wmat=(c,a)=>new T.MeshBasicMaterial({color:lin(c),transparent:true,opacity:a,depthWrite:false}),wg=new T.CylinderGeometry(1,1,1,8);
 // 0 : fil principal ; 1-2 Histoire, 3-4 Constructions (fil + raccord) ; 5 : Sciences, dans le prolongement du fil principal
-const wires=[wmat('#ffe2bd',.3),wmat(LC[0],.45),wmat(LC[0],.45),wmat(LC[2],.45),wmat(LC[2],.45),wmat(LC[1],.45)].map(wm=>{const m=new T.Mesh(wg,wm);m.frustumCulled=false;S.add(m);return m});
+const wires=[wmat('#ffe2bd',.3),wmat(LC[0],.45),wmat(LC[0],.45),wmat(LC[2],.45),wmat(LC[2],.45),wmat(LC[1],.45),wmat(KK.V,.45),wmat(KK.V,.45),wmat(KK.V,.45)].map(wm=>{const m=new T.Mesh(wg,wm);m.frustumCulled=false;S.add(m);return m});
 const setW=(m,x1,y1,x2,y2,r)=>{m.visible=x2>x1;m.position.set((x1+x2)/2,(y1+y2)/2,0);m.rotation.z=Math.atan2(y2-y1,x2-x1)-Math.PI/2;m.scale.set(r,Math.hypot(x2-x1,y2-y1)||1,r)};
 // face gravée : pictogramme de la catégorie + date ; anneau gravé pour les événements majeurs
 const imgs={};let sel=-1;
@@ -633,8 +639,10 @@ rail.p=p;rail.v=0;rail.t=null;rail.on=true;zoff=far>.5||k<0?0:tzs-prof(k,p-k);re
 // aller à une pièce : l'échelle s'ajuste pour que ses voisines soient à quelques pièces de distance
 const fly=i=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;const k=IX.get(i);tzs=clamp(k!=null?RS[k]:0,Math.log(sMin),Math.log(SMAX));ttc=I[i].ya;fl=true;pick(i)};
 // changer de fil (↑ ↓) ou avancer dans le même fil (Maj + ← →)
-const lane=g=>{if(sel<0||I[sel].j<FK)return;const o=I[sel],l=o.l+g;let b=-1,m=1e99;for(let i=0;i<n;i++){const q=I[i];if(q.ok&&q.l===l&&q.j>=FK){const d=Math.abs(q.ya-o.ya);if(d<m){m=d;b=i}}}if(b>=0){tcl=0;fly(b)}};
-const along=g=>{if(sel<0)return step(g);const l=I[sel].l,k=rk[sel];for(let j=k+g;j>=0&&j<n;j+=g){const i=ord[j];if(I[i].ok&&I[i].l===l){tcl=0;fly(i);return}}};
+// le fil visé doit exister à cette date : trois fils après l'agriculture, fil « Espèces » entre la première et la dernière espèce
+const has=(l,sp,ya)=>l===0?!sp:sp?ya<=SPA&&ya>=SPB:ya<=FT;
+const lane=g=>{if(sel<0)return;const o=I[sel],l=o.l+g,ss=o.j<FK&&l===-1;if(l<-1||l>1||!has(l,ss,o.ya))return;let b=-1,m=1e99;for(let i=0;i<n;i++){const q=I[i];if(q.ok&&q.l===l&&q.sp===ss&&(ss||l===0||q.j>=FK)){const d=Math.abs(q.ya-o.ya);if(d<m){m=d;b=i}}}if(b>=0){tcl=0;fly(b)}};
+const along=g=>{if(sel<0)return step(g);const l=I[sel].l,sp=I[sel].sp,k=rk[sel];for(let j=k+g;j>=0&&j<n;j+=g){const i=ord[j];if(I[i].ok&&I[i].l===l&&I[i].sp===sp){tcl=0;fly(i);return}}};
 const step=g=>{hush();const on=rail.on;if(!startRail())return;rail.t=clamp(Math.round(on&&rail.t!=null?rail.t:rail.p)+(sel<0?0:g),0,RL.length-1);rail.v=0};
 const V=new T.Vector3(),V2=new T.Vector3(),toS=v=>(V.copy(v).project(cam),[(V.x+1)*W/2,(1-V.y)*Ht/2,V.z]);
 const ray=new T.Raycaster(),ndc=new T.Vector2();
@@ -681,7 +689,7 @@ const all=()=>{tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
 addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?along(1):step(1),ArrowLeft:()=>sh?along(-1):step(-1),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
 $('cd').onclick=()=>{if(phone)$('cd').classList.toggle('x')};setTimeout(hush,12000);
 $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('zi').onclick=()=>zoom(.25);$('zo').onclick=()=>zoom(4);$('al').onclick=all;
-$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour aller de pièce en pièce. La barre colorée saute d\'une époque à l\'autre.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, flèches ou ‹ › pièce par pièce. Sur les trois fils : ↑ ↓ changent de fil, Maj + ← → avancent dans le même fil.';
+$('hn').textContent=touch?'Glissez le long du fil, pincez pour zoomer, ‹ › pour aller de pièce en pièce. La barre colorée saute d\'une époque à l\'autre.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, flèches ou ‹ › pièce par pièce. Fils parallèles : ↑ ↓ changent de fil, Maj + ← → avancent dans le même fil.';
 on3=q=>{I.forEach((o,i)=>o.ok=!L[i][0].hidden);build();dirty=true;if(sel>=0&&!I[sel].ok)pick(-1);if(q){const i=ord.find(i=>I[i].ok);if(i!=null){tcl=0;fly(i)}}};
 $('eras').innerHTML=E.map((r,j)=>`<button style="--k:${KC[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
 const EB=[...$('eras').children].map((b,j)=>{const o={b,j,A:EA[j],Z:j<9?EA[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>{hush();tcl=0;anc=null;rail.on=false;fl=false;ttc=(o.A+o.Z)/2;tzs=clamp(Math.log((vr?1.5*cdN*hh:1.5*13*hh*cam.aspect)/(o.A-o.Z)),Math.log(sMin),Math.log(SMAX))};return o});
@@ -689,7 +697,7 @@ const scL=()=>$('sc').textContent='Échelle : '+MODES[mi][1];scL();
 $('sc').onclick=()=>{hush();const k=sel;mi=(mi+1)%3;WP=MODES[mi][0];try{localStorage.setItem('frise-echelle',mi)}catch(_){}const keep=WI(clamp(tc,0,UB));warp();EB.forEach(o=>{o.A=EA[o.j];o.Z=o.j<9?EA[o.j+1]:-1});build();dirty=true;rail.on=false;vel=0;anc=null;size();
 if(k>=0){tcl=0;fly(k);tc=ttc;zs=tzs}else{const wasFar=far>.9;tzs=zs=wasFar?Math.log(sMin):clamp(zs,Math.log(sMin),Math.log(SMAX));tc=ttc=wasFar?UB/2:clampT(WF(keep),Math.exp(zs))}scL()};
 build();const RT_=()=>$('rl').lastChild;
-const LL=[...$('lanes').children].map((b,k)=>(b.style.color=LC[k],{b,w:b.offsetWidth||110}));
+const LL=[...$('lanes').children].map((b,k)=>(b.style.color=k<3?LC[k]:KK.V,{b,w:b.offsetWidth||110,y:k<3?(1-k)*LY:-LY,sp:k===3}));
 $('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
 // boucle
 const M=new T.Matrix4(),Q0=new T.Quaternion().setFromEuler(new T.Euler(0,-Math.PI/2,0)),Q=new T.Quaternion(),PO=new T.Vector3(),SC=new T.Vector3(),UP=new T.Vector3(),FW=new T.Vector3(),DR=new T.Vector3(),TG=new T.Vector3(),N=new T.Vector3(),RT=new T.Vector3(),Q0v=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,-1),new T.Vector3(-1,0,0)));
@@ -722,8 +730,8 @@ if(sel>=0&&I[sel].cnt!==cardC)card();
 const ea=calm?1:1-Math.exp(-dt*11);
 for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
 if(Math.abs(o.wx)>300||o.v<.004){M.makeScale(0,0,0);bm.setMatrixAt(i,M);M.toArray(FMx,i*16);o.dz=-1e9;if(i===sel)o.p.set(clamp(o.wx,-300,300),o.y,0);continue}
-o.sc=1+(sc-1)*o.a;const th=1+(o.th-1)*(1-o.a),k=o.j>=FK?1-.45*(1-clS):1,z=o.sc*o.v*o.mj;
-PO.set(o.wx,vr?o.y:o.y+(cy-o.y)*o.a,0);vr?PO.addScaledVector(RT,(o.l>0?-1:1)*1.4*sc*o.a):PO.addScaledVector(UP,lift*k*o.a);PO.addScaledVector(FW,(o.j>=FK?1.9:.9)*sc*o.a);if(i===sel)o.p.copy(PO);
+o.sc=1+(sc-1)*o.a;const th=1+(o.th-1)*(1-o.a),k=o.j>=FK||o.sp?1-.45*(1-clS):1,z=o.sc*o.v*o.mj;
+PO.set(o.wx,vr?o.y:o.y+(cy-o.y)*o.a,0);vr?PO.addScaledVector(RT,(o.l>0?-1:1)*1.4*sc*o.a):PO.addScaledVector(UP,lift*k*o.a);PO.addScaledVector(FW,(o.j>=FK||o.sp?1.9:.9)*sc*o.a);if(i===sel)o.p.copy(PO);
 Q.copy(vr?Q0v:Q0).slerp(cam.quaternion,o.a);SC.set(z,z,z*th);M.compose(PO,Q,SC);bm.setMatrixAt(i,M);N.set(0,0,1).applyQuaternion(Q);
 o.dz=PO.dot(FW);if(i===sel){hero.position.copy(PO).addScaledVector(N,(H*th-.02)*z);hero.quaternion.copy(Q);hero.scale.setScalar(z);M.makeScale(0,0,0);M.toArray(FMx,i*16);continue}
 PO.addScaledVector(N,(H*th-.033)*z);SC.setScalar(z);M.compose(PO,Q,SC);M.toArray(FMx,i*16)}
@@ -743,6 +751,7 @@ MJ.forEach((i,k)=>{const o=I[i],h=MH[k];h.visible=i!==sel&&o.v>.05&&Math.abs(o.w
 // fils : principal, puis trois fils à partir de l'agriculture
 const r=.022+cdR*.0009,c4=x=>clamp(x,-400,400),xB=c4((tc-UB)*s-3),xN=c4(tc*s+3),xf=(tc-FT)*s-1;
 const xF=c4(xf);setW(wires[0],xB,0,Math.min(xN,xF),0,r);setW(wires[5],xF,0,xN,0,r*1.2);for(const k of[1,-1]){const a=k>0?1:3;setW(wires[a],xF,k*LY,xN,k*LY,r*1.2);setW(wires[a+1],xf-1.8,0,xf,k*LY,r*1.2);wires[a+1].visible=Math.abs(xf)<400}
+const xS=(tc-SPA)*s-1.5,xE=(tc-SPB)*s+1.5;setW(wires[6],c4(xS),-LY,c4(xE),-LY,r*1.2);setW(wires[7],xS-1.8,0,xS,-LY,r*1.2);wires[7].visible=Math.abs(xS)<400;setW(wires[8],xE,-LY,xE+1.8,0,r*1.2);wires[8].visible=Math.abs(xE)<400;
 sky.position.copy(cam.position);R.render(S,cam);
 $('ti').style.opacity=far>.85&&!(phone&&Ht<600)?1:0;
 // largeur de temps visible
@@ -759,8 +768,9 @@ LB=[];const steep=vr||roll*far>.5,off=1.5+cdR*.02;
 // noms des fils : à la bifurcation, puis épinglés au bord gauche tant que le fil est à l'écran
 // pin : abscisse du fil (hauteur y) où son point à l'écran passe la valeur v (axe c : 0 = x croissant, 1 = y décroissant)
 const top=far<.85?112:66,pin=(y,c,v)=>{const f=x=>{V2.set(x,y,0);if(V.copy(V2).applyMatrix4(cam.matrixWorldInverse).z>-1)return NaN;const q=toS(V2);return c?-q[1]:q[0]};let a=xL-80,b=xR+12;if(!(f(b)>-1e9))return null;if(!(f(a)>-1e9)){let lo=a,hi=b;for(let k=0;k<30;k++){const m=(lo+hi)/2;f(m)>-1e9?hi=m:lo=m}a=hi}if(!(f(a)<v&&f(b)>v))return null;for(let k=0;k<24;k++){const m=(a+b)/2;f(m)<v?a=m:b=m}return(a+b)/2};
-LL.forEach((o,k)=>{const y=(1-k)*LY;let xa=xf;if(!vr){const q=pin(y,0,16),u=pin(y,1,-(Ht-170));xa=Math.max(xf+.6,q==null?-1e9:q,u==null?-1e9:u)}
-const p=toS(V2.set(xa,y,0)),bx=vr?clamp(p[0]-o.w/2,4,W-o.w-4):p[0]+4,by=p[1]-(vr?40:32),ok=far<.5&&clS<.3&&Math.abs(xa)<300&&(vr||xa<xN-2)&&p[2]<1&&bx>2&&bx+o.w<W-4&&by>top&&by<Ht-128;o.b.style.visibility=ok?'visible':'hidden';if(ok){o.b.style.transform=`translate(${bx|0}px,${by|0}px)`;used.push([bx,by,bx+o.w,by+22])}});
+const xS0=(tc-SPA)*s-1.5,xE0=(tc-SPB)*s+1.5;
+LL.forEach(o=>{const y=o.y,a0=o.sp?xS0:xf,e0=o.sp?xE0:xN;let xa=a0;if(!vr){const q=pin(y,0,16),u=pin(y,1,-(Ht-170));xa=Math.max(a0+.6,q==null?-1e9:q,u==null?-1e9:u)}
+const p=toS(V2.set(xa,y,0)),bx=vr?clamp(p[0]-o.w/2,4,W-o.w-4):p[0]+4,by=p[1]-(vr?40:32),ok=far<.5&&clS<.3&&Math.abs(xa)<300&&(vr?!o.sp||Math.abs(xa-a0)<1:xa<e0-6)&&p[2]<1&&bx>2&&bx+o.w<W-4&&by>top&&by<Ht-128;o.b.style.visibility=ok?'visible':'hidden';if(ok){o.b.style.transform=`translate(${bx|0}px,${by|0}px)`;used.push([bx,by,bx+o.w,by+22])}});
 for(const o of EB){let ok=false;const x1=Math.max((tc-o.A)*s,xL),x2=Math.min((tc-o.Z)*s,xR);
 if(x2>x1&&clS<.3){const m=(x1+x2)/2,e=m>xf?LY:0,pa=toS(V2.set(x1,0,0)),pb=toS(V2.set(x2,0,0));
 if(Math.hypot(pb[0]-pa[0],pb[1]-pa[1])>(steep?30:o.w*.5))for(const side of[-1,1]){const p0=toS(V2.set(m,0,0)),p=toS(V2.set(m,side*e,0).addScaledVector(UP,steep?0:side*off));if(p[2]>1)break;
