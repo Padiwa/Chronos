@@ -23,6 +23,7 @@ body.d3{overflow:hidden}body.d3 #list{display:none}body:not(.d3) #v3{display:non
 body:not(.d3) #tg{top:auto;bottom:18px;box-shadow:0 3px 12px #0008}
 #ti{position:absolute;left:max(16px,4vw);top:78px;pointer-events:none;transition:opacity .3s}#ti h1{font-size:clamp(30px,4.5vw,46px)}#hi span{display:block}#sc{position:absolute;top:66px;right:max(16px,env(safe-area-inset-right,0px));min-height:44px;padding:0 14px;border-radius:22px;border:2px solid #fff6ea66;background:#000c;color:#fff6ea;font:inherit;font-size:14px;font-weight:700;cursor:pointer}#rl{position:absolute;left:50%;bottom:70px;width:min(560px,100% - 32px);transform:translateX(-50%);height:40px;display:flex;align-items:center;touch-action:none;cursor:pointer}#rl i{height:10px;min-width:0;pointer-events:none}#rl i:first-child{border-radius:5px 0 0 5px}#rl i:nth-last-child(2){border-radius:0 5px 5px 0}#rl b{position:absolute;top:7px;left:0;width:6px;height:26px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #000;pointer-events:none}#bd span{position:absolute;left:0;top:0;font-size:13px;font-weight:700;line-height:20px;padding:0 7px;border-radius:10px;background:#fff6ea;color:#17102e;white-space:nowrap;pointer-events:none;visibility:hidden}#cd .m{margin-top:8px;font-size:14px;font-weight:700}#lanes span{position:absolute;left:0;top:0;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;visibility:hidden;padding:2px 10px;border-radius:12px;background:#0b0818d9}#ti p{max-width:40ch;margin-top:6px}@media(max-width:699px){#ti{display:none}}
 #eras button{position:absolute;left:0;top:0;border:0;background:none;color:var(--k);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;padding:12px 6px;text-shadow:0 0 6px #05040c,0 0 3px #05040c}
+#cd{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}#cd.on{opacity:1;visibility:visible;transition:opacity .2s}#cd .t em{font-style:normal;padding:1px 7px;border-radius:9px;background:#17102e;color:#fff6ea;margin-right:4px}
 #cd{position:absolute;left:0;top:0;width:300px;padding:16px 18px;border-radius:14px;background:#fff6ea;color:#17102e;pointer-events:none;user-select:text}
 #cd .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}#cd .t span+span{flex:none}
 #cd b{display:block;font-size:16px;margin-top:6px;color:#a82d09}#cd h2{font-size:25px;margin:1px 0 6px}
@@ -620,8 +621,8 @@ for(let i=0;i<n;i++){const o=I[i];if(!o.ok||o.vis)continue;let b=-1,m=1e99;for(c
 // survol à la souris : la pièce s'éclaire et son titre s'affiche, sans changer la sélection
 let hov=-1;const tip=(h,x,y)=>{hov=h;const t=$('tt');if(h<0){t.hidden=true;return}const o=I[h];t.innerHTML=`<i>${o.e[0]}</i> ${o.e[2]}`+(o.cnt?` <b>+ ${o.cnt}</b>`:'');t.hidden=false;
 const w=t.offsetWidth;t.style.transform=`translate(${clamp(x+14,8,W-w-8)|0}px,${clamp(y-38,8,Ht-40)|0}px)`};
-const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${E[j].n}</span><span>${rk[i]+1} / ${n}</span></div><b>${e[0]} · ${K[e[1]]}</b><h2>${e[2]}</h2><p>${e[3]}</p>`+`<span class="mo">Lire la suite</span>`+(cnt?`<p class="m">+ ${cnt} autre${cnt>1?'s':''} au même endroit à cette échelle. ${touch?'Touchez':'Cliquez'} pour ouvrir la pile.</p>`:'')};
-const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;tcl=0;return}$('cd').hidden=false;card();face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
+const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;$('cd').innerHTML=`<div class="t"><span>${E[j].n}</span><span>${cnt?`<em title="${touch?'Touchez':'Cliquez'} la pièce pour ouvrir la pile">+ ${cnt} ici</em> `:''}${rk[i]+1} / ${n}</span></div><b>${e[0]} · ${K[e[1]]}</b><h2>${e[2]}</h2><p>${e[3]}</p><span class="mo">Lire la suite</span>`;cardF=i};
+const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on');tcl=0;return}$('cd').hidden=false;face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
 const hush=()=>{FZ=null;if(!seen){seen=true;$('hn').hidden=true}};
 // vol vers (u1 : temps déformé, z1 : log de l'échelle) le long du chemin « optimal » de van Wijk & Nuij (2003) :
 // pour aller loin, on dézoome puis on rezoome, au lieu de faire défiler la scène à toute vitesse. VW = largeur visible (unités 3D)
@@ -683,7 +684,7 @@ const pan=(dx,dy)=>{rail.on=false;const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0
 let cacc=0;const drag=(dx,dy)=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1];cacc+=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(phone?95:120);if(Math.abs(cacc)>=1){const g=Math.sign(cacc);cacc=0;along(g,1)}};
 cv.addEventListener('pointerdown',e=>{FZ=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size){moved=0;cacc=0}tip(-1);P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99}cv.classList.add('g')});
 cv.addEventListener('pointermove',e=>{const p=P3.get(e.pointerId);
-if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);tip(tcl?-1:h,e.clientX,e.clientY)}return}
+if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);tip(tcl||h===sel?-1:h,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];P3.set(e.pointerId,[e.clientX,e.clientY]);
 if(P3.size===2){const[a,b]=[...P3.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0&&d>0)zoom(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;return}
 moved+=Math.hypot(dx,dy);if(moved>6){hush();const t=performance.now();if(tcl)drag(dx,dy);else{const d=pan(dx,dy);vel=d/Math.max(8,t-lt)*16;snap=1;if(touch)pick(nearVis())}lt=t}});
@@ -724,7 +725,7 @@ $('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
 $('tl').innerHTML='<span></span>'.repeat(9);const TL=[...$('tl').children];
 // boucle
 const M=new T.Matrix4(),Q0=new T.Quaternion().setFromEuler(new T.Euler(0,-Math.PI/2,0)),Q=new T.Quaternion(),PO=new T.Vector3(),SC=new T.Vector3(),UP=new T.Vector3(),FW=new T.Vector3(),DR=new T.Vector3(),TG=new T.Vector3(),N=new T.Vector3(),RT=new T.Vector3(),Q0v=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,-1),new T.Vector3(-1,0,0)));
-let CR=null,snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
+let CR=null,stT=0,cardF=-1,snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
 tick=now=>{if(!running)return;requestAnimationFrame(tick);const dt=clamp((now-last)/1000||.016,.001,.05),raw=now-last;last=now;
 if(!document.hidden&&raw<500){slow+=raw;if(++cnt===50){if(slow/50>30&&dpr>1){dpr=Math.max(1,dpr-.5);R.setPixelRatio(dpr);size()}slow=cnt=0}}
 const ez=calm?1:1-Math.exp(-dt*9);
@@ -751,7 +752,6 @@ if(anc){const xw=rayX(anc.px,anc.py);if(xw!=null&&!P3.size||xw!=null&&P3.size===
 UP.set(0,1,0).applyQuaternion(cam.quaternion);FW.set(0,0,1).applyQuaternion(cam.quaternion);RT.set(1,0,0).applyQuaternion(cam.quaternion);
 if(wh&&ms&&!P3.size&&!tcl&&zs===tzs){tip(hit(ms[0],ms[1],14),ms[0],ms[1]);wh=false}
 if(dirty||zs!==zsL){cluster(s);zsL=zs;dirty=false;if(sel>=0&&!I[sel].vis&&!fl){const r=I[sel].rep;tcl=0;pick(r>=0?r:-1)}}
-if(sel>=0&&I[sel].cnt!==cardC)card();
 const ea=calm?1:1-Math.exp(-dt*11);
 for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.hv=(o.hv||0)+((i===hov&&i!==sel?1:0)-(o.hv||0))*ez;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
 if(Math.abs(o.wx)>300||o.v<.004){M.makeScale(0,0,0);bm.setMatrixAt(i,M);M.toArray(FMx,i*16);o.dz=-1e9;if(i===sel)o.p.set(clamp(o.wx,-300,300),o.y,0);continue}
@@ -819,7 +819,12 @@ if(far<.8&&ej!==shE){shE=ej;const t=$('et');t.style.color=KC[ej];t.firstChild.te
 const P=PAL[far>.85?0:ej],kk=calm?1:1-Math.exp(-dt*1.6);SKY.t.lerp(P.t,kk);SKY.h.lerp(P.h,kk);SKY.b.lerp(P.b,kk);SKY.n.lerp(P.n,kk);skyU.uK.value+=(P.k-skyU.uK.value)*kk;stU.uO.value+=(P.st-stU.uO.value)*kk;
 S.fog.color.copy(SKY.h).multiplyScalar(.7);S.fog.near=cdR*(2.4+3*far);S.fog.far=cdR*(10+10*far)}
 // fiche : rangée sur le bord droit, reliée à la pièce par un trait (bascule à gauche si la pièce est trop à droite)
-let lv=false;if(sel>=0&&!phone){const c=$('cd'),p=toS(I[sel].p),e=toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc*I[sel].mj)),z=Math.abs(e[1]-p[1])+18,w=300,h=c.offsetHeight;let l=W-w-24,rt=true;if(l<p[0]+z){l=p[0]-z-w;rt=false}l=clamp(l,12,W-w-12);
+// fiche : visible seulement quand la pièce choisie est posée à l'écran (ni vol, ni glisser, ni élan) ; sinon elle s'efface en fondu.
+// Contenu et position changent pendant qu'elle est invisible : pas de saut ni de long trait vers une pièce qui défile.
+let lv=false;{let ok=sel>=0&&!FZ&&!P3.size&&!rail.on&&Math.abs(vel)<.05&&Math.abs(ttc-tc)*s<.4&&Math.abs(tzs-zs)<.08&&hero.visible;
+if(ok){const q=toS(I[sel].p);ok=q[2]<1&&q[0]>0&&q[0]<W&&q[1]>60&&q[1]<Ht-100}stT=ok?stT||now:0;const on=ok&&now-stT>140;
+if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();$('cd').classList.toggle('on',on);if(!on)CR=null}
+if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),p=toS(I[sel].p),e=toS(V2.copy(I[sel].p).addScaledVector(UP,I[sel].sc*I[sel].mj)),z=Math.abs(e[1]-p[1])+18,w=300,h=c.offsetHeight;let l=W-w-24,rt=true;if(l<p[0]+z){l=p[0]-z-w;rt=false}l=clamp(l,12,W-w-12);
 const t=clamp(p[1]-h/2,118,Math.max(118,Ht-h-118));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6];
 const x1=rt?p[0]+z-10:p[0]-z+10,x2=rt?l:l+w,y2=clamp(p[1],t+20,t+h-20),dx=x2-x1,dy=y2-p[1];if(rt?dx>24:dx<-24){lv=true;CL.style.width=Math.hypot(dx,dy)+'px';CL.style.transform=`translate(${x1|0}px,${p[1]|0}px) rotate(${Math.atan2(dy,dx)}rad)`}}
 CL.style.visibility=lv?'visible':'hidden'};
