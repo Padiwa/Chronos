@@ -103,21 +103,25 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #tt.im{display:grid;grid-template-columns:220px minmax(0,1fr);width:min(560px,100% - 32px);padding:0;overflow:hidden;white-space:normal;border-radius:var(--radius-card);background:var(--color-paper-2);box-shadow:var(--shadow-panel)}#tt img{display:block;width:100%;height:100%;min-height:200px;object-fit:cover;opacity:.92;-webkit-mask-image:linear-gradient(to right,var(--color-ink) 70%,transparent);mask-image:linear-gradient(to right,var(--color-ink) 70%,transparent)}#tt.im span{display:block;padding:var(--space-md) var(--space-md) var(--space-md) var(--space-xs);font:500 var(--text-xl)/1.15 var(--font-display)}#tt.im i{display:block;margin-bottom:var(--space-2xs);font:600 var(--text-sm)/1.4 var(--font-body);color:var(--color-accent)}#tt.im em{display:block;margin-top:var(--space-xs);font:400 var(--text-md)/1.5 var(--font-body);font-style:normal;color:var(--color-ink-2)}
 
 /* fiche de la pièce choisie */
-#cd{position:absolute;left:0;top:0;width:460px;padding:var(--space-md) var(--space-lg) var(--space-lg);border:0;border-radius:var(--radius-card);background:none;color:var(--color-ink);pointer-events:none;user-select:text;visibility:hidden}
+#cd{position:absolute;left:0;top:0;width:min(500px,62% - 40px);padding:var(--space-md) var(--space-lg) var(--space-lg);border:0;border-radius:var(--radius-card);background:none;color:var(--color-ink);pointer-events:none;user-select:text;visibility:hidden}
 #cd.on,#cd.ev{visibility:visible}
 /* la fiche est posée sur une fumée (canevas .sm, plus large que la fiche pour les volutes) ; le texte apparaît et s'efface en fondu */
 #cd .sm{position:absolute;left:calc(-1 * var(--smoke-pad));top:calc(-1 * var(--smoke-pad));width:calc(100% + 2 * var(--smoke-pad));height:calc(100% + 2 * var(--smoke-pad));pointer-events:none}
 #cd .cx,#cd .cr{position:relative;opacity:0;transition:opacity var(--dur-short) var(--ease-out)}#cd.on .cx,#cd.on .cr{opacity:1}
-#cd .t{display:flex;justify-content:flex-end;align-items:baseline;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}#cd .t span+span{flex:none;font-variant-numeric:tabular-nums}
+#cd .t{display:flex;justify-content:flex-end;padding-right:88px;align-items:baseline;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}#cd .t span+span{flex:none;font-variant-numeric:tabular-nums}
 #cd .t em{font-style:normal;margin-right:var(--space-xs);padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent)}
 #cd b{display:block;margin-top:var(--space-sm);font:600 var(--text-md)/1.3 var(--font-body);color:var(--color-accent)}#cd b span{margin-left:var(--space-xs);font-weight:500;color:var(--color-muted)}
 #cd h2{margin:var(--space-2xs) 0 var(--space-xs);font:400 2.25rem/1.05 var(--font-display);letter-spacing:-.02em}
 #cd p{font-size:var(--text-lg);line-height:1.5;color:var(--color-ink-2)}
 #cd .mo{display:none}
+#cd .mb,#cd .xb{position:absolute;z-index:1;top:calc(-1 * var(--space-2xs));right:calc(-1 * var(--space-xs));display:grid;place-items:center;width:36px;height:36px;padding:0;border:var(--rule-hair) solid var(--color-rule-2);border-radius:var(--radius-pill);background:linear-gradient(var(--metal-hi),var(--metal-lo));color:var(--color-ink);cursor:pointer;pointer-events:auto}#cd .mb:hover,#cd .xb:hover{border-color:var(--color-muted)}#cd .mb:active,#cd .xb:active{transform:translateY(1px)}#cd .mb svg,#cd .xb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#cd .mb{right:36px}
 /* image de la pièce : posée à gauche de la fiche, elle s'évapore vers le texte (canevas masqué par un bruit qui monte) */
-#cd.im{width:min(1200px,100% - 64px);min-height:min(520px,100% - 240px);padding-left:540px}
+#cd.im{width:min(980px,62% - 40px);min-height:min(540px,100% - 270px);padding-left:440px}
 #cd.im h2{font-size:2.75rem}
-@media(max-width:1279px){#cd.im{padding-left:420px}}
+@media(max-width:1279px){#cd.im{padding-left:340px}#cd.im h2{font-size:2.2rem}}
+@media(max-width:1099px){#cd.im{padding-left:240px}}
+/* fiche réduite (bouton −) : titre et petite image seulement, pour naviguer en voyant la frise */
+#cd.mi{width:min(420px,62% - 40px)}#cd.mi.im{width:min(460px,62% - 40px);min-height:0;padding-left:150px}#cd.mi .t,#cd.mi p,#cd.mi .wk,#cd.mi .cr{display:none}#cd.mi h2,#cd.mi.im h2{margin-bottom:0;font-size:1.6rem}#cd.mi b{margin-top:0;padding-right:84px}
 #cd .wt{max-height:max(120px,100vh - var(--dock) - 420px);overflow-y:auto;pointer-events:auto;overscroll-behavior:contain;scrollbar-width:thin}#cd .wt p+p{margin-top:var(--space-xs)}
 #cd .ph{display:none}
 #cd .cr{position:absolute;z-index:1;left:var(--space-md);top:var(--space-sm);font:500 var(--text-xs)/1.2 var(--font-body);color:var(--color-ink-2);text-decoration:none;text-shadow:var(--shadow-text);pointer-events:auto}
@@ -162,7 +166,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #hi{bottom:calc(var(--dock) + var(--space-xl))}
 #cd{left:var(--space-sm);right:var(--space-sm);width:auto;top:auto;bottom:calc(var(--dock) + var(--space-xl));padding:var(--space-sm) var(--space-md) var(--space-md);transform:none!important;pointer-events:auto;cursor:pointer}
 #cd h2{font-size:1.75rem}#cd p{font-size:var(--text-md)}#cd:not(.x) p,#cd:not(.x) .wk{display:none}#cd:not(.x) h2{margin-bottom:0}
-#cd.im{width:auto;min-height:0;padding-left:var(--space-md)}#cd .ph{display:none}
+#cd.im{width:auto;min-height:0;padding-left:var(--space-md)}#cd .mb{display:none}#cd .ph{display:none}
 #cd.im h2{font-size:1.75rem}#cd .wt{max-height:none;overflow:visible}#cd.x.im .ph{display:block;height:min(240px,26vh);margin:calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-xs)}
 #cd .cr{display:none}#cd.x.im .cr{display:block;position:absolute;top:var(--space-md);left:auto;right:var(--space-md)}
 #cd:not(.x) .mo{display:block;margin-top:var(--space-2xs);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent)}
@@ -784,8 +788,8 @@ if(EV.st==='in'){const k=calm?1:sst(el/650);K=-70+76*k;if(k>=1)EV.st='on'}
 else if(EV.st==='out'){const k=calm?1:sst(el/800);K=6-110*k;up=46*k;if(k>=1){EV.st='off';cd.classList.remove('ev');c.getContext('2d').clearRect(0,0,cw,ch);return}}
 // rectangle de l'image : à gauche sur ordinateur, bande du haut (repère .ph) dans le tiroir du téléphone
 let im=null;if(EV.v){if(!phone)im=[P,P,P+(parseFloat(getComputedStyle(cd).paddingLeft)||264)-12,h-P];else{const q=cd.querySelector('.ph');if(q&&q.offsetHeight){const a=q.getBoundingClientRect(),b=cd.getBoundingClientRect();im=[a.left-b.left+P,a.top-b.top+P,a.right-b.left+P,a.bottom-b.top+P]}}}
-const A=MA.d.data,B=MB.d.data,sx=w/GW,sy=h/GH;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const px=(i+.5)*sx,py=(j+.5)*sy,o=(j*GW+i)*4,qy=py+up+t*14,
-n=fbm(px/62,qy/62),d=rr(px,py,P,P,w-P,h-P,20);A[o+3]=255*sst((-d+(n-.5)*56+K)/38)*(.96+.04*fbm(px/120+5,qy/120));
+const fz=Math.min(1,Math.min(w,h)/(260+2*P)),A=MA.d.data,B=MB.d.data,sx=w/GW,sy=h/GH;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const px=(i+.5)*sx,py=(j+.5)*sy,o=(j*GW+i)*4,qy=py+up+t*14,
+n=fbm(px/62,qy/62),d=rr(px,py,P,P,w-P,h-P,20);A[o+3]=255*sst((-d+(n-.5)*56*fz+K)/(6+32*fz))*(.96+.04*fbm(px/120+5,qy/120));
 if(im){const di=rr(px,py,im[0],im[1],im[2],im[3],16),fw=(phone?.3:.18)*(phone?im[3]-im[1]:im[2]-im[0]),fd=phone?1-sst((py-(im[3]-fw))/fw):1-sst((px-(im[2]-fw))/fw);B[o+3]=255*sst((-di+(n-.5)*26+K*.6)/14)*fd}else B[o+3]=0}
 MA.x.putImageData(MA.d,0,0);MB.x.putImageData(MB.d,0,0);
 const x=c.getContext('2d'),a=OA.getContext('2d'),q=OB.getContext('2d');for(const g of[a,q,x]){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,cw,ch);g.imageSmoothingEnabled=true}
@@ -795,7 +799,7 @@ if(im){const b=EV.v.bm,iw0=(im[2]-im[0])*r,ih0=(im[3]-im[1])*r,s=Math.max(iw0/b.
 x.globalAlpha=1;evGo()};
 const phIn=v=>{const c=$('cd');c.classList.add('im');c.querySelector('.cx').insertAdjacentHTML('afterbegin','<i class="ph"></i>');c.querySelector('.sm').insertAdjacentHTML('afterend',`<a class="cr" href="https://fr.wikipedia.org/wiki/Fichier:${encodeURIComponent(v.f)}" target="_blank" rel="noopener">Image : Wikipédia</a>`);{const es=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;'),cut=(t,n)=>t.length>n?(t.slice(0,n).replace(/[^.!?]*$/,'')||t.slice(0,n)+'…'):t,src=phone?cut(v.x||'',320):cut(v.x2||v.x||'',1500);
 if(src){const ps=src.split(/\n+/).filter(Boolean).map(p=>`<p>${es(p)}</p>`).join('');c.querySelector('.cx').insertAdjacentHTML('beforeend',`<div class="wk"><div class="wt">${ps}</div>${v.u?`<a href="${es(v.u)}" target="_blank" rel="noopener">Lire l'article sur Wikipédia</a>`:''}</div>`)}}EV.v=v;evGo()};
-const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;const c=$('cd');c.classList.remove('im');EV.v=null;c.querySelector('.cr')?.remove();c.querySelector('.cx').innerHTML=`<div class="t"><span>${cnt?`<em title="${touch?'Touchez':'Cliquez'} la pièce pour ouvrir la pile">+ ${cnt} ici</em> `:''}${rk[i]+1} / ${n}</span></div><b>${e[0]} <span>${K[e[1]]}</span></b><h2>${e[2]}</h2><p>${e[3]}</p><span class="mo">Lire la suite</span>`;cardF=i;const a=W_[e[2]];if(!a)return;const v=IR.get(a);if(v)phIn(v);else illus(e[2]).then(v=>{if(v&&cardF===i&&sel===i)phIn(v)})};
+const card=()=>{const i=sel,{e,j,cnt}=I[i];cardC=cnt;const c=$('cd');c.classList.remove('im');c.classList.toggle('mi',MI&&!phone);EV.v=null;c.querySelector('.cr')?.remove();c.querySelector('.cx').innerHTML=`<button class="mb" type="button" aria-pressed="${MI}" aria-label="${MI?'Agrandir':'Réduire'} la fiche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MI?'M6 12h12M12 6v12':'M6 12h12'}"/></svg></button><button class="xb" type="button" aria-label="Fermer la fiche (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="t"><span>${cnt?`<em title="${touch?'Touchez':'Cliquez'} la pièce pour ouvrir la pile">+ ${cnt} ici</em> `:''}${rk[i]+1} / ${n}</span></div><b>${e[0]} <span>${K[e[1]]}</span></b><h2>${e[2]}</h2><p>${e[3]}</p><span class="mo">Lire la suite</span>`;cardF=i;const a=W_[e[2]];if(!a)return;const v=IR.get(a);if(v)phIn(v);else illus(e[2]).then(v=>{if(v&&cardF===i&&sel===i)phIn(v)})};
 const pick=i=>{if(i===sel)return;sel=i;dirty=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on','ev');EV.st='off';tcl=0;return}$('cd').hidden=false;illus(I[i].e[2]);face(HC.getContext('2d'),i,0,0,640,1);hT.needsUpdate=true};
 const hush=()=>{FZ=null;if(!seen){seen=true;$('hn').hidden=true}};
 // vol vers (u1 : temps déformé, z1 : log de l'échelle) le long du chemin « optimal » de van Wijk & Nuij (2003) :
@@ -871,7 +875,7 @@ if(G&&!tcl&&moved>6){const g=G;G=null;if(g.m==='l'){if(Math.abs(g.p)>40)lane(g.p
 if(g.m==='t'&&performance.now()-g.t<300&&Math.abs(g.a)>24&&Math.abs(g.a)<240&&sel>=0){vel=0;snap=0;along(Math.sign(g.d)||1,0);return}}G=null;
 if(moved<=6){const lb=LB.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
 const h=hit(e.clientX,e.clientY,touch?34:14);
-if(h<0){if(tcl)tcl=0;else if(far>.9)pick(-1)}else if(tcl&&h===sel)tcl=0;else if(I[h].cnt&&h===sel)open(h);else if(h!==sel||Math.abs(I[h].wx)>1.5){tcl=0;fly(h,true)}else{hush();tcl=1;rail.on=false;ttc=I[h].ya;anc=null}}
+if(h<0){if(tcl)tcl=0;else pick(-1)}else if(tcl&&h===sel)tcl=0;else if(I[h].cnt&&h===sel)open(h);else if(h!==sel||Math.abs(I[h].wx)>1.5){tcl=0;fly(h,true)}else{hush();tcl=1;rail.on=false;ttc=I[h].ya;anc=null}}
 else if(performance.now()-lt>60){rail.v=0;vel=0}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // molette : avancer dans le temps (vers le bas = vers aujourd'hui) : un cran de souris = une pièce, pavé tactile = défilement continu
@@ -886,10 +890,14 @@ rail.on=false;anc=null;snap=1;ttc=clampT(ttc-d*cdR*.0025/Math.exp(zs),Math.exp(z
 el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}el.dataset.d=1;go(e)});el.addEventListener('pointermove',e=>{if(el.dataset.d)go(e)});
 for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{delete el.dataset.d;rail.hold=0})}
 cv.addEventListener('pointerleave',()=>{ms=null;wh=false;tip(-1)});
+// la souris passe sur un autre élément de la page, ou sort de la fenêtre : l'aperçu se ferme
+addEventListener('pointermove',e=>{if(e.target!==cv&&hov!==-1){ms=null;tip(-1)}},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{ms=null;tip(-1)});addEventListener('blur',()=>{ms=null;tip(-1)});
 const all=()=>{FZ=null;tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
-addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?step(1):along(1,tcl),ArrowLeft:()=>sh?step(-1):along(-1,tcl),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:all(),Home:()=>fly(ord[0]),PageDown:()=>eraGo((epJ<0?0:epJ)+1),PageUp:()=>eraGo((epJ<0?0:epJ)-1),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
+addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?step(1):along(1,tcl),ArrowLeft:()=>sh?step(-1):along(-1,tcl),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:sel>=0?pick(-1):all(),Home:()=>fly(ord[0]),PageDown:()=>eraGo((epJ<0?0:epJ)+1),PageUp:()=>eraGo((epJ<0?0:epJ)-1),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
+$('cd').addEventListener('click',e=>{if(e.target.closest('.xb')){e.stopPropagation();pick(-1);cv.focus()}
+else if(e.target.closest('.mb')){e.stopPropagation();MI=!MI;try{localStorage.setItem('frise-fiche',MI?'mini':'')}catch(_){}$('cd').classList.toggle('mi',MI);const b=$('cd').querySelector('.mb');b.setAttribute('aria-pressed',MI);b.setAttribute('aria-label',(MI?'Agrandir':'Réduire')+' la fiche');b.querySelector('path').setAttribute('d',MI?'M6 12h12M12 6v12':'M6 12h12')}});
 {const c=$('cd');let d0=null;c.addEventListener('pointerdown',e=>{if(!phone)return;d0=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId)}catch(_){}});
-c.addEventListener('pointerup',e=>{if(!phone||!d0)return;const dx=e.clientX-d0[0],dy=e.clientY-d0[1];d0=null;hush();
+c.addEventListener('pointerup',e=>{if(!phone||!d0)return;if(e.target.closest('a,button')){d0=null;return}const dx=e.clientX-d0[0],dy=e.clientY-d0[1];d0=null;hush();
 if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))along(dx<0?1:-1,tcl);else if(dy<-30)c.classList.add('x');else if(dy>30)c.classList.remove('x');else c.classList.toggle('x')});
 c.addEventListener('pointercancel',()=>d0=null)}setTimeout(hush,12000);
 $('lp').onclick=e=>{const b=e.target.closest('button');if(b)goLane(+b.dataset.l,!!b.dataset.s)};
@@ -909,7 +917,7 @@ $('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
 $('tl').innerHTML='<span></span>'.repeat(9);const TL=[...$('tl').children];
 // boucle
 const M=new T.Matrix4(),Q0=new T.Quaternion().setFromEuler(new T.Euler(0,-Math.PI/2,0)),Q=new T.Quaternion(),PO=new T.Vector3(),SC=new T.Vector3(),UP=new T.Vector3(),FW=new T.Vector3(),DR=new T.Vector3(),TG=new T.Vector3(),N=new T.Vector3(),RT=new T.Vector3(),Q0v=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,-1),new T.Vector3(-1,0,0)));
-let lpK='',DKH=112,CR=null,stT=0,cardF=-1,snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
+let hvT=0,VXO=0,MI=localStorage.getItem('frise-fiche')==='mini',lpK='',DKH=112,CR=null,stT=0,cardF=-1,snap=0,last=0,slow=0,cnt=0,swT='',vo=.04,epJ=-1,shE=-1,pTc=0;const CL=$('cl');
 tick=now=>{if(!running)return;requestAnimationFrame(tick);const dt=clamp((now-last)/1000||.016,.001,.05),raw=now-last;last=now;
 if(!document.hidden&&raw<500){slow+=raw;if(++cnt===50){if(slow/50>30&&dpr>1){dpr=Math.max(1,dpr-.5);R.setPixelRatio(dpr);size()}slow=cnt=0}}
 const ez=calm?1:1-Math.exp(-dt*9);
@@ -925,7 +933,7 @@ const sR=Math.exp(zs),s=Math.max(sR,sMin);cdB=clamp(D0*sMin/sR,cdN,D0*2);far=ss(
 const clS=sel>=0?ss(cl):0;cdR=cdB+(minD-cdB)*clS;
 ttc=clampT(ttc,s);tc+=(ttc-tc)*ez;
 {const d=clamp((tc-pTc)*s,-3,3);pTc=tc;stU.uSh.value+=d;skyU.uS.value=stU.uSh.value*.002;stU.uPR.value=dpr}
-if(!phone&&W<1100)cam.setViewOffset(W,Ht,W*.19*clS,0,W,Ht);
+VXO+=((sel>=0&&!phone?(MI?-.1:-.24)*(1-far):0)-VXO)*ez;if(!phone&&!vr)cam.setViewOffset(W,Ht,W*(VXO+(W<1100?.19*clS:0)),0,W,Ht);
 if(vr){vo+=((sel>=0?.17:.07)-vo)*ez;cam.setViewOffset(W,Ht,0,Ht*vo,W,Ht)}
 vr?DR.set(-.8,0,1).normalize():DR.set(-.95+.6*far,.34-.06*far,1).normalize();
 const sc=1+Math.max(0,cdR-cdN+1)*.034,lift=1.2+sc*1.2+clS*1.5;
@@ -936,6 +944,8 @@ cam.position.copy(TG).addScaledVector(DR,cdR);cam.up.set(0,1,0);cam.lookAt(TG);c
 if(anc){const xw=rayX(anc.px,anc.py);if(xw!=null&&!P3.size||xw!=null&&P3.size===2)tc=ttc=clampT(anc.t+xw/s,s);if(zs===tzs)anc=null}
 UP.set(0,1,0).applyQuaternion(cam.quaternion);FW.set(0,0,1).applyQuaternion(cam.quaternion);RT.set(1,0,0).applyQuaternion(cam.quaternion);
 if(wh&&ms&&!P3.size&&!tcl&&zs===tzs){tip(hit(ms[0],ms[1],14),ms[0],ms[1]);wh=false}
+// aperçu ouvert : on revérifie régulièrement la pièce sous le pointeur (la scène peut bouger sous une souris immobile)
+else if(hov>=0&&ms&&!P3.size&&now-hvT>120){hvT=now;const h=hit(ms[0],ms[1],14);if(h!==hov)tip(tcl||h===sel?-1:h,ms[0],ms[1])}
 if(dirty||zs!==zsL){cluster(s);zsL=zs;dirty=false;if(sel>=0&&!I[sel].vis&&!fl){const r=I[sel].rep;tcl=0;pick(r>=0?r:-1)}}
 const ea=calm?1:1-Math.exp(-dt*11);
 for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.hv=(o.hv||0)+((i===hov&&i!==sel?1:0)-(o.hv||0))*ez;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
@@ -1012,9 +1022,9 @@ S.fog.color.copy(SKY.h).multiplyScalar(.7);S.fog.near=cdR*(2.4+3*far);S.fog.far=
 // Contenu et position changent pendant qu'elle est invisible : pas de saut ni de long trait vers une pièce qui défile.
 let lv=false;{let ok=sel>=0&&!FZ&&!P3.size&&!rail.on&&Math.abs(vel)<.05&&Math.abs(ttc-tc)*s<.4&&Math.abs(tzs-zs)<.08&&hero.visible;
 if(ok){const q=toS(I[sel].p);ok=q[2]<1&&q[0]>0&&q[0]<W&&q[1]>60&&q[1]<Ht-DKH+12}stT=ok?stT||now:0;const on=ok&&now-stT>140;
-if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();{const c=$('cd'),was=c.classList.contains('on');if(on!==was){if(on){c.classList.remove('ev');EV.st='in';EV.pop=true}else{c.classList.add('ev');EV.st=EV.st==='off'?'off':'out';if(EV.st==='off')c.classList.remove('ev')}EV.ts=performance.now();evGo()}c.classList.toggle('on',on)}if(!on)CR=null}
-// fiche au centre de l'écran, devant la pièce choisie (qui reste visible derrière la fumée) ; sans trait de liaison
-if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),w=c.offsetWidth||460,h=c.offsetHeight,l=(W-w)/2,t=clamp((Ht-DKH-h)/2+24,96,Math.max(96,Ht-DKH-h-16));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6]}
+if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();{const c=$('cd'),was=c.classList.contains('on');if(on!==was){if(on){c.classList.remove('ev');EV.pop=EV.st==='off';EV.st='in'}else{c.classList.add('ev');EV.st=EV.st==='off'?'off':'out';if(EV.st==='off')c.classList.remove('ev')}EV.ts=performance.now();evGo()}c.classList.toggle('on',on)}if(!on)CR=null}
+// fiche rangée sur la moitié gauche ; la caméra décale la scène (VXO) pour poser la pièce choisie au tiers droit, ses voisines visibles autour
+if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),w=c.offsetWidth||460,h=c.offsetHeight,l=32,t=clamp((Ht-DKH-h)/2+24,128,Math.max(128,Ht-DKH-h-16));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6]}
 // la fiche jaillit de la pièce et grandit jusqu'à sa place, au premier plan ; elle laisse passer les clics (sauf ses liens)
 if(EV.pop){EV.pop=false;const c=$('cd');if(!calm&&sel>=0&&c.animate){const r=c.getBoundingClientRect(),q=toS(I[sel].p),o=`${(q[0]-r.left)|0}px ${(q[1]-r.top)|0}px`;c.animate([{scale:.12,transformOrigin:o},{scale:1,transformOrigin:o}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'})}}
 CL.style.visibility=lv?'visible':'hidden'};
