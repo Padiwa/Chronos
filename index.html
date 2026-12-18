@@ -863,7 +863,7 @@ const axes=()=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),c=toS(V2.set(
 const pan=(dx,dy)=>{rail.on=false;const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],l=Math.max(ux*ux+uy*uy,30),d=-(dx*ux+dy*uy)/l,s=Math.exp(zs);tc=ttc=clampT(tc-d/s,s);anc=null;fl=false;return d};
 // gros plan : glisser d'environ 100 px passe à la pièce voisine du même fil
 let cacc=0;const drag=(dx,dy)=>{const a=toS(V2.set(-.5,0,0)),b=toS(V2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1];cacc+=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(phone?95:120);if(Math.abs(cacc)>=1){const g=Math.sign(cacc);cacc=0;along(g,1)}};
-cv.addEventListener('pointerdown',e=>{FZ=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size){moved=0;cacc=0;G=touch?{t:performance.now(),a:0,p:0,d:0,m:null,ax:axes()}:null}tip(-1);P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99;G=null}cv.classList.add('g')});
+cv.addEventListener('pointerdown',e=>{tip(-1);FZ=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}touch=e.pointerType!=='mouse';if(!P3.size){moved=0;cacc=0;G=touch?{t:performance.now(),a:0,p:0,d:0,m:null,ax:axes()}:null}tip(-1);P3.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;vel=0;if(P3.size===2){const[a,b]=[...P3.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);moved=99;G=null}cv.classList.add('g')});
 cv.addEventListener('pointermove',e=>{const p=P3.get(e.pointerId);
 if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);tip(tcl||h===sel?-1:h,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];P3.set(e.pointerId,[e.clientX,e.clientY]);
@@ -944,8 +944,8 @@ cam.position.copy(TG).addScaledVector(DR,cdR);cam.up.set(0,1,0);cam.lookAt(TG);c
 if(anc){const xw=rayX(anc.px,anc.py);if(xw!=null&&!P3.size||xw!=null&&P3.size===2)tc=ttc=clampT(anc.t+xw/s,s);if(zs===tzs)anc=null}
 UP.set(0,1,0).applyQuaternion(cam.quaternion);FW.set(0,0,1).applyQuaternion(cam.quaternion);RT.set(1,0,0).applyQuaternion(cam.quaternion);
 if(wh&&ms&&!P3.size&&!tcl&&zs===tzs){tip(hit(ms[0],ms[1],14),ms[0],ms[1]);wh=false}
-// aperçu ouvert : on revérifie régulièrement la pièce sous le pointeur (la scène peut bouger sous une souris immobile)
-else if(hov>=0&&ms&&!P3.size&&now-hvT>120){hvT=now;const h=hit(ms[0],ms[1],14);if(h!==hov)tip(tcl||h===sel?-1:h,ms[0],ms[1])}
+// aperçu ouvert : on revérifie régulièrement la pièce sous le pointeur ; si la scène a bougé (vol, glisser, élan) et qu'elle n'y est plus, ou si elle est devenue la pièce choisie, l'aperçu se ferme (il ne se rouvre qu'en bougeant la souris)
+else if(hov!==-1&&now-hvT>120){hvT=now;const h=ms&&!P3.size&&!FZ?hit(ms[0],ms[1],14):-1;if(tcl||h===sel||h!==hov)tip(-1)}
 if(dirty||zs!==zsL){cluster(s);zsL=zs;dirty=false;if(sel>=0&&!I[sel].vis&&!fl){const r=I[sel].rep;tcl=0;pick(r>=0?r:-1)}}
 const ea=calm?1:1-Math.exp(-dt*11);
 for(let i=0;i<n;i++){const o=I[i];o.wx=(tc-o.ya)*s;o.hv=(o.hv||0)+((i===hov&&i!==sel?1:0)-(o.hv||0))*ez;o.a+=((i===sel?1:0)-o.a)*ea;o.v+=((o.vis?1:0)-o.v)*ez;o.th+=(1+1.4*Math.min(1,Math.log2(1+o.cnt)/7)-o.th)*ez;
