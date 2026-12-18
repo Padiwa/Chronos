@@ -13,7 +13,7 @@ Ouvrir `index.html` directement dans un navigateur suffit. La police vient de Go
 ## Organisation de `index.html`
 
 1. **En-tête + vue liste** (`#list`) : héros avec spirale SVG à l'échelle, bandeau « en une année », sections d'époque générées en JS.
-2. **Vue 3D** (`#v3`, affichée par défaut via `body.d3`) : canvas WebGL + surcouches HTML (étiquettes d'époque `#eras`, fils `#lanes`, pastilles de piles `#bd`, fiche `#cd`, barre des époques `#rl`, bouton d'échelle `#sc`, commandes `#ct`). Le bouton `#tg` bascule entre les deux vues.
+2. **Vue 3D** (`#v3`, affichée par défaut via `body.d3`) : canvas WebGL + surcouches HTML (étiquettes d'époque `#eras`, fils `#lanes`, pastilles de piles `#bd`, fiche `#cd` et son trait `#cl`, époque en cours `#ep`, barre des époques `#rl`, bouton d'échelle `#sc`, commandes `#ct`). Le bouton `#tg` bascule entre les deux vues.
 3. **Script unique** en fin de page, dans un bloc `{ }` :
    - `K` : catégories (`U` Univers et Terre, `V` Vivant, `H` Humanité, `T` Histoire, `S` Science, `C` Construction).
    - `E` : les 10 époques `{n, p, x, b, c, s, e}` (nom, période, accroche, fond, texte, SVG d'illustration, événements). Chaque événement : `[date affichée, catégorie, titre, texte, majeur?]`.
@@ -29,6 +29,7 @@ Ouvrir `index.html` directement dans un navigateur suffit. La police vient de Go
 - **Navigation** : glisser = déplacement libre avec élan, puis aimantation sur la pièce la plus proche ; molette = avancer dans le temps vers aujourd'hui (un cran de souris = une pièce via le rail ; pavé tactile = défilement continu) ; Ctrl + molette / pincement = zoom ancré sous le curseur (la molette zoome aussi en vue d'ensemble) ; ‹ › et flèches = pièce par pièce via le « rail » (`build`, `prof`, `applyRail`), qui ajuste l'échelle pendant le trajet ; barre `#rl` = saut direct ; second toucher = gros plan (`tcl`), où glisser passe d'une pièce à l'autre.
 - **Bornes du zoom** : `sMin` (vue complète, calculé dans `size()`), `ZO` (recul supplémentaire au-delà), `SMAX` (unités par an au zoom maximal).
 - **Téléphone en portrait** (`vr`) : le fil devient vertical (caméra tournée de 90°).
+- **Repères visuels** : `KK` (couleur par catégorie), `KI` (pictogramme SVG par catégorie, dessiné sur la face), `LC` (couleurs des fils Histoire / Sciences / Constructions). Tranche couleur de l'époque avant `FK`, couleur de la catégorie ensuite (garde les bandes d'époques en vue d'ensemble). Événements majeurs : pièce 1,22 fois plus grande (`o.mj`) et anneau gravé. Noms des fils épinglés au bord gauche (`pin`) ; noms d'époque évitent les pièces (`coins`). Fiche rangée à droite, reliée par un trait ; sur téléphone, repliée (« Lire la suite »).
 - **Rendu** : pièces en `InstancedMesh` (tranche métal + face texturée par un atlas canvas), une pièce « héros » pour la face nette de la pièce sélectionnée. La résolution baisse toute seule si l'appareil est lent. Si le contexte WebGL est perdu ou absent, retour automatique à la vue liste.
 - `dbg()` (global) renvoie l'état courant pour les tests.
 
