@@ -37,6 +37,7 @@ c.addEventListener('click',e=>{if(e.target.closest('.xb')){e.stopPropagation();c
 else if(e.target.closest('.mb')){e.stopPropagation();reduite=!reduite;try{localStorage.setItem('frise-fiche',reduite?'mini':'')}catch(_){}c.classList.toggle('mi',reduite);const b=c.querySelector('.mb');b.setAttribute('aria-pressed',reduite);b.setAttribute('aria-label',reduite?T.agrandir:T.reduire);b.querySelector('path').setAttribute('d',reduite?'M6 12h12M12 6v12':'M6 12h12')}});
 // tiroir (téléphone) : tirer vers le haut le déplie, vers le bas le replie, un balayage latéral passe à la voisine
 {let d0=null;c.addEventListener('pointerdown',e=>{if(!etat().telephone)return;d0=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId)}catch(_){}});
+c.addEventListener('pointercancel',()=>{d0=null});
 c.addEventListener('pointerup',e=>{if(!etat().telephone||!d0)return;if(e.target.closest('a,button')){d0=null;return}const dx=e.clientX-d0[0],dy=e.clientY-d0[1];d0=null;interrompre();
 if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))voisine(dx<0?1:-1,etat().grosPlan);else if(dy<-30)c.classList.add('x');else if(dy>30)c.classList.remove('x');else c.classList.toggle('x')});
 c.addEventListener('pointercancel',()=>d0=null)}
