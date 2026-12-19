@@ -91,7 +91,7 @@ python3 test_captures.py                   # captures ordinateur et téléphone 
 ## Crédits
 
 - **Images** : Wikimedia Commons, sous licence libre (domaine public, CC0, CC BY, CC BY-SA, Licence Art Libre). L'auteur et la licence de chaque image sont dans [`CREDITS.md`](CREDITS.md) et sur chaque fiche.
-- **Textes des fiches** : extraits de Wikipédia en français, sous licence CC BY-SA, chargés depuis son API.
+- **Textes des fiches** : extraits de Wikipédia (en français, en anglais ou en espagnol, selon la langue choisie), sous licence CC BY-SA, chargés depuis son API.
 - **Rendu 3D** : [three.js](https://threejs.org) (licence MIT).
 - **Polices** : Instrument Sans, Figtree et Familjen Grotesk, servies par Google Fonts.
 
