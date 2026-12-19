@@ -20,6 +20,7 @@
   Un clic cadre la vue sur toutes les pièces retenues.
 - **Une recherche** (« dinosaure », « Newton », « 1889 »…) qui vole jusqu'au premier résultat.
 - **Une vue liste** accessible et sans 3D, avec une spirale à l'échelle et « l'histoire de l'Univers en une année ».
+- **En trois langues** : français, anglais et espagnol, au choix dans la barre (ou par l'adresse, `?lang=en`). Les extraits viennent du Wikipédia de la langue.
 - **Hors ligne** : les images et les textes déjà consultés sont gardés dans le navigateur (IndexedDB).
 
 | Une fiche | Un fond d'époque |

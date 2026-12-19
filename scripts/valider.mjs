@@ -98,6 +98,25 @@ if (D.images !== undefined) {
   }
 }
 
+// traductions (§ 8) : i18n/<langue>.json, à côté de evenements.json
+const articlesFr = new Set(Object.values(D.wikipedia ?? {}));
+for (const langue of ['en', 'es']) {
+  const f = join(racine, 'i18n', `${langue}.json`), ou = `i18n/${langue}.json`;
+  if (!existsSync(f)) { avert(`${ou} absent : la frise s'affichera en français dans cette langue`); continue; }
+  let L;
+  try { L = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { err(`${ou} : ${e instanceof Error ? e.message : e}`); continue; }
+  if (!Array.isArray(L.epoques) || L.epoques.length !== D.epoques.length) err(`${ou} : ${D.epoques.length} époques attendues`);
+  else L.epoques.forEach((ep, j) => { for (const k of ['n', 'p', 'x']) if (!estTexte(ep?.[k])) err(`${ou} : époque ${j + 1}, « ${k} » manquant`); });
+  const ev = L.evenements ?? {}, vus = new Map();
+  for (const t of titres.keys()) {
+    const v = ev[t];
+    if (!Array.isArray(v) || v.length !== 2 || !estTexte(v[0]) || !estTexte(v[1])) { err(`${ou} : traduction manquante ou incomplète pour « ${t} »`); continue; }
+    if (vus.has(v[0])) err(`${ou} : titre « ${v[0]} » donné à « ${vus.get(v[0])} » et à « ${t} »`); else vus.set(v[0], t);
+  }
+  for (const t of Object.keys(ev)) if (!titres.has(t)) err(`${ou} : « ${t} » ne correspond à aucun événement`);
+  for (const a of Object.keys(L.wikipedia ?? {})) if (!articlesFr.has(a)) avert(`${ou} : article « ${a} » absent de la table wikipedia`);
+}
+
 for (const m of avis) console.log(`! ${m}`);
 for (const m of erreurs) console.log(`✗ ${m}`);
 console.log(`${titres.size} événements : ${erreurs.length} erreur(s), ${avis.length} avertissement(s)`);

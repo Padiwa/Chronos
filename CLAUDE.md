@@ -1,6 +1,6 @@
 # Chronos : frise « Du Big Bang à nous »
 
-Frise chronologique en français, du Big Bang à 2026 : 538 événements et espèces fossiles. Une page HTML sans étape de build ; les données sont dans `evenements.json`.
+Frise chronologique en français (traduite en anglais et en espagnol), du Big Bang à 2026 : 538 événements et espèces fossiles. Une page HTML sans étape de build ; les données sont dans `evenements.json`.
 
 ## Fichiers
 
@@ -11,6 +11,7 @@ Frise chronologique en français, du Big Bang à 2026 : 538 événements et esp�
 - `docs/format-evenements.md` : **spécification du format de `evenements.json`** (époques, événements, formes de date reconnues, table `wikipedia`, procédure d'ajout). La tenir à jour à tout changement du format ou de `anneesAvant()`.
 - `evenements.schema.json` : JSON Schema du fichier (référencé par sa clé `$schema`, lu par l'éditeur). `scripts/valider.mjs` : validation complète (`node scripts/valider.mjs`, code 1 en cas d'erreur ; il importe `js/donnees.js`).
 - `three.min.js` : three.js **r128**, chargé localement (`<script src="three.min.js">`). Ne pas passer à une version modulaire sans adapter le code (il utilise le global `THREE`, `outputEncoding`, `sRGBEncoding`, `convertSRGBToLinear`).
+- `i18n/en.json`, `i18n/es.json` : traductions (époques, titres et textes des événements, articles de Wikipédia de la langue). `scripts/langues.py` remplit leurs tables `wikipedia` (liens entre langues).
 - `scripts/images.py` : images libres et crédits (voir « Fiche sur fumée et images »). `CREDITS.md` : auteurs et licences, généré par ce script.
 - `test_captures.py` : captures Playwright en formats ordinateur et téléphone (lance son propre serveur local).
 
@@ -38,6 +39,7 @@ Modules ES, sans build. Noms en français et descriptifs ; les propriétés des 
 
 - `main.js` : point d'entrée. Lit `evenements.json`, prépare les données, construit la liste, démarre la vue 3D (`demarrerVue3D`) et bascule entre les vues (`afficherVue`).
 - `outils.js` : `$` (élément par id), `borner`, `lisser`, `sansAccents`.
+- `langue.js` : langues (français, anglais, espagnol) : `langue` (adresse `?lang=`, `localStorage` `frise-langue`, navigateur), `T` (textes de l'interface), `traduirePage` (attributs `data-tr*` de `index.html`), `traduireDate`, `traduireDonnees` (applique `i18n/<langue>.json` ; `dateOrigine` garde la date française pour `anneesAvant`), `changerLangue` (sélecteur `#lg`, recharge la page). Spécification : § 7 de `docs/format-evenements.md`.
 - `donnees.js` : types `Evenement`, `Epoque`, `Donnees` ; `CATEGORIES` (`U` Univers et Terre, `V` Vivant, `H` Humanité, `T` Histoire, `S` Science, `C` Construction) ; `preparer` (espaces insécables) ; `anneesAvant` (date affichée → années avant 2026) ; `formatDuree`.
 - `liste.js` : `initListe` : sections d'époque, filtres cumulables (`filtres`), recherche, spirale. Appelle `surFiltre(q)` à chaque changement.
 - `illustrations.js` : `articles` (titre → article de Wikipédia), `illustration(titre)` (image et extraits, cache IndexedDB), `illustrationsPretes`.
@@ -60,7 +62,7 @@ Vérifier les types : `npx -p typescript@5 tsc -p jsconfig.json` (aucune erreur 
 
 ## Vue 3D : principes
 
-- **Dates** : `anneesAvant()` convertit la date affichée en années avant 2026 (`Md d'années`, `M d'années`, `ans`, `av. J.-C.`, `+ 3 minutes` après le Big Bang…). Toute nouvelle forme de date doit y être gérée, ainsi que dans `scripts/valider.mjs` et la spécification (§ 4.1).
+- **Dates** : `anneesAvant()` convertit la date affichée en années avant 2026 (`Md d'années`, `M d'années`, `ans`, `av. J.-C.`, `+ 3 minutes` après le Big Bang…). Toute nouvelle forme de date doit y être gérée, ainsi que dans `traduireDate` (`langue.js`), `scripts/valider.mjs` et la spécification (§ 4.1).
 - **Échelle du temps** : `deformer` / `restaurer` (déformation de Box-Cox autour de `Y_PIVOT = 500` ans). `MODES_ECHELLE` : atténuée (p = 0,25, défaut), logarithmique (p = 0), réelle (p = 1). Près d'aujourd'hui, 1 an = 1 unité. `o.yr` = années réelles, `o.ya` = coordonnée déformée. Choix mémorisé dans `localStorage` (`frise-echelle`).
 - **Un seul fil** : tous les événements sont reliés sur le même fil, horizontal, sur téléphone aussi. Pour choisir ce qui s'affiche : filtres **cumulables** d'une seule barre (`#fl`, dans la pilule) : « Tout », les catégories (`filtres`, un `Set`), un filet (`.sep`), puis les thèmes (`themes` : M Médecine, A Espace, R Aéronautique, O Automobile, I Informatique, F Mode, `THEMES` dans `donnees.js` ; 6ᵉ élément de l'événement, `data-t` sur la ligne de liste). Tout s'additionne : un événement passe s'il est dans une catégorie cochée OU porte un thème coché ; « Tout » efface tout. Sur ordinateur la barre passe à la ligne, sur téléphone elle défile (fondu à droite, molette convertie en défilement horizontal). Communs à la liste et à la 3D (`surFiltre` → `o.ok`, puis `construire`). Un clic sur une catégorie ou un thème fait voler la vue jusqu'au cadrage qui montre toutes les pièces retenues (`cadrerFiltre`, même calcul que `allerEpoque`) ; la recherche, elle, vole vers la première trouvée.
 - **Piles** : stables. `construire()` donne à chaque pièce un seuil `o.rv` (= `ECART` / distance à la plus proche pièce plus prioritaire, majeurs d'abord) ; `empiler(s)` rend visibles les pièces telles que `s >= o.rv` (plus la pièce sélectionnée, toujours visible) et rattache les autres à la plus proche visible (`o.rep`, `o.cnt`). Zoomer ne fait qu'ajouter des pièces, dézoomer les retire dans l'ordre inverse.

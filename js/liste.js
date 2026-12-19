@@ -2,6 +2,7 @@
 // Vue liste : sections d'époque, filtres cumulables, recherche, spirale du temps.
 import {$,sansAccents} from './outils.js';
 import {CATEGORIES,THEMES} from './donnees.js';
+import {T} from './langue.js';
 
 /**
  * Construit la vue liste et branche les filtres. `surFiltre(q, cadrer)` est appelé après chaque changement (q : recherche normalisée ; cadrer : vrai quand un filtre a été cliqué).
@@ -17,7 +18,7 @@ const filtres=new Set(),themes=new Set();
 const lignesListe=[.../** @type {NodeListOf<HTMLElement>} */(document.querySelectorAll('.ev li'))].map(l=>[l,sansAccents(l.textContent)]);
 // une seule barre : « Tout », les catégories, puis les thèmes (séparés d'un filet) ; tout s'additionne
 const bouton=([k,v])=>`<button data-k="${k}" aria-pressed="${!k}">${v}</button>`;
-$('fl').innerHTML=Object.entries({'':'Tout',...CATEGORIES,C:'Constructions'}).map(bouton).join('')+'<span class="sep" aria-hidden="true"></span>'+Object.entries(THEMES).map(bouton).join('');
+$('fl').innerHTML=Object.entries({'':T.tout,...CATEGORIES,...T.categoriesFiltre}).map(bouton).join('')+'<span class="sep" aria-hidden="true"></span>'+Object.entries(THEMES).map(bouton).join('');
 /** @param {boolean} [cadrer] */
 const appliquerFiltres=(cadrer=false)=>{const q=sansAccents($('q').value.trim());let n=0;for(const[l,t]of lignesListe){const lt=l.dataset.t||'',ok=(!filtres.size&&!themes.size||filtres.has(l.classList[0])||[...themes].some(k=>lt.includes(k)))&&t.includes(q);l.hidden=!ok;n+=+ok}
 for(const s of /** @type {NodeListOf<HTMLElement>} */(document.querySelectorAll('.era')))s.hidden=!s.querySelector('li:not([hidden])');$('no').hidden=n>0;
@@ -36,5 +37,5 @@ const spirale=[];let longueurSpirale=0;for(let i=0;i<=3000;i++){const a=i/3000*M
 const pointSpirale=g=>spirale.findIndex(p=>p[2]>=longueurSpirale*(1-g/13.8)-1e-6);
 const arcSpirale=(a,b,c)=>`<polyline fill="none" stroke="${c}" stroke-width="26" points="${spirale.slice(pointSpirale(a),pointSpirale(b)+1).map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
 const repereSpirale=(g,t,dx,dy,an='middle')=>{const p=spirale[pointSpirale(g)];return`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff6ea"/><text x="${p[0]+dx}" y="${p[1]+dy}" text-anchor="${an}">${t}</text>`};
-$('sp').innerHTML=arcSpirale(13.8,4.54,'#5a4a94')+arcSpirale(4.54,.539,'#d8452a')+arcSpirale(.539,.252,'#19a0ad')+arcSpirale(.252,.066,'#4cb364')+arcSpirale(.066,0,'#f0a92e')+repereSpirale(13.8,'Big Bang',4,-12)+repereSpirale(9,'9 Md d\'années',0,-12)+repereSpirale(4.54,'Terre',0,-12)+repereSpirale(2.4,'Oxygène',0,-12)+repereSpirale(.539,'Animaux',-12,-8,'end')+repereSpirale(0,'Nous',12,5,'start');
+$('sp').innerHTML=arcSpirale(13.8,4.54,'#5a4a94')+arcSpirale(4.54,.539,'#d8452a')+arcSpirale(.539,.252,'#19a0ad')+arcSpirale(.252,.066,'#4cb364')+arcSpirale(.066,0,'#f0a92e')+repereSpirale(13.8,T.spirale.bigbang,4,-12)+repereSpirale(9,T.spirale.neuf,0,-12)+repereSpirale(4.54,T.spirale.terre,0,-12)+repereSpirale(2.4,T.spirale.oxygene,0,-12)+repereSpirale(.539,T.spirale.animaux,-12,-8,'end')+repereSpirale(0,T.spirale.nous,12,5,'start');
 return lignesListe};

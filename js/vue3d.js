@@ -3,6 +3,7 @@
 // Le décor, les lumières, les nœuds, les étiquettes, l'aperçu et la fiche vivent dans leurs modules.
 import {$,borner,lisser} from './outils.js';
 import {AGE_UNIVERS,anneesAvant,formatDuree} from './donnees.js';
+import {T as textes,dateOrigine} from './langue.js';
 import {illustration} from './illustrations.js';
 import {fumee,relancerFumee} from './fumee.js';
 import {COULEURS_EPOQUES,lineaire} from './couleurs.js';
@@ -52,13 +53,13 @@ rendu.outputEncoding=T.sRGBEncoding;rendu.setClearColor(0);
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;fumee.calme=calme;
 const ECART=.62,ECHELLE_MAX=5,RECUL_MAX=Math.log(2);let distProche=13,distLoin=34;
 /** @type {Piece[]} */
-const pieces=[];epoques.forEach((r,j)=>r.e.forEach(e=>pieces.push({j,e,yr:0,rv:0,ya:anneesAvant(e[0]),mj:e[4]?1.22:1,a:0,v:0,cnt:0,vis:false,ok:true,wx:1e9,rep:-1,p:new T.Vector3()})));
+const pieces=[];epoques.forEach((r,j)=>r.e.forEach(e=>pieces.push({j,e,yr:0,rv:0,ya:anneesAvant(dateOrigine.get(e)??e[0]),mj:e[4]?1.22:1,a:0,v:0,cnt:0,vis:false,ok:true,wx:1e9,rep:-1,p:new T.Vector3()})));
 const nbPieces=pieces.length;$('nb').textContent=nbPieces;
 const ordre=pieces.map((_,i)=>i).sort((a,b)=>pieces[b].ya-pieces[a].ya||a-b),rang=[];
 {let last=null;for(const i of ordre){const o=pieces[i];const g=o.ya>12e3&&o.ya<13e9?Math.max(.4,o.ya*.003):.4;if(last!=null&&o.ya>last-g)o.ya=last-g;last=o.ya}}
 // échelle du temps (echelle.js) : mode mémorisé
 let modeEchelle=0;try{modeEchelle=+localStorage.getItem('frise-echelle')||0}catch(_){}modeEchelle=modeEchelle%3;
-let puissance=MODES_ECHELLE[modeEchelle][0],tBigBang=AGE_UNIVERS,tEpoques=[];pieces.forEach(o=>o.yr=o.ya);
+let puissance=MODES_ECHELLE[modeEchelle],tBigBang=AGE_UNIVERS,tEpoques=[];pieces.forEach(o=>o.yr=o.ya);
 const deformer=y=>deformerP(y,puissance),restaurer=u=>restaurerP(u,puissance);
 const deformerTout=()=>{pieces.forEach(o=>o.ya=deformer(o.yr));let last=null;for(const i of ordre){const o=pieces[i];if(last!=null&&o.ya>last-.4)o.ya=last-.4;last=o.ya}
 tBigBang=deformer(AGE_UNIVERS);tEpoques=epoques.map((_,j)=>pieces.find(o=>o.j===j).ya)};deformerTout();
@@ -167,19 +168,19 @@ addEventListener('keydown',e=>{if(!document.body.classList.contains('d3')||/INPU
 const fiche=creerFiche({pieces,ordre,rang,etat:()=>({choix,telephone,tactile,grosPlan:grosPlanCible}),choisir,voisine,interrompre});
 setTimeout(interrompre,12000);
 $('pv').onclick=()=>voisine(-1,grosPlanCible);$('nx').onclick=()=>voisine(1,grosPlanCible);$('zi').onclick=()=>zoomer(.25);$('zo').onclick=()=>zoomer(4);$('al').onclick=toutVoir;
-$('hn').textContent=tactile?'Glissez le long du fil pour parcourir le temps, d\'un coup sec pour passer à la pièce suivante. Pincez pour zoomer. Tirez la fiche vers le haut pour la lire.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, ← → ou ‹ › passent à la pièce voisine, Maj + ← → suivent l\'ordre chronologique, Page préc. / suiv. sautent d\'une époque à l\'autre.';
+$('hn').textContent=tactile?textes.aideTactile:textes.aideSouris;
 // filtre cliqué (catégorie ou thème) : vol jusqu'au cadrage qui montre toutes les pièces retenues ; recherche : vol vers la première trouvée
 /** @param {string} q @param {boolean} [cadrer] */
 const surFiltre=(q,cadrer)=>{pieces.forEach((o,i)=>o.ok=!lignesListe[i][0].hidden);construire();aEmpiler=true;if(choix>=0&&!pieces[choix].ok)choisir(-1);if(q){const i=ordre.find(i=>pieces[i].ok);if(i!=null){grosPlanCible=0;volerVers(i)}}else if(cadrer&&enCours)cadrerFiltre()};
 const cadrerFiltre=()=>{const r=pieces.filter(o=>o.ok);if(!r.length)return;let A=-Infinity,Z=Infinity;for(const o of r){A=Math.max(A,o.ya);Z=Math.min(Z,o.ya)}
 if(r.length===1)return volerVers(pieces.indexOf(r[0]));interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);
 cheminOptimal((A+Z)/2,borner(Math.log(1.5*distProche*tanDemiFov*camera.aspect/((A-Z)*1.25)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
-$('eras').innerHTML=epoques.map((r,j)=>`<button style="--k:${COULEURS_EPOQUES[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
+$('eras').innerHTML=epoques.map((r,j)=>`<button style="--k:${COULEURS_EPOQUES[j]}">${r.nc||r.n.replace(' et Antiquité','')}</button>`).join('');
 const etiquettesEpoques=[...$('eras').children].map((b,j)=>{const o={b,j,A:tEpoques[j],Z:j<9?tEpoques[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>allerEpoque(j);return o});
 // aller à une époque : vol vers son milieu, à l'échelle qui la montre en entier
 const allerEpoque=j=>{if(j<0||j>9)return;const o=etiquettesEpoques[j];interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);cheminOptimal((o.A+o.Z)/2,borner(Math.log(1.5*distProche*tanDemiFov*camera.aspect/(o.A-o.Z)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
-const majBoutonEchelle=()=>$('sc').textContent='Échelle : '+MODES_ECHELLE[modeEchelle][1];majBoutonEchelle();
-$('sc').onclick=()=>{interrompre();const k=choix;modeEchelle=(modeEchelle+1)%3;puissance=MODES_ECHELLE[modeEchelle][0];try{localStorage.setItem('frise-echelle',''+modeEchelle)}catch(_){}const keep=restaurer(borner(tCentre,0,tBigBang));deformerTout();etiquettesEpoques.forEach(o=>{o.A=tEpoques[o.j];o.Z=o.j<9?tEpoques[o.j+1]:-1});construire();aEmpiler=true;rail.on=false;elan=0;ancre=null;redimensionner();
+const majBoutonEchelle=()=>$('sc').textContent=textes.echelle+textes.modes[modeEchelle];majBoutonEchelle();
+$('sc').onclick=()=>{interrompre();const k=choix;modeEchelle=(modeEchelle+1)%3;puissance=MODES_ECHELLE[modeEchelle];try{localStorage.setItem('frise-echelle',''+modeEchelle)}catch(_){}const keep=restaurer(borner(tCentre,0,tBigBang));deformerTout();etiquettesEpoques.forEach(o=>{o.A=tEpoques[o.j];o.Z=o.j<9?tEpoques[o.j+1]:-1});construire();aEmpiler=true;rail.on=false;elan=0;ancre=null;redimensionner();
 if(k>=0){grosPlanCible=0;volerVers(k);tCentre=tCible;zLog=zLogCible}else{const wasFar=recul>.9;zLogCible=zLog=wasFar?Math.log(echelleMin):borner(zLog,Math.log(echelleMin),Math.log(ECHELLE_MAX));tCentre=tCible=wasFar?tBigBang/2:bornerTemps(deformer(keep),Math.exp(zLog))}majBoutonEchelle()};
 construire();const repereRail=()=>$('rl').lastChild;
 const etiquettes=creerEtiquettes(pieces);
@@ -235,7 +236,7 @@ const xs=[abscisseSous(0,hauteur/2),abscisseSous(largeur,hauteur/2),abscisseSous
 if(xs.length>1&&xR>xL)largeurVue=xR-xL;
 // barre des époques : cadre de la portion de temps visible à l'écran (vue d'ensemble + détail)
 {const u=$('rl').children[epoques.length],m=R.pieces.length-1;if(m>0&&xs.length>1){const a=situer(tCentre-xL/s)/m,b=situer(tCentre-xR/s)/m,l=Math.min(a,b),w=Math.abs(b-a);u.style.visibility=w<.97?'visible':'hidden';u.style.left=(l*100).toFixed(2)+'%';u.style.width=(w*100).toFixed(2)+'%'}}
-if(xs.length>1){const t='À l\'écran : environ '+formatDuree(Math.min(AGE_UNIVERS,Math.abs(restaurer(borner(tCentre-xL/s,0,tBigBang))-restaurer(borner(tCentre-xR/s,0,tBigBang)))));if(t!==texteEtendue)$('sw').textContent=texteEtendue=t}
+if(xs.length>1){const t=textes.aLEcran+formatDuree(Math.min(AGE_UNIVERS,Math.abs(restaurer(borner(tCentre-xL/s,0,tBigBang))-restaurer(borner(tCentre-xR/s,0,tBigBang)))));if(t!==texteEtendue)$('sw').textContent=texteEtendue=t}
 // pastilles des piles, noms d'époque, titres (etiquettes.js)
 zonesCliquables=etiquettes.placer({choix,zoneFiche,epoques:etiquettesEpoques,versEcran,vHaut,largeur,hauteur,hauteurDock,roulis,recul,distCam,clS,sc,tCentre,s,xL,xR});
 // hauteur du dock (téléphone)
