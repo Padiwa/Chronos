@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "evenements.schema.json",
-  "title": "Données de la frise « Du Big Bang à nous »",
+  "title": "Données de Chronos, la frise « Du Big Bang à nous »",
   "description": "Spécification complète : docs/format-evenements.md. Les règles que le schéma ne peut pas exprimer (dates lisibles, titres uniques, ordre) sont vérifiées par scripts/valider.mjs.",
   "type": "object",
   "required": ["epoques", "wikipedia"],

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Du Big Bang à nous</title>
+<title>Chronos : du Big Bang à nous</title>
 <meta name="claude:search" content="Frise chronologique 3D en français, du Big Bang à 2026, à l\'échelle réelle du temps. Sur fond noir, plus de 300 événements et espèces fossiles sont des pièces enfilées sur un fil ; les pièces trop proches s\'empilent et se séparent quand on zoome, des milliards d\'années jusqu\'à l\'année. À l\'échelle humaine, le fil se divise en trois : histoire, sciences, constructions. Filtres, recherche et vue en liste.">
 <meta name="description" content="Frise chronologique en 3D, du Big Bang à 2026 : 382 événements et espèces fossiles enfilés sur le fil du temps.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500&family=Figtree:wght@400;500;600&display=swap">
@@ -175,7 +175,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 }
 </style>
 <div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
-<p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. Les filtres, en haut, choisissent ce qui s'affiche sur le fil.</p></div>
+<p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Chronos</h1><p>Du Big Bang à nous : <span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. Les filtres, en haut, choisissent ce qui s'affiche sur le fil.</p></div>
 <div id="eras"></div><div id="bd"></div><div id="tl" aria-hidden="true"></div><p id="hi"><span id="hn"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden><canvas class="sm" aria-hidden="true"></canvas><div class="cx"></div></div>
 <button id="sc" type="button"></button><div id="dk"><div id="rl" aria-hidden="true"></div><div id="ct"><button id="pv" type="button" aria-label="Pièce précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button id="nx" type="button" aria-label="Pièce suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><span id="sw"></span><button id="zo" type="button" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="al" type="button">Tout voir</button><button id="zi" type="button" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div></div>
 <button id="tg" type="button">Liste</button>
@@ -188,8 +188,8 @@ h1{font-size:clamp(36px,6vw,52px)}.hero p{margin-top:14px;max-width:44ch;font-si
 @media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:var(--space-xs);padding-block:22px var(--space-sm)}#sp{max-width:370px}}
 </style>
 <p id="nd" class="in" hidden>La liste des événements (<code>evenements.json</code>) n'a pas pu être chargée. Ouvrez la page depuis un serveur : dans le dossier, lancez <code>python -m http.server</code>, puis allez sur <code>http://localhost:8000</code>.</p>
-<header class="in hero"><div><h1>Du Big Bang à nous</h1>
-<p>13,8 milliards d'années en une frise : la naissance de l'Univers, l'apparition des espèces jusqu'à l'homme, puis nos grandes découvertes et nos monuments.</p>
+<header class="in hero"><div><h1>Chronos</h1>
+<p>Du Big Bang à nous, 13,8 milliards d'années en une frise : la naissance de l'Univers, l'apparition des espèces jusqu'à l'homme, puis nos grandes découvertes et nos monuments.</p>
 <p>La spirale est à l'échelle. L'histoire d'<i>Homo sapiens</i> n'en occupe que 0,002 % : trop peu pour être dessinée.</p></div>
 <svg id="sp" viewBox="0 0 420 400" role="img" aria-label="Spirale du temps à l'échelle, du Big Bang au centre à aujourd'hui à l'extérieur"></svg></header>
 <style>

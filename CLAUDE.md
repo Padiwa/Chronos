@@ -1,4 +1,4 @@
-# Frise « Du Big Bang à nous »
+# Chronos : frise « Du Big Bang à nous »
 
 Frise chronologique en français, du Big Bang à 2026 : 538 événements et espèces fossiles. Une page HTML sans étape de build ; les données sont dans `evenements.json`.
 
