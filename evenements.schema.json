@@ -54,7 +54,7 @@
         { "$ref": "#/$defs/texte", "description": "Titre, unique dans le fichier" },
         { "$ref": "#/$defs/texte", "description": "Texte, une ou deux phrases" },
         { "enum": [0, 1, true, false], "description": "Événement majeur (1) ou non (0, à écrire si des thèmes suivent)" },
-        { "type": "string", "pattern": "^(?!.*(.).*\\1)[EMA]+$", "description": "Thèmes : E Espèces, M Médecine, A Espace (par ex. \"EM\")" }
+        { "type": "string", "pattern": "^(?!.*(.).*\\1)[EMAR]+$", "description": "Thèmes : E Espèces, M Médecine, A Espace, R Aéronautique (par ex. \"AR\")" }
       ]
     }
   }

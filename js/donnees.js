@@ -11,14 +11,18 @@
  */
 /**
  * Contenu de evenements.json.
- * @typedef {{epoques:Epoque[], especes:string[], wikipedia:Record<string,string>}} Donnees
+ * @typedef {{epoques:Epoque[], especes:string[], wikipedia:Record<string,string>, images?:Record<string,Image>}} Donnees
+ */
+/**
+ * Image libre d'un événement (produite par scripts/images.py).
+ * @typedef {{fichier:string, auteur:string, licence:string, source:string, url_licence?:string}} Image
  */
 
 /** Catégories : U Univers et Terre, V Vivant, H Humanité, T Histoire, S Science, C Construction. @type {Record<string,string>} */
 export const CATEGORIES={U:'Univers et Terre',V:'Vivant',H:'Humanité',T:'Histoire',S:'Science',C:'Construction'};
 
-/** Thèmes, transversaux aux catégories : E Espèces (apparition des groupes du vivant), M Médecine, A Espace. @type {Record<string,string>} */
-export const THEMES={E:'Espèces',M:'Médecine',A:'Espace'};
+/** Thèmes, transversaux aux catégories : E Espèces (apparition des groupes du vivant), M Médecine, A Espace (astronomie, conquête spatiale), R Aéronautique. @type {Record<string,string>} */
+export const THEMES={E:'Espèces',M:'Médecine',A:'Espace',R:'Aéronautique'};
 
 export const AGE_UNIVERS=13.8e9,AUJOURDHUI=2026;
 
