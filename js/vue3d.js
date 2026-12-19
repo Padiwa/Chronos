@@ -86,11 +86,19 @@ ciel.renderOrder=-10;ciel.frustumCulled=false;scene.add(ciel);
 const NB_ETOILES=matchMedia('(pointer:coarse)').matches?1200:2600,posEtoiles=new Float32Array(NB_ETOILES*3),eclatEtoiles=new Float32Array(NB_ETOILES);
 for(let i=0;i<NB_ETOILES;i++){posEtoiles[i*3]=Math.random()*2-1;posEtoiles[i*3+1]=Math.random()*2-1;posEtoiles[i*3+2]=-30-750*Math.pow(Math.random(),.6);eclatEtoiles[i]=.3+Math.random()*Math.random()*1.7}
 const geoEtoiles=new T.BufferGeometry();geoEtoiles.setAttribute('position',new T.BufferAttribute(posEtoiles,3));geoEtoiles.setAttribute('k',new T.BufferAttribute(eclatEtoiles,1));
-const uniformsEtoiles={uSh:{value:0},uO:{value:1},uPR:{value:1},uT:{value:0}};
+const uniformsEtoiles={uSh:{value:0},uO:{value:1},uPR:{value:1},uT:{value:0},uP:{value:0}};
 const etoiles=new T.Points(geoEtoiles,new T.ShaderMaterial({uniforms:uniformsEtoiles,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
 vertexShader:ETOILES_VERTEX,
 fragmentShader:ETOILES_FRAGMENT}));
 etoiles.frustumCulled=false;etoiles.renderOrder=-9;scene.add(etoiles);
+// étoiles proches du fil : de 2 à 28 unités derrière lui, resserrées autour (y au carré), défilent avec lui
+const NB_PROCHES=matchMedia('(pointer:coarse)').matches?700:1600,posProches=new Float32Array(NB_PROCHES*3),eclatProches=new Float32Array(NB_PROCHES);
+for(let i=0;i<NB_PROCHES;i++){const r=Math.random()*2-1;posProches[i*3]=Math.random()*2-1;posProches[i*3+1]=r*Math.abs(r)*.32;posProches[i*3+2]=-2-26*Math.random();eclatProches[i]=.4+Math.pow(Math.random(),3)*1.3}
+const geoProches=new T.BufferGeometry();geoProches.setAttribute('position',new T.BufferAttribute(posProches,3));geoProches.setAttribute('k',new T.BufferAttribute(eclatProches,1));
+const etoilesProches=new T.Points(geoProches,new T.ShaderMaterial({uniforms:{...uniformsEtoiles,uP:{value:1}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+vertexShader:ETOILES_VERTEX,
+fragmentShader:ETOILES_FRAGMENT}));
+etoilesProches.frustumCulled=false;etoilesProches.renderOrder=-8;scene.add(etoilesProches);
 // halos : nœud sélectionné et événements majeurs
 const texHalo=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.32)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
 const lueur=(c,o)=>{const m=new T.Sprite(new T.SpriteMaterial({map:texHalo,color:lineaire(c),transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));m.visible=false;scene.add(m);return m};
