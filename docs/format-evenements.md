@@ -166,16 +166,36 @@ Une ligne par événement illustré. **Générée par `python3 scripts/images.py
 - Le script lit la licence image par image (`imageinfo`, `extmetadata` : `LicenseShortName`, `Artist`, `NonFree`), jamais d'après le site d'origine, et liste ce qu'il refuse. `--verifier` fait le tri sans rien écrire.
 - Pour changer une image : changer l'article dans `wikipedia` (ou, sur Commons, l'image principale de l'article), supprimer l'ancien fichier, relancer le script.
 
-## 7. Ajouter un événement : procédure
+## 7. Traductions : `i18n/<langue>.json`
+
+La frise s'affiche en français, en anglais (`en`) et en espagnol (`es`). `evenements.json` reste la source, en français ; chaque autre langue a un fichier `i18n/<langue>.json`, lu au démarrage avec lui (un fichier absent ou illisible : la frise reste en français). La langue vient de l'adresse (`?lang=en`), sinon du choix mémorisé (`localStorage`, `frise-langue`), sinon du navigateur, sinon l'anglais ; le sélecteur de la barre recharge la page dans la langue choisie.
+
+```json
+{
+ "epoques": [{"n": "The cosmos", "p": "From 13.8 to 4.54 billion years ago", "x": "…"}, …],
+ "evenements": {"Grande Muraille": ["Great Wall of China", "…"], …},
+ "wikipedia": {"Grande Muraille de Chine": "Great Wall of China", …}
+}
+```
+
+- `epoques` : les 10 époques dans l'ordre, `n`, `p`, `x` traduits ; `nc` facultatif, nom court pour la barre des époques.
+- `evenements` : titre français (exact) → `[titre, texte]` traduits. Tous les événements doivent y être ; les titres traduits sont uniques.
+- `wikipedia` : article français → article de la même langue, produit par `python3 scripts/langues.py` (liens entre langues de Wikipédia). Sans article, la fiche montre l'image sans extrait.
+- Les **dates ne se traduisent pas à la main** : `traduireDate` (`js/langue.js`) convertit chaque forme du § 4.1 (« ≈ 66 M d'années » → « ≈ 66 million years ago », « hace ≈ 66 millones de años »). Une nouvelle forme de date doit y être ajoutée aussi. Les années restent calculées sur la date française (`dateOrigine`).
+- Les images sont communes à toutes les langues ; le cache IndexedDB range les extraits sous une clé préfixée de la langue (`en:Fungi`).
+- Textes de l'interface : `TEXTES` dans `js/langue.js` ; textes fixes de `index.html` marqués `data-tr` (contenu), `data-tr-aria`, `data-tr-ph`, `data-tr-title`.
+
+## 8. Ajouter un événement : procédure
 
 1. Choisir l'époque qui contient la date, insérer la ligne à sa place chronologique.
 2. Écrire la date dans une forme du § 4.1, choisir la catégorie, un titre unique, un texte d'une ou deux phrases rédigé soi-même.
 3. Ajouter `"Titre": "Article"` dans `wikipedia`, après avoir vérifié l'article sur fr.wikipedia.org.
 4. `python3 scripts/images.py` : télécharge son image si elle est libre et met à jour `images` et `CREDITS.md`.
-5. `node scripts/valider.mjs` : aucune erreur.
-6. Servir le dossier et regarder l'événement dans les deux vues.
+5. Ajouter sa traduction dans `i18n/en.json` et `i18n/es.json` (`evenements`), puis `python3 scripts/langues.py` pour les articles.
+6. `node scripts/valider.mjs` : aucune erreur (il vérifie aussi les traductions).
+7. Servir le dossier et regarder l'événement dans les deux vues.
 
-## 8. Évolutions prévues (non lues par le site)
+## 9. Évolutions prévues (non lues par le site)
 
 - **Incertitude** : un 7ᵉ élément facultatif (objet `{debat: true}`…) plutôt qu'un changement de forme des événements.
 
