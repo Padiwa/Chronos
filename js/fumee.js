@@ -39,5 +39,8 @@ masqueFumee.x.putImageData(masqueFumee.d,0,0);masqueImage.x.putImageData(masqueI
 const x=c.getContext('2d'),a=calqueImage.getContext('2d'),q=calqueFumee.getContext('2d');for(const g of[a,q,x]){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,cw,ch);g.imageSmoothingEnabled=true}
 const gr=q.createLinearGradient(0,0,0,ch);gr.addColorStop(0,fumee.col[0]);gr.addColorStop(1,fumee.col[1]);q.fillStyle=gr;q.fillRect(0,0,cw,ch);q.globalCompositeOperation='destination-in';q.drawImage(masqueFumee.c,0,0,cw,ch);
 x.globalAlpha=1;x.drawImage(calqueFumee,0,0);
-if(im){const b=fumee.v.bm,iw0=(im[2]-im[0])*r,ih0=(im[3]-im[1])*r,s=Math.max(iw0/b.width,ih0/b.height),iw=b.width*s,ih=b.height*s;a.drawImage(b,im[0]*r+(iw0-iw)/2,im[1]*r-up*r+(ih0-ih)/2,iw,ih);a.globalCompositeOperation='destination-in';a.drawImage(masqueImage.c,0,0,cw,ch);x.globalAlpha=.8;x.drawImage(calqueImage,0,0)}
+// image : couvre son cadre sur ordinateur ; sur téléphone (bande basse), dézoomée pour en montrer l'essentiel, sur un fond de la même image floutée
+if(im){const b=fumee.v.bm,iw0=(im[2]-im[0])*r,ih0=(im[3]-im[1])*r,x0=im[0]*r,y0=im[1]*r-up*r,sv=Math.max(iw0/b.width,ih0/b.height),s=fumee.tel?Math.max(Math.min(iw0/b.width,ih0/b.height),sv*.6):sv,iw=b.width*s,ih=b.height*s;
+if(fumee.tel&&fumee.v.bl)a.drawImage(fumee.v.bl,x0+(iw0-b.width*sv)/2,y0+(ih0-b.height*sv)/2,b.width*sv,b.height*sv);
+a.drawImage(b,x0+(iw0-iw)/2,y0+(ih0-ih)/2,iw,ih);a.globalCompositeOperation='destination-in';a.drawImage(masqueImage.c,0,0,cw,ch);x.globalAlpha=.8;x.drawImage(calqueImage,0,0)}
 x.globalAlpha=1;relancerFumee()};
