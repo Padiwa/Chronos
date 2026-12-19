@@ -146,10 +146,12 @@ else if(performance.now()-dernierMvt>60){rail.v=0;elan=0}};
 canevas.addEventListener('pointerup',relacher);canevas.addEventListener('pointercancel',relacher);
 // molette : avancer dans le temps (vers le bas = vers aujourd'hui) : un cran de souris = une pièce, pavé tactile = défilement continu
 // Ctrl + molette, pincement du pavé tactile, ou molette en vue d'ensemble (rien à faire défiler) : zoom
+// rappel « Ctrl + molette » : quand la molette seule passe d'une pièce à l'autre, quelques secondes, pas plus d'une fois toutes les 15 s, plus du tout une fois le zoom à la molette utilisé
+let rappelZoomVu=0,rappelZoomFin=0,zoomMoletteConnu=false;const rappelZoom=()=>{const t=performance.now();if(zoomMoletteConnu||tactile||t-rappelZoomVu<15000)return;rappelZoomVu=t;const h=$('hz');h.classList.add('on');clearTimeout(rappelZoomFin);rappelZoomFin=setTimeout(()=>h.classList.remove('on'),2600)};
 let cumulMolette=0,derniereMolette=0;canevas.addEventListener('wheel',e=>{e.preventDefault();const u=e.deltaMode===1?18:e.deltaMode===2?300:1;
-if(e.ctrlKey||e.metaKey||recul>.9&&!grosPlanCible){apresMolette=true;const y=e.deltaY*u;zoomer(Math.exp(borner(y,-240,240)*(e.ctrlKey&&Math.abs(y)<40?.012:.0035)),e.clientX,e.clientY);return}
+if(e.ctrlKey||e.metaKey||recul>.9&&!grosPlanCible){apresMolette=true;if(e.ctrlKey||e.metaKey){zoomMoletteConnu=true;$('hz').classList.remove('on')}const y=e.deltaY*u;zoomer(Math.exp(borner(y,-240,240)*(e.ctrlKey&&Math.abs(y)<40?.012:.0035)),e.clientX,e.clientY);return}
 interrompre();const d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*u;
-apercu(-1);if(e.deltaMode||Math.abs(d)>=40){voisine(Math.sign(d),grosPlanCible);return}
+apercu(-1);rappelZoom();if(e.deltaMode||Math.abs(d)>=40){voisine(Math.sign(d),grosPlanCible);return}
 if(grosPlanCible){const t=performance.now();if(t-derniereMolette>400)cumulMolette=0;derniereMolette=t;cumulMolette+=d;if(Math.abs(cumulMolette)>=60){voisine(Math.sign(cumulMolette),1);cumulMolette=0}return}
 rail.on=false;ancre=null;aimanter=1;tCible=bornerTemps(tCible-d*distCam*.0025/Math.exp(zLog),Math.exp(zLog))},{passive:false});
 {const el=$('rl'),go=e=>{const q=el.getBoundingClientRect();if(!R.pieces.length)return;interrompre();grosPlanCible=0;decalZoom=0;rail.on=true;rail.t=null;rail.v=0;rail.hold=performance.now()+250;rail.p=borner((e.clientX-q.left)/q.width,0,1)*(R.pieces.length-1);appliquerRail()};
