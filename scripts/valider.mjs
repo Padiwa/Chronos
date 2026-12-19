@@ -75,7 +75,7 @@ else {
 if (wiki && typeof wiki === 'object') {
   for (const [k, v] of Object.entries(wiki)) {
     if (!titres.has(k)) err(`wikipedia : « ${k} » ne correspond à aucun événement`);
-    if (typeof v !== 'string' || !v.trim() || /[_/]/.test(v)) err(`wikipedia : « ${k} » → titre d'article attendu, avec des espaces, sans URL`);
+    if (typeof v !== 'string' || !v.trim() || /_|:\/\//.test(v)) err(`wikipedia : « ${k} » → titre d'article attendu, avec des espaces, sans URL`);
   }
   for (const t of titres.keys()) if (!(t in wiki)) avert(`wikipedia : pas d'article pour « ${t} » (fiche sans image)`);
 }
