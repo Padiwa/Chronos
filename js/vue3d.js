@@ -91,9 +91,9 @@ const etoiles=new T.Points(geoEtoiles,new T.ShaderMaterial({uniforms:uniformsEto
 vertexShader:ETOILES_VERTEX,
 fragmentShader:ETOILES_FRAGMENT}));
 etoiles.frustumCulled=false;etoiles.renderOrder=-9;scene.add(etoiles);
-// ambiance de l'ère en cours (braises, eau, pollen, lucioles, sable, vitraux, constellations, fumée, réseau), en fondu ; la vue d'ensemble garde la galaxie seule
+// décor et ambiance de l'ère en cours, en fondu : un paysage plein écran remplace la galaxie (sauf pour le cosmos et en vue d'ensemble), et des particules animées s'y ajoutent (sortie prémultipliée : décor couvrant + ajout lumineux)
 const poidsAmbiance=new Array(10).fill(0),uniformsAmbiance={uT:uniformsEtoiles.uT,uSh:uniformsEtoiles.uSh,uO:{value:matchMedia('(pointer:coarse)').matches?.8:1},uR:{value:new T.Vector2(1,1)},uW:{value:poidsAmbiance}};
-const ambiance=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:uniformsAmbiance,transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,
+const ambiance=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:uniformsAmbiance,transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
 vertexShader:AMBIANCE_VERTEX,
 fragmentShader:AMBIANCE_FRAGMENT}));
 ambiance.frustumCulled=false;ambiance.renderOrder=-9.5;scene.add(ambiance);
@@ -364,7 +364,7 @@ used.push(qq);el.style.transform=`translate(${bx|0}px,${by|0}px)`;el.style.visib
 // titre d'époque façon cinéma en entrant dans une époque
 if(recul<.8&&ej!==epoqueTitree){epoqueTitree=ej;const t=$('et');t.style.color=COULEURS_EPOQUES[ej];t.firstChild.textContent=epoques[ej].n;t.lastChild.textContent=epoques[ej].p;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}if(recul>.95)epoqueTitree=-1;
 // ciel : fondu vers la palette de l'époque (le cosmos en vue d'ensemble)
-const P=PALETTES[recul>.85?0:ej],kk=calme?1:1-Math.exp(-dt*1.6);{const a=recul>.85?0:ej;for(let k=0;k<10;k++)poidsAmbiance[k]+=((k===a?1:0)-poidsAmbiance[k])*kk;rendu.getDrawingBufferSize(uniformsAmbiance.uR.value)}teinteCiel.t.lerp(P.t,kk);teinteCiel.h.lerp(P.h,kk);teinteCiel.b.lerp(P.b,kk);teinteCiel.n.lerp(P.n,kk);uniformsCiel.uK.value+=(P.k-uniformsCiel.uK.value)*kk;uniformsEtoiles.uO.value+=(P.st-uniformsEtoiles.uO.value)*kk;
+const P=PALETTES[recul>.85?0:ej],kk=calme?1:1-Math.exp(-dt*1.6);{const a=recul>.85?0:ej;const kd=calme?1:1-Math.exp(-dt*3);for(let k=0;k<10;k++)poidsAmbiance[k]+=((k===a?1:0)-poidsAmbiance[k])*kd;rendu.getDrawingBufferSize(uniformsAmbiance.uR.value)}teinteCiel.t.lerp(P.t,kk);teinteCiel.h.lerp(P.h,kk);teinteCiel.b.lerp(P.b,kk);teinteCiel.n.lerp(P.n,kk);uniformsCiel.uK.value+=(P.k-uniformsCiel.uK.value)*kk;{const fond=poidsAmbiance.reduce((a,w,k)=>a+(k===0?0:k===7?w*.25:w),0);uniformsEtoiles.uO.value+=(P.st*(1-.8*fond)-uniformsEtoiles.uO.value)*kk}
 scene.fog.color.copy(teinteCiel.h).multiplyScalar(.7);scene.fog.near=distCam*(2.4+3*recul);scene.fog.far=distCam*(10+10*recul)}
 // fiche : rangée sur le bord droit, reliée à la pièce par un trait (bascule à gauche si la pièce est trop à droite)
 // fiche : visible seulement quand la pièce choisie est posée à l'écran (ni vol, ni glisser, ni élan) ; sinon elle s'efface en fondu.
