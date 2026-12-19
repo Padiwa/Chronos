@@ -11,7 +11,7 @@ const touche=(q,liste)=>liste.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]
 /** @param {Piece[]} pieces */
 export const creerEtiquettes=pieces=>{const T=THREE,vTmp=new T.Vector3();
 $('bd').innerHTML='<span></span>'.repeat(14);const pastilles=/** @type {HTMLElement[]} */([...$('bd').children]);
-$('tl').innerHTML='<span></span>'.repeat(9);const titres=/** @type {HTMLElement[]} */([...$('tl').children]);
+$('tl').innerHTML='<span></span>'.repeat(9)+'<span class="ch"></span>';const titres=/** @type {HTMLElement[]} */([...$('tl').children]),dateChoix=/** @type {HTMLElement} */(titres.pop());
 /**
  * Place les étiquettes pour l'image en cours ; renvoie les zones cliquables (noms d'époque) : [x1, y1, x2, y2, bouton].
  * @param {{choix:number, zoneFiche:number[]|null, epoques:EtiquetteEpoque[], versEcran:(v:any)=>number[], vHaut:any,
@@ -20,7 +20,11 @@ $('tl').innerHTML='<span></span>'.repeat(9);const titres=/** @type {HTMLElement[
  * @returns {any[][]}
  */
 const placer=({choix,zoneFiche,epoques,versEcran,vHaut,largeur,hauteur,hauteurDock,roulis,recul,distCam,clS,sc,tCentre,s,xL,xR})=>{
-const n=pieces.length;/** @type {any[][]} */const used=[];if(zoneFiche&&choix>=0)used.push(zoneFiche);if(choix>=0){const p=versEcran(pieces[choix].p),z=(pieces[choix].rp||8)+6;used.push([p[0]-z,p[1]-z,p[0]+z,p[1]+z])}
+const n=pieces.length;/** @type {any[][]} */const used=[];if(zoneFiche&&choix>=0)used.push(zoneFiche);let dateVue=false;if(choix>=0){const p=versEcran(pieces[choix].p),z=(pieces[choix].rp||8)+6;used.push([p[0]-z,p[1]-z,p[0]+z,p[1]+z]);
+// date de la pièce choisie, sous son étoile (au-dessus si la fiche est dessous)
+const d=pieces[choix].e[0];if(dateChoix.dataset.d!==d){dateChoix.dataset.d=d;dateChoix.innerHTML=`<i>${d}</i>`}const w=dateChoix.offsetWidth,eh=dateChoix.offsetHeight,bx=p[0]-w/2;
+const g=Math.max(14,z*.6);for(const by of[p[1]+g,p[1]-g-eh]){const q=[bx,by,bx+w,by+eh];if(p[2]<1&&bx>4&&bx+w<largeur-4&&by>60&&by+eh<hauteur-hauteurDock-8&&!(zoneFiche&&touche(q,[zoneFiche]))){used.push(q);dateChoix.style.transform=`translate(${bx|0}px,${by|0}px)`;dateVue=true;break}}}
+dateChoix.style.visibility=dateVue?'visible':'hidden';
 // emprise des pièces à l'écran : les noms d'époque ne s'y posent pas
 const coins=[];if(clS<.3)for(let i=0;i<n;i++){const o=pieces[i];if(!o.vis||o.v<.5||i===choix||o.wx<xL-3||o.wx>xR+3)continue;const p=versEcran(vTmp.set(o.wx,0,0));if(p[2]>1)continue;const q=versEcran(vTmp.set(o.wx,o.mj,0)),r=Math.hypot(q[0]-p[0],q[1]-p[1])*.85;coins.push([p[0]-r,p[1]-r,p[0]+r,p[1]+r])}
 // pastilles « + N » sur les piles
