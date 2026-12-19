@@ -1,0 +1,85 @@
+// Valide evenements.json selon docs/format-evenements.md.
+// Usage : node scripts/valider.mjs [fichier]   (code de sortie 1 s'il y a une erreur)
+import {readFileSync} from 'node:fs';
+import {CATEGORIES, AGE_UNIVERS, AUJOURDHUI, anneesAvant} from '../js/donnees.js';
+
+const EPOQUES = ['Le cosmos', 'La Terre primitive', 'Le Paléozoïque', 'Le Mésozoïque', "Des primates à l'homme",
+  'Premiers bâtisseurs et Antiquité', 'Moyen Âge', 'Révolution scientifique', "L'âge industriel", 'Notre époque'];
+
+// formes de date reconnues (§ 4.1) ; N = nombre, R = N ou intervalle
+const N = String.raw`\d+(?:[ \u00a0]\d{3})*(?:,\d+)?`, R = `${N}(?: (?:à|et) ${N})?`;
+const FORMES = [
+  new RegExp(`^(?:≈ )?${R} (?:Md|M) d'années$`),
+  new RegExp(`^(?:≈ )?${R} ans$`),
+  new RegExp(`^(?:≈ |Dès )?${R} av\\. J\\.-C\\.$`),
+  new RegExp(`^(?:≈ |Dès |Depuis )?${R}$`),
+  new RegExp(`^${N} à aujourd'hui$`),
+  new RegExp(`^\\+ ${N} (?:minutes|ans)$`),
+  /^Première fraction de seconde$/, /^Ier siècle av\. – Ier siècle apr\.$/, /^Xe au XIIe siècle$/,
+];
+
+const fichier = process.argv[2] ?? new URL('../evenements.json', import.meta.url);
+const erreurs = [], avis = [];
+const err = m => erreurs.push(m), avert = m => avis.push(m);
+
+let D;
+try { D = JSON.parse(readFileSync(fichier, 'utf8')); }
+catch (e) { console.error(`✗ ${e instanceof Error ? e.message : e}`); process.exit(1); }
+
+const estTexte = v => typeof v === 'string' && v.trim() !== '';
+const couleur = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
+
+if (typeof D !== 'object' || D === null || Array.isArray(D)) { console.error('✗ la racine doit être un objet'); process.exit(1); }
+for (const k of Object.keys(D)) if (!['$schema', 'epoques', 'especes', 'wikipedia'].includes(k)) avert(`clé inconnue à la racine : ${k} (ignorée par le site)`);
+if (D.especes !== undefined && !(Array.isArray(D.especes) && D.especes.every(v => typeof v === 'string'))) err('especes : tableau de textes attendu');
+const wiki = D.wikipedia;
+if (typeof wiki !== 'object' || wiki === null || Array.isArray(wiki)) err('wikipedia : objet attendu');
+
+const titres = new Map();
+let precedent = Infinity, precedentTitre = '';
+if (!Array.isArray(D.epoques)) err('epoques : tableau attendu');
+else {
+  if (D.epoques.length !== 10) err(`epoques : 10 attendues, ${D.epoques.length} trouvées`);
+  D.epoques.forEach((ep, j) => {
+    const ou = `époque ${j + 1}`;
+    if (typeof ep !== 'object' || ep === null) return err(`${ou} : objet attendu`);
+    if (ep.n !== EPOQUES[j]) avert(`${ou} : nom « ${ep.n} », attendu « ${EPOQUES[j]} » (couleurs et palettes suivent la position)`);
+    for (const k of Object.keys(ep)) if (!'npxbcse'.includes(k) || k.length !== 1) err(`${ou} : clé inconnue « ${k} »`);
+    for (const k of ['n', 'p', 'x']) if (!estTexte(ep[k])) err(`${ou} : « ${k} » doit être un texte non vide`);
+    for (const k of ['b', 'c']) if (!couleur(ep[k])) err(`${ou} : « ${k} » doit être une couleur #rrggbb`);
+    if (typeof ep.s !== 'string') err(`${ou} : « s » doit être un texte (SVG)`);
+    if (!Array.isArray(ep.e) || !ep.e.length) return err(`${ou} : « e » doit contenir au moins un événement`);
+    ep.e.forEach((e, i) => {
+      const lieu = `${ou}, événement ${i + 1}${Array.isArray(e) && typeof e[2] === 'string' ? ` (${e[2]})` : ''}`;
+      if (!Array.isArray(e) || e.length < 4 || e.length > 5) return err(`${lieu} : tableau de 4 ou 5 éléments attendu`);
+      const [date, cat, titre, texte, majeur] = e;
+      if (!e.slice(0, 4).every(estTexte)) return err(`${lieu} : date, catégorie, titre et texte doivent être des textes non vides`);
+      if (!(cat in CATEGORIES)) err(`${lieu} : catégorie « ${cat} » inconnue (${Object.keys(CATEGORIES).join(' ')})`);
+      if (e.length === 5 && majeur !== 1 && majeur !== true) err(`${lieu} : 5ᵉ élément : 1 ou true attendu`);
+      if (titres.has(titre)) err(`${lieu} : titre déjà utilisé (${titres.get(titre)})`); else titres.set(titre, ou);
+      if (titre.length > 40) avert(`${lieu} : titre de ${titre.length} caractères (40 conseillés)`);
+      if (texte.length > 180) avert(`${lieu} : texte de ${texte.length} caractères (180 conseillés)`);
+      if (/[\u00a0\u202f]/.test(texte + titre)) avert(`${lieu} : espace insécable écrite à la main (le site les pose)`);
+      if (!FORMES.some(f => f.test(date))) return err(`${lieu} : date « ${date} » dans une forme inconnue (§ 4.1)`);
+      const y = anneesAvant(date);
+      if (!Number.isFinite(y) || y < 0 || y > AGE_UNIVERS) err(`${lieu} : date « ${date} » hors de la frise (${y} ans)`);
+      const an = /^(?:≈ |Dès |Depuis )?(\d+)/.exec(date);
+      if (an && !/ans$|d'années$|av\./.test(date) && +an[1] > AUJOURDHUI) err(`${lieu} : année ${an[1]} dans le futur`);
+      if (y > precedent) avert(`${lieu} : plus ancien que « ${precedentTitre} », qui le précède`);
+      precedent = y; precedentTitre = titre;
+    });
+  });
+}
+
+if (wiki && typeof wiki === 'object') {
+  for (const [k, v] of Object.entries(wiki)) {
+    if (!titres.has(k)) err(`wikipedia : « ${k} » ne correspond à aucun événement`);
+    if (typeof v !== 'string' || !v.trim() || /[_/]/.test(v)) err(`wikipedia : « ${k} » → titre d'article attendu, avec des espaces, sans URL`);
+  }
+  for (const t of titres.keys()) if (!(t in wiki)) avert(`wikipedia : pas d'article pour « ${t} » (fiche sans image)`);
+}
+
+for (const m of avis) console.log(`! ${m}`);
+for (const m of erreurs) console.log(`✗ ${m}`);
+console.log(`${titres.size} événements : ${erreurs.length} erreur(s), ${avis.length} avertissement(s)`);
+process.exit(erreurs.length ? 1 : 0);

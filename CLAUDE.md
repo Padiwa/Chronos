@@ -8,6 +8,8 @@ Frise chronologique en français, du Big Bang à 2026 : 382 événements et esp�
 - `js/` : le script, voir « Organisation du script ».
 - `jsconfig.json` + `js/globals.d.ts` : vérification des types (`// @ts-check` en tête de chaque module, types en commentaires JSDoc).
 - `evenements.json` : les données, lues au démarrage par `fetch` : `epoques` (les 10 époques `{n, p, x, b, c, s, e}`), `especes` (titres des espèces de l'ancien fil « Espèces », gardés mais plus lus par le script), `wikipedia` (titre → article, lu dans `articles`). Un événement par ligne pour faciliter l'édition.
+- `docs/format-evenements.md` : **spécification du format de `evenements.json`** (époques, événements, formes de date reconnues, table `wikipedia`, procédure d'ajout). La tenir à jour à tout changement du format ou de `anneesAvant()`.
+- `evenements.schema.json` : JSON Schema du fichier (référencé par sa clé `$schema`, lu par l'éditeur). `scripts/valider.mjs` : validation complète (`node scripts/valider.mjs`, code 1 en cas d'erreur ; il importe `js/donnees.js`).
 - `three.min.js` : three.js **r128**, chargé localement (`<script src="three.min.js">`). Ne pas passer à une version modulaire sans adapter le code (il utilise le global `THREE`, `outputEncoding`, `sRGBEncoding`, `convertSRGBToLinear`).
 - `test_captures.py` : captures Playwright en formats ordinateur et téléphone (lance son propre serveur local).
 
@@ -46,7 +48,7 @@ Vérifier les types : `npx -p typescript@5 tsc -p jsconfig.json` (aucune erreur 
 
 ## Vue 3D : principes
 
-- **Dates** : `anneesAvant()` convertit la date affichée en années avant 2026 (`Md d'années`, `M d'années`, `ans`, `av. J.-C.`, `+ 3 minutes` après le Big Bang…). Toute nouvelle forme de date doit y être gérée.
+- **Dates** : `anneesAvant()` convertit la date affichée en années avant 2026 (`Md d'années`, `M d'années`, `ans`, `av. J.-C.`, `+ 3 minutes` après le Big Bang…). Toute nouvelle forme de date doit y être gérée, ainsi que dans `scripts/valider.mjs` et la spécification (§ 4.1).
 - **Échelle du temps** : `deformer` / `restaurer` (déformation de Box-Cox autour de `Y_PIVOT = 500` ans). `MODES_ECHELLE` : atténuée (p = 0,25, défaut), logarithmique (p = 0), réelle (p = 1). Près d'aujourd'hui, 1 an = 1 unité. `o.yr` = années réelles, `o.ya` = coordonnée déformée. Choix mémorisé dans `localStorage` (`frise-echelle`).
 - **Un seul fil** : tous les événements sont reliés sur le même fil (`o.l = 0`, plus de fils Histoire / Sciences / Constructions ni de fil « Espèces » ; la liste `especes` n'est plus lue). Pour choisir ce qui s'affiche : filtres **cumulables** de la pilule (`f`, un `Set` de catégories ; « Tout » ou toutes cochées = aucun filtre), communs à la liste et à la 3D (`surFiltre` → `o.ok`, puis `construire`).
 - **Piles** : stables. `construire()` donne à chaque pièce un seuil `o.rv` (= `ECART` / distance à la plus proche pièce plus prioritaire du même fil, majeurs d'abord) ; `empiler(s)` rend visibles les pièces telles que `s >= o.rv` (plus la pièce sélectionnée, toujours visible) et rattache les autres à la plus proche visible du même fil (`o.rep`, `o.cnt`). Zoomer ne fait qu'ajouter des pièces, dézoomer les retire dans l'ordre inverse.
@@ -66,6 +68,7 @@ Vérifier les types : `npx -p typescript@5 tsc -p jsconfig.json` (aucune erreur 
 ## Vérifier un changement
 
 ```
+node scripts/valider.mjs
 python test_captures.py
 npx -p typescript@5 tsc -p jsconfig.json
 ```

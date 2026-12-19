@@ -1,4 +1,5 @@
 {
+"$schema": "./evenements.schema.json",
 "epoques": [
 {"n": "Le cosmos", "p": "De 13,8 à 4,54 milliards d'années", "x": "67 % de toute l'histoire, sans la Terre.", "b": "#17102e", "c": "#fff6ea", "s": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\"><path d=\"M160 80c20-14 44 4 30 24-22 30-84 14-88-24-4-46 70-66 120-40\"/><path d=\"M160 80c-20 14-44-4-30-24 22-30 84-14 88 24 4 46-70 66-120 40\"/></g><circle cx=\"160\" cy=\"80\" r=\"13\"/><circle cx=\"40\" cy=\"30\" r=\"4\"/><circle cx=\"285\" cy=\"130\" r=\"5\"/><circle cx=\"280\" cy=\"30\" r=\"3\"/><circle cx=\"50\" cy=\"130\" r=\"3\"/>", "e": [
   ["13,8 Md d'années", "U", "Big Bang", "L'Univers, extrêmement dense et chaud, entre en expansion. L'espace et le temps tels que nous les décrivons commencent ici.", 1],
@@ -184,9 +185,9 @@
   ["202 av. J.-C.", "T", "Dynastie Han", "Quatre siècles de règne : les Chinois se disent encore aujourd'hui « Han »."],
   ["≈ 130 av. J.-C.", "T", "Route de la soie", "Des caravanes relient la Chine à la Méditerranée : soie, épices et idées circulent."],
   ["≈ 100 av. J.-C.", "S", "Machine d'Anticythère", "Un calculateur grec à engrenages qui prédit les éclipses et la position des astres."],
+  ["Ier siècle av. – Ier siècle apr.", "C", "Pétra", "Les Nabatéens taillent le Khazneh dans la falaise, en Jordanie."],
   ["44 av. J.-C.", "T", "Assassinat de César", "Le dictateur est poignardé au Sénat ; la République romaine n'y survivra pas."],
   ["27 av. J.-C.", "T", "Empire romain", "Auguste devient le premier empereur, dix-sept ans après l'assassinat de Jules César."],
-  ["Ier siècle av. – Ier siècle apr.", "C", "Pétra", "Les Nabatéens taillent le Khazneh dans la falaise, en Jordanie."],
   ["≈ 30", "T", "Débuts du christianisme", "Prédication et crucifixion de Jésus de Nazareth, en Judée romaine."],
   ["≈ 50", "C", "Pont du Gard", "Près de 49 m de haut, pour alimenter Nîmes en eau."],
   ["70 à 80", "C", "Colisée", "Au moins 50 000 spectateurs à Rome.", 1],
