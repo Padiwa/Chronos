@@ -36,7 +36,7 @@ import {CIEL_VERTEX,CIEL_FRAGMENT,ETOILES_VERTEX,ETOILES_FRAGMENT,NOEUDS_VERTEX,
 /**
  * Démarre la vue 3D.
  * @param {{epoques:import('./donnees.js').Epoque[], lignesListe:[HTMLElement,string][], quitter:()=>void}} options
- * @returns {{surFiltre:(q:string)=>void, activer:(d:boolean)=>void}}
+ * @returns {{surFiltre:(q:string,cadrer?:boolean)=>void, activer:(d:boolean)=>void}}
  */
 export const demarrerVue3D=({epoques,lignesListe,quitter})=>{
 const T=THREE,canevas=$('cv'),rendu=new T.WebGLRenderer({canvas:canevas,antialias:true,powerPreference:'high-performance'});
@@ -248,7 +248,12 @@ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))voisine(dx<0?1:-1,grosPlanCible);e
 c.addEventListener('pointercancel',()=>d0=null)}setTimeout(interrompre,12000);
 $('pv').onclick=()=>voisine(-1,grosPlanCible);$('nx').onclick=()=>voisine(1,grosPlanCible);$('zi').onclick=()=>zoomer(.25);$('zo').onclick=()=>zoomer(4);$('al').onclick=toutVoir;
 $('hn').textContent=tactile?'Glissez le long du fil pour parcourir le temps, d\'un coup sec pour passer à la pièce suivante. Pincez pour zoomer. Tirez la fiche vers le haut pour la lire.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, ← → ou ‹ › passent à la pièce voisine, Maj + ← → suivent l\'ordre chronologique, Page préc. / suiv. sautent d\'une époque à l\'autre.';
-const surFiltre=q=>{pieces.forEach((o,i)=>o.ok=!lignesListe[i][0].hidden);construire();aEmpiler=true;if(choix>=0&&!pieces[choix].ok)choisir(-1);if(q){const i=ordre.find(i=>pieces[i].ok);if(i!=null){grosPlanCible=0;volerVers(i)}}};
+// filtre cliqué (catégorie ou thème) : vol jusqu'au cadrage qui montre toutes les pièces retenues ; recherche : vol vers la première trouvée
+/** @param {string} q @param {boolean} [cadrer] */
+const surFiltre=(q,cadrer)=>{pieces.forEach((o,i)=>o.ok=!lignesListe[i][0].hidden);construire();aEmpiler=true;if(choix>=0&&!pieces[choix].ok)choisir(-1);if(q){const i=ordre.find(i=>pieces[i].ok);if(i!=null){grosPlanCible=0;volerVers(i)}}else if(cadrer&&enCours)cadrerFiltre()};
+const cadrerFiltre=()=>{const r=pieces.filter(o=>o.ok);if(!r.length)return;let A=-Infinity,Z=Infinity;for(const o of r){A=Math.max(A,o.ya);Z=Math.min(Z,o.ya)}
+if(r.length===1)return volerVers(pieces.indexOf(r[0]));interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);
+cheminOptimal((A+Z)/2,borner(Math.log((portrait?1.5*distProche*tanDemiFov:1.5*13*tanDemiFov*camera.aspect)/((A-Z)*1.25)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
 $('eras').innerHTML=epoques.map((r,j)=>`<button style="--k:${COULEURS_EPOQUES[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
 const etiquettesEpoques=[...$('eras').children].map((b,j)=>{const o={b,j,A:tEpoques[j],Z:j<9?tEpoques[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>allerEpoque(j);return o});
 // aller à une époque : vol vers son milieu, à l'échelle qui la montre en entier

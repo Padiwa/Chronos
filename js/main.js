@@ -11,7 +11,7 @@ const demarrer=D=>{
 const epoques=D.epoques;preparer(epoques);brancherArticles(D.wikipedia,D.images);
 /** @type {ReturnType<typeof demarrerVue3D>|null} */
 let vue=null;
-const lignesListe=initListe(epoques,q=>vue?.surFiltre(q));
+const lignesListe=initListe(epoques,(q,cadrer)=>vue?.surFiltre(q,cadrer));
 const barre=document.querySelector('.bar'),corps=document.body;
 /** @param {boolean} d vue 3D (sinon liste) */
 const afficherVue=d=>{corps.classList.toggle('d3',d);$('tg').textContent=d?'Liste':'Vue 3D';d?$('v3').append(barre):$('m').before(barre);scrollTo(0,0);vue?.activer(d)};
