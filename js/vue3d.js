@@ -91,9 +91,10 @@ const etoiles=new T.Points(geoEtoiles,new T.ShaderMaterial({uniforms:uniformsEto
 vertexShader:ETOILES_VERTEX,
 fragmentShader:ETOILES_FRAGMENT}));
 etoiles.frustumCulled=false;etoiles.renderOrder=-9;scene.add(etoiles);
-// décor et ambiance de l'ère en cours, en fondu : un paysage plein écran remplace la galaxie (sauf pour le cosmos et en vue d'ensemble), et des particules animées s'y ajoutent (sortie prémultipliée : décor couvrant + ajout lumineux)
+// fond de l'ère en cours, en fondu : un motif abstrait de traits remplace la galaxie (sauf pour le cosmos et en vue d'ensemble) ; sortie prémultipliée (fond couvrant + traits ajoutés)
 const poidsAmbiance=new Array(10).fill(0),uniformsAmbiance={uT:uniformsEtoiles.uT,uSh:uniformsEtoiles.uSh,uO:{value:matchMedia('(pointer:coarse)').matches?.8:1},uR:{value:new T.Vector2(1,1)},uW:{value:poidsAmbiance}};
 const ambiance=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:uniformsAmbiance,transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
+extensions:{derivatives:true},
 vertexShader:AMBIANCE_VERTEX,
 fragmentShader:AMBIANCE_FRAGMENT}));
 ambiance.frustumCulled=false;ambiance.renderOrder=-9.5;scene.add(ambiance);
