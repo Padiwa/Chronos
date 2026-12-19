@@ -12,7 +12,7 @@
 /* Hallmark · finish-review: subagent · 6 findings · 6 resolved (the era name left the card head at the owner's request) · gap: none */
 /* Hallmark · waive 24b · every off-scale length sits in the list view, kept as found · the redesign covers the 3D interface only, the list view's spacing stays the owner's */
 /* Hallmark · dismissed 29 · the blur sits on the one floating filter pill over the 3D canvas, the genre's single glass licence */
-/* Hallmark · dismissed F4 · both fills mark a pressed selection (the active filter, the current lane), the same state recipe; no button is filled as a primary action */
+/* Hallmark · dismissed F4 · both fills mark a pressed selection (the active filters), the same state recipe; no button is filled as a primary action */
 /* Hallmark · dismissed F7 · the pill radius sits on the filter bar and on controls only: the search field, the view switch and the scale button */
 /* Hallmark · answered F1 · straight apostrophes belong to the owner's French copy and data strings, kept verbatim */
 /* Hallmark · answered F16 · the 3D view never scrolls, so only selection and caret are themed; the list view keeps its browser scrollbar */
@@ -95,7 +95,6 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 
 /* étiquettes posées sur la scène */
 #eras button{position:absolute;left:0;top:0;border:0;background:none;color:var(--k);font:600 var(--text-sm)/1 var(--font-body);white-space:nowrap;pointer-events:none;padding:var(--space-sm) var(--space-xs);text-shadow:var(--shadow-text)}
-#lanes span{position:absolute;left:0;top:0;padding:var(--space-2xs) var(--space-sm);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-pill);background:var(--color-veil-2);font:600 var(--text-sm)/1.2 var(--font-body);white-space:nowrap;pointer-events:none;visibility:hidden;cursor:pointer}
 #bd span{position:absolute;left:0;top:0;padding:0 var(--space-xs);border:var(--rule-hair) solid var(--color-rule-2);border-radius:var(--radius-pill);background:var(--color-veil-2);color:var(--color-ink);font:600 var(--text-xs)/20px var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;visibility:hidden}
 #tl span{position:absolute;left:0;top:0;font:500 var(--text-xs)/18px var(--font-body);white-space:nowrap;color:var(--color-faint);pointer-events:none;visibility:hidden;text-shadow:var(--shadow-text)}#tl span.mj{color:var(--color-gold)}#tl span{text-align:center;font-size:var(--text-sm);line-height:1.3}#tl i{display:block;font:600 var(--text-xl)/1.15 var(--font-display);font-style:normal;color:var(--color-ink-2)}#tl span.mj i{color:var(--color-gold)}
 #tt{position:absolute;left:0;top:0;padding:var(--space-2xs) var(--space-sm);border:var(--rule-hair) solid var(--color-rule-2);border-radius:var(--radius-part);background:var(--color-paper-2);box-shadow:var(--shadow-part);color:var(--color-ink);font:500 var(--text-sm)/1.4 var(--font-body);white-space:nowrap;pointer-events:none;z-index:2}
@@ -151,12 +150,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #hi #hn{display:table;margin:0 auto var(--space-xs);max-width:640px;line-height:1.5;color:var(--color-muted)}#hi #hn[hidden]{display:none}
 #sw{flex:1;padding-left:var(--space-sm);font-size:var(--text-sm);color:var(--color-muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-#lp{display:none}
 @media(max-width:699px){
-#lp:not([hidden]){display:flex;gap:var(--space-3xs);margin:var(--space-xs) 0 0;padding:var(--space-3xs);border-radius:var(--radius-pill);background:var(--color-paper)}
-#lp button{flex:1;min-height:40px;padding:0 var(--space-xs);border:0;border-radius:var(--radius-pill);background:none;color:var(--color-muted);font:500 var(--text-sm)/1 var(--font-body);white-space:nowrap;cursor:pointer}
-#lp button[aria-pressed=true]{background:var(--color-accent);color:var(--color-accent-ink)}
-#lp button:active{transform:translateY(1px)}
 #cd{touch-action:none;padding-top:var(--space-lg)}
 #cd::before{content:"";position:absolute;z-index:1;left:50%;top:var(--space-xs);width:36px;height:4px;transform:translateX(-50%);border-radius:2px;background:var(--color-rule-2)}
 #cd:not(.x) .t{display:none}#cd:not(.x) b{margin-top:0}
@@ -176,8 +170,8 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 </style>
 <div id="v3"><canvas id="cv" tabindex="0" aria-label="Fil du temps en 3D. Flèches gauche et droite pour changer de pièce, plus et moins pour zoomer."></canvas>
 <p id="ep" aria-hidden="true"></p><div id="et" aria-hidden="true"><b></b><span></span></div><div id="ti"><h1>Du Big Bang à nous</h1><p><span id="nb"></span> événements et espèces, dans l'ordre. Les distances suivent le temps, avec une échelle atténuée vers le passé lointain : le bouton « Échelle » passe en temps réel ou logarithmique. Dès l'apparition de la vie, un fil parallèle suit les espèces ; à partir de l'agriculture, le fil se divise en trois.</p></div>
-<div id="eras"></div><div id="lanes"><span>Histoire</span><span>Sciences</span><span>Constructions</span><span>Espèces</span></div><div id="bd"></div><div id="tl" aria-hidden="true"></div><p id="hi"><span id="hn"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden><canvas class="sm" aria-hidden="true"></canvas><div class="cx"></div></div>
-<button id="sc" type="button"></button><div id="dk"><div id="lp" role="group" aria-label="Fils" hidden></div><div id="rl" aria-hidden="true"></div><div id="ct"><button id="pv" type="button" aria-label="Pièce précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button id="nx" type="button" aria-label="Pièce suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><span id="sw"></span><button id="zo" type="button" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="al" type="button">Tout voir</button><button id="zi" type="button" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div></div>
+<div id="eras"></div><div id="bd"></div><div id="tl" aria-hidden="true"></div><p id="hi"><span id="hn"></span></p><div id="cl"></div><div id="tt" hidden></div><div id="cd" aria-live="polite" hidden><canvas class="sm" aria-hidden="true"></canvas><div class="cx"></div></div>
+<button id="sc" type="button"></button><div id="dk"><div id="rl" aria-hidden="true"></div><div id="ct"><button id="pv" type="button" aria-label="Pièce précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button id="nx" type="button" aria-label="Pièce suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><span id="sw"></span><button id="zo" type="button" aria-label="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button id="al" type="button">Tout voir</button><button id="zi" type="button" aria-label="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></div></div>
 <button id="tg" type="button">Liste</button>
 <div id="list">
 <style>
@@ -237,14 +231,15 @@ const E=D.epoques;
 const $=i=>document.getElementById(i);
 for(const r of E){const f=t=>t.replace(/ ([:;?!»%])/g,'\u00a0$1').replace(/« /g,'«\u00a0');r.x=f(r.x);for(const e of r.e){e[3]=f(e[3]).replace(/(\d) (?=\d{3})/g,'$1\u00a0');e[0]=e[0].replace(/(\d) (?=\d{3})/g,'$1\u00a0')}}
 $('m').innerHTML=E.map(r=>`<section class="era" style="--b:${r.b};--c:${r.c}"><div class="in"><div class="hd"><div><h2>${r.n}</h2><p>${r.p}</p><p class="x">${r.x}</p><svg viewBox="0 -6 320 168" aria-hidden="true">${r.s}</svg></div></div><ol class="ev">${r.e.map(e=>`<li class="${e[1]}${e[4]?' k':''}"><span class="d">${e[0]} <i>· ${K[e[1]]}</i></span><h3>${e[2]}</h3><p>${e[3]}</p></li>`).join('')}</ol></div></section>`).join('');
-let f='';const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const f=new Set();const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const L=[...document.querySelectorAll('.ev li')].map(l=>[l,N(l.textContent)]);
 $('fl').innerHTML=Object.entries({'':'Tout',...K,C:'Constructions'}).map(([k,v])=>`<button data-k="${k}" aria-pressed="${!k}">${v}</button>`).join('');
-const go=()=>{const q=N($('q').value.trim());let n=0;for(const[l,t]of L){const ok=(!f||l.classList.contains(f))&&t.includes(q);l.hidden=!ok;n+=ok}
+const go=()=>{const q=N($('q').value.trim());let n=0;for(const[l,t]of L){const ok=(!f.size||f.has(l.classList[0]))&&t.includes(q);l.hidden=!ok;n+=ok}
 for(const s of document.querySelectorAll('.era'))s.hidden=!s.querySelector('li:not([hidden])');$('no').hidden=n>0;
 on3?.(q);
 if(!document.body.classList.contains('d3')&&$('m').getBoundingClientRect().top<0)$('m').scrollIntoView()};
-$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.k;for(const x of $('fl').children)x.setAttribute('aria-pressed',x===b);go()};
+// filtres cumulables : chaque catégorie s'ajoute ou se retire ; « Tout » (ou toutes cochées) remet tout
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(!k)f.clear();else{f.has(k)?f.delete(k):f.add(k);if(f.size===Object.keys(K).length)f.clear()}for(const x of $('fl').children)x.setAttribute('aria-pressed',x.dataset.k?f.has(x.dataset.k):!f.size);go()};
 $('q').oninput=go;
 // spirale : longueur d'arc proportionnelle au temps
 const P=[];let len=0;for(let i=0;i<=3000;i++){const a=i/3000*Math.PI*5.5,r=20+a*9,x=205+r*Math.cos(a),y=200+r*Math.sin(a);if(i){const p=P[i-1];len+=Math.hypot(x-p[0],y-p[1])}P.push([x,y,len])}
@@ -270,16 +265,16 @@ const yr=d=>{if(/^Première|minutes/.test(d))return BB;if(/aujourd/.test(d))retu
 const m=d.match(/\d[\d\u00a0 ]*\d(?:,\d+)?|\d(?:,\d+)?/),v=m?parseFloat(m[0].replace(/[\u00a0 ]/g,'').replace(',','.')):0;
 if(d[0]==='+')return BB-v;if(/Md d/.test(d))return v*1e9;if(/M d/.test(d))return v*1e6;if(/ ans$/.test(d))return v;
 if(/^Ier/.test(d))return NOW+50;if(/^Xe/.test(d))return NOW-950;return /av\./.test(d)?NOW+v:NOW-v};
-const I=[];E.forEach((r,j)=>r.e.forEach(e=>I.push({j,e,ya:yr(e[0]),sp:j<FK&&SP.has(e[2]),l:j<FK?(SP.has(e[2])?-1:0):e[1]==='S'?0:e[1]==='C'?-1:1,mj:e[4]?1.22:1,a:0,v:0,cnt:0,vis:false,ok:true,wx:1e9,rep:-1,p:new T.Vector3()})));
+const I=[];E.forEach((r,j)=>r.e.forEach(e=>I.push({j,e,ya:yr(e[0]),sp:false,l:0,mj:e[4]?1.22:1,a:0,v:0,cnt:0,vis:false,ok:true,wx:1e9,rep:-1,p:new T.Vector3()})));
 const n=I.length;I.forEach(o=>o.y=o.l*LY);$('nb').textContent=n;
 const ord=I.map((_,i)=>i).sort((a,b)=>I[b].ya-I[a].ya||I[b].l-I[a].l||a-b),rk=[];
 {const last={};for(const i of ord){const o=I[i];const g=o.ya>12e3&&o.ya<13e9?Math.max(.4,o.ya*.003):.4;if(last[o.l]!=null&&o.ya>last[o.l]-g)o.ya=last[o.l]-g;last[o.l]=o.ya}}
 // échelle du temps : réelle (p=1), atténuée (0<p<1) ou logarithmique (p=0) ; près d'aujourd'hui, 1 an reste 1 an
 const Y0=500,MODES=[[.25,'atténuée'],[0,'logarithmique'],[1,'réelle']];let mi=0;try{mi=+localStorage.getItem('frise-echelle')||0}catch(_){}mi=mi%3;
-let WP=MODES[mi][0],UB=BB,EA=[],FT=0,SPA=0,SPB=0;I.forEach(o=>o.yr=o.ya);
+let WP=MODES[mi][0],UB=BB,EA=[],FT=0;I.forEach(o=>o.yr=o.ya);
 const WF=y=>WP>=1?y:WP<=0?Y0*Math.log1p(y/Y0):(Math.pow(1+y/Y0,WP)-1)*Y0/WP,WI=u=>WP>=1?u:WP<=0?Y0*Math.expm1(u/Y0):Y0*(Math.pow(1+WP*u/Y0,1/WP)-1);
 const warp=()=>{I.forEach(o=>o.ya=WF(o.yr));const last={};for(const i of ord){const o=I[i];if(last[o.l]!=null&&o.ya>last[o.l]-.4)o.ya=last[o.l]-.4;last[o.l]=o.ya}
-UB=WF(BB);EA=E.map((r,j)=>I.find(o=>o.j===j).ya);FT=EA[FK];const sp=I.filter(o=>o.sp).map(o=>o.ya);SPA=Math.max(...sp);SPB=Math.min(...sp)};warp();
+UB=WF(BB);EA=E.map((r,j)=>I.find(o=>o.j===j).ya);FT=EA[FK]};warp();
 ord.sort((a,b)=>I[b].ya-I[a].ya||I[b].l-I[a].l||a-b);ord.forEach((i,k)=>rk[i]=k);
 const GOLD='#f0c05a';
 const prio=I.map((_,i)=>i).sort((a,b)=>(I[b].e[4]|0)-(I[a].e[4]|0)||a-b);
@@ -343,8 +338,8 @@ nodes.frustumCulled=false;nodes.renderOrder=2;S.add(nodes);
 // lucioles : l'étoile de la pièce, en plusieurs exemplaires, qui parcourent le fil pendant le défilement
 const FF={a:[],ptc:0,b:-1,p:new T.Vector3()};for(let k=0;k<9;k++)FF.a.push({x:(Math.random()-.5)*20,y:0,ph:Math.random()*6.283,w:.6+Math.random()*.8,r:.4+Math.random()*.8,o:0,m:spark(k%3?'#ffd27a':'#fff3c4',.85),tr:[...Array(5)].map((_,j)=>spark('#ffd27a',.32*(1-j/5))),h:[]});
 const wmat=(c,a)=>new T.MeshBasicMaterial({color:lin(c),transparent:true,opacity:a,depthWrite:false}),wg=new T.CylinderGeometry(1,1,1,8);
-// 0 : fil principal ; 1-2 Histoire, 3-4 Constructions (fil + raccord) ; 5 : Sciences, dans le prolongement du fil principal
-const wires=[wmat('#ffe2bd',.3),wmat(LC[0],.45),wmat(LC[0],.45),wmat(LC[2],.45),wmat(LC[2],.45),wmat(LC[1],.45),wmat(KK.V,.45),wmat(KK.V,.45),wmat(KK.V,.45)].map(wm=>{const m=new T.Mesh(wg,wm);m.frustumCulled=false;S.add(m);return m});
+// un seul fil : tous les événements y sont reliés
+const wires=[wmat('#ffe2bd',.3)].map(wm=>{const m=new T.Mesh(wg,wm);m.frustumCulled=false;S.add(m);return m});
 const setW=(m,x1,y1,x2,y2,r)=>{m.visible=x2>x1;m.position.set((x1+x2)/2,(y1+y2)/2,0);m.rotation.z=Math.atan2(y2-y1,x2-x1)-Math.PI/2;m.scale.set(r,Math.hypot(x2-x1,y2-y1)||1,r)};
 let sel=-1;
 // état : temps au centre (années avant aujourd'hui), échelle (unités par an, en log), gros plan
@@ -463,9 +458,6 @@ rail.p=p;rail.v=0;rail.t=null;rail.on=true;zoff=far>.5||k<0?0:tzs-prof(k,p-k);re
 const fly=(i,near)=>{if(i<0)return;hush();anc=null;rail.on=false;zoff=0;vel=0;const k=IX.get(i);let z=clamp(k!=null?RS[k]:0,Math.log(sMin),Math.log(SMAX));if(near)z=Math.max(z,tzs);flyTo(I[i].ya,z);fl=true;pick(i)};
 // changer de fil (↑ ↓) ou avancer dans le même fil (Maj + ← →)
 // le fil visé doit exister à cette date : trois fils après l'agriculture, fil « Espèces » entre la première et la dernière espèce
-const has=(l,sp,ya)=>l===0?!sp:sp?ya<=SPA&&ya>=SPB:ya<=FT;
-const goLane=(l,ss)=>{const t=sel>=0?I[sel].ya:tc;if(l<-1||l>1||!has(l,ss,t))return;let b=-1,m=1e99;for(let i=0;i<n;i++){const q=I[i];if(q.ok&&q.l===l&&q.sp===ss&&(ss||l===0||q.j>=FK)){const d=Math.abs(q.ya-t);if(d<m){m=d;b=i}}}if(b>=0){hush();tcl=0;fly(b)}};
-const lane=g=>{if(sel<0)return;const o=I[sel],l=o.l+g;goLane(l,o.j<FK&&l===-1)};
 // ← → : pièce suivante du même fil (keep : rester en gros plan)
 const along=(g,keep)=>{hush();if(sel<0){const i=nearVis();if(i>=0)fly(i);return}const o=I[sel],k=rk[sel];for(let j=k+g;j>=0&&j<n;j+=g){const i=ord[j];if(I[i].ok&&same(I[i],o)){if(!keep)tcl=0;fly(i);return}}};
 const step=g=>{hush();const on=rail.on;if(!startRail())return;rail.t=clamp(Math.round(on&&rail.t!=null?rail.t:rail.p)+(sel<0?0:g),0,RL.length-1);rail.v=0};
@@ -492,11 +484,10 @@ cv.addEventListener('pointermove',e=>{const p=P3.get(e.pointerId);
 if(!p){if(e.pointerType==='mouse'){touch=false;ms=[e.clientX,e.clientY];wh=false;const h=hit(e.clientX,e.clientY,14);cv.classList.toggle('p',h>=0);tip(tcl||h===sel?-1:h,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];P3.set(e.pointerId,[e.clientX,e.clientY]);
 if(P3.size===2){const[a,b]=[...P3.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0&&d>0)zoom(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;return}
-moved+=Math.hypot(dx,dy);if(G&&!tcl){const x=G.ax;G.a+=dx*x[0]+dy*x[1];G.p+=dx*x[2]+dy*x[3];if(!G.m&&moved>10)G.m=Math.abs(G.a)>=Math.abs(G.p)*.8?'t':'l';if(G.m!=='t'){hush();return}}
+moved+=Math.hypot(dx,dy);if(G&&!tcl){const x=G.ax;G.a+=dx*x[0]+dy*x[1];G.p+=dx*x[2]+dy*x[3];if(!G.m&&moved>10)G.m='t'}
 if(moved>6){hush();const t=performance.now();if(tcl)drag(dx,dy);else{const d=pan(dx,dy);if(G)G.d+=d;vel=d/Math.max(8,t-lt)*16;snap=1}lt=t}});
 const up=e=>{const was=P3.delete(e.pointerId);if(!P3.size)cv.classList.remove('g');if(!was||e.type==='pointercancel')return;
-if(G&&!tcl&&moved>6){const g=G;G=null;if(g.m==='l'){if(Math.abs(g.p)>40)lane(g.p>0?-1:1);return}
-if(g.m==='t'&&performance.now()-g.t<300&&Math.abs(g.a)>24&&Math.abs(g.a)<240&&sel>=0){vel=0;snap=0;along(Math.sign(g.d)||1,0);return}}G=null;
+if(G&&!tcl&&moved>6){const g=G;G=null;if(g.m==='t'&&performance.now()-g.t<300&&Math.abs(g.a)>24&&Math.abs(g.a)<240&&sel>=0){vel=0;snap=0;along(Math.sign(g.d)||1,0);return}}G=null;
 if(moved<=6){const lb=LB.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
 const h=hit(e.clientX,e.clientY,touch?34:14);
 if(h<0){if(tcl)tcl=0;else pick(-1)}else if(tcl&&h===sel)tcl=0;else if(I[h].cnt&&h===sel)open(h);else if(h!==sel||Math.abs(I[h].wx)>1.5){tcl=0;fly(h,true)}else{hush();tcl=1;rail.on=false;ttc=I[h].ya;anc=null}}
@@ -517,14 +508,13 @@ cv.addEventListener('pointerleave',()=>{ms=null;wh=false;tip(-1)});
 // la souris passe sur un autre élément de la page, ou sort de la fenêtre : l'aperçu se ferme
 addEventListener('pointermove',e=>{if(e.target!==cv&&hov!==-1){ms=null;tip(-1)}},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{ms=null;tip(-1)});addEventListener('blur',()=>{ms=null;tip(-1)});
 const all=()=>{FZ=null;tzs=Math.log(sMin);tcl=0;anc=null;rail.on=false;fl=false};
-addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?step(1):along(1,tcl),ArrowLeft:()=>sh?step(-1):along(-1,tcl),ArrowUp:()=>lane(1),ArrowDown:()=>lane(-1),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:sel>=0?pick(-1):all(),Home:()=>fly(ord[0]),PageDown:()=>eraGo((epJ<0?0:epJ)+1),PageUp:()=>eraGo((epJ<0?0:epJ)-1),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
+addEventListener('keydown',e=>{if(!B.classList.contains('d3')||/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?step(1):along(1,tcl),ArrowLeft:()=>sh?step(-1):along(-1,tcl),'+':()=>zoom(.4),'=':()=>zoom(.4),'-':()=>zoom(2.5),Escape:()=>tcl?tcl=0:sel>=0?pick(-1):all(),Home:()=>fly(ord[0]),PageDown:()=>eraGo((epJ<0?0:epJ)+1),PageUp:()=>eraGo((epJ<0?0:epJ)-1),End:()=>fly(ord[n-1])}[e.key];if(a){e.preventDefault();a()}});
 $('cd').addEventListener('click',e=>{if(e.target.closest('.xb')){e.stopPropagation();pick(-1);cv.focus()}
 else if(e.target.closest('.mb')){e.stopPropagation();MI=!MI;try{localStorage.setItem('frise-fiche',MI?'mini':'')}catch(_){}$('cd').classList.toggle('mi',MI);const b=$('cd').querySelector('.mb');b.setAttribute('aria-pressed',MI);b.setAttribute('aria-label',(MI?'Agrandir':'Réduire')+' la fiche');b.querySelector('path').setAttribute('d',MI?'M6 12h12M12 6v12':'M6 12h12')}});
 {const c=$('cd');let d0=null;c.addEventListener('pointerdown',e=>{if(!phone)return;d0=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId)}catch(_){}});
 c.addEventListener('pointerup',e=>{if(!phone||!d0)return;if(e.target.closest('a,button')){d0=null;return}const dx=e.clientX-d0[0],dy=e.clientY-d0[1];d0=null;hush();
 if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))along(dx<0?1:-1,tcl);else if(dy<-30)c.classList.add('x');else if(dy>30)c.classList.remove('x');else c.classList.toggle('x')});
 c.addEventListener('pointercancel',()=>d0=null)}setTimeout(hush,12000);
-$('lp').onclick=e=>{const b=e.target.closest('button');if(b)goLane(+b.dataset.l,!!b.dataset.s)};
 $('pv').onclick=()=>along(-1,tcl);$('nx').onclick=()=>along(1,tcl);$('zi').onclick=()=>zoom(.25);$('zo').onclick=()=>zoom(4);$('al').onclick=all;
 $('hn').textContent=touch?'Glissez le long du fil pour parcourir le temps, d\'un coup sec pour passer à la pièce suivante. Glissez en travers pour changer de fil. Pincez pour zoomer. Tirez la fiche vers le haut pour la lire.':'Glissez ou tournez la molette pour avancer, Ctrl + molette pour zoomer, ← → ou ‹ › avancent dans le fil, ↑ ↓ ou un clic sur son nom changent de fil, Maj + ← → suivent l\'ordre chronologique, Page préc. / suiv. sautent d\'une époque à l\'autre.';
 on3=q=>{I.forEach((o,i)=>o.ok=!L[i][0].hidden);build();dirty=true;if(sel>=0&&!I[sel].ok)pick(-1);if(q){const i=ord.find(i=>I[i].ok);if(i!=null){tcl=0;fly(i)}}};
@@ -536,7 +526,6 @@ const scL=()=>$('sc').textContent='Échelle : '+MODES[mi][1];scL();
 $('sc').onclick=()=>{hush();const k=sel;mi=(mi+1)%3;WP=MODES[mi][0];try{localStorage.setItem('frise-echelle',mi)}catch(_){}const keep=WI(clamp(tc,0,UB));warp();EB.forEach(o=>{o.A=EA[o.j];o.Z=o.j<9?EA[o.j+1]:-1});build();dirty=true;rail.on=false;vel=0;anc=null;size();
 if(k>=0){tcl=0;fly(k);tc=ttc;zs=tzs}else{const wasFar=far>.9;tzs=zs=wasFar?Math.log(sMin):clamp(zs,Math.log(sMin),Math.log(SMAX));tc=ttc=wasFar?UB/2:clampT(WF(keep),Math.exp(zs))}scL()};
 build();const RT_=()=>$('rl').lastChild;
-const LL=[...$('lanes').children].map((b,k)=>(b.style.color=k<3?LC[k]:KK.V,b.onclick=()=>goLane(k<3?1-k:-1,k===3),{b,w:b.offsetWidth||110,y:k<3?(1-k)*LY:-LY,sp:k===3}));
 $('bd').innerHTML='<span></span>'.repeat(14);const BD=[...$('bd').children];
 $('tl').innerHTML='<span></span>'.repeat(9);const TL=[...$('tl').children];
 // boucle
@@ -562,7 +551,7 @@ if(vr){vo+=((sel>=0?.17:.07)-vo)*ez;cam.setViewOffset(W,Ht,0,Ht*vo,W,Ht)}
 vr?DR.set(-.8,0,1).normalize():DR.set(-.95+.6*far,.34-.06*far,1).normalize();
 const sc=1+Math.max(0,cdR-cdN+1)*.034;
 // cadrage fixe : milieu des fils présents à cette date (ne suit plus le fil de la pièce choisie)
-cy+=((tc<=FT?0:tc<=SPA&&tc>=SPB?-LY/2:0)-cy)*ez;TG.set(0,vr?cy*(1-far):((sel>=0?cy+(I[sel].y-cy)*.85:cy)+(sel>=0&&phone?2:0))*(1-far),0);
+cy+=(0-cy)*ez;TG.set(0,vr?cy*(1-far):((sel>=0?cy+(I[sel].y-cy)*.85:cy)+(sel>=0&&phone?2:0))*(1-far),0);
 if(sel>=0)TG.lerp(I[sel].p,clS*ss(I[sel].a));
 cam.position.copy(TG).addScaledVector(DR,cdR);cam.up.set(0,1,0);cam.lookAt(TG);cam.rotateZ(vr?Math.PI/2:-roll*far);cam.updateMatrixWorld();
 if(anc){const xw=rayX(anc.px,anc.py);if(xw!=null&&!P3.size||xw!=null&&P3.size===2)tc=ttc=clampT(anc.t+xw/s,s);if(zs===tzs)anc=null}
@@ -595,8 +584,7 @@ f.o+=(to-f.o)*Math.min(1,dt*5);FF.p.set(f.x,f.y+Math.sin(f.ph)*rr,Math.cos(f.ph)
 f.h.unshift(FF.p.clone());if(f.h.length>11)f.h.pop();f.tr.forEach((m,q)=>{const p=f.h[q*2+2];m.visible=!!p&&f.o>.01;if(p){m.position.copy(p);m.scale.setScalar(u*.28*(1-q/5));m.material.opacity=.32*(1-q/5)*f.o}})})}
 // fils : principal, puis trois fils à partir de l'agriculture
 const r=.022+cdR*.0009,c4=x=>clamp(x,-400,400),xB=c4((tc-UB)*s-3),xN=c4(tc*s+3),xf=(tc-FT)*s-1;
-const xF=c4(xf);setW(wires[0],xB,0,Math.min(xN,xF),0,r);setW(wires[5],xF,0,xN,0,r*1.2);for(const k of[1,-1]){const a=k>0?1:3;setW(wires[a],xF,k*LY,xN,k*LY,r*1.2);setW(wires[a+1],xf-1.8,0,xf,k*LY,r*1.2);wires[a+1].visible=Math.abs(xf)<400}
-const xS=(tc-SPA)*s-1.5,xE=(tc-SPB)*s+1.5;setW(wires[6],c4(xS),-LY,c4(xE),-LY,r*1.2);setW(wires[7],xS-1.8,0,xS,-LY,r*1.2);wires[7].visible=Math.abs(xS)<400;setW(wires[8],xE,-LY,xE+1.8,0,r*1.2);wires[8].visible=Math.abs(xE)<400;
+setW(wires[0],xB,0,xN,0,r);
 sky.position.copy(cam.position);R.render(S,cam);
 $('ti').style.opacity=far>.85&&!(phone&&Ht<600)&&!$('cd').matches('.on,.ev')?1:0;
 // largeur de temps visible
@@ -613,14 +601,10 @@ const cls=[];if(clS<.3)for(let i=0;i<n;i++){const o=I[i];if(o.vis&&o.cnt&&i!==se
 BD.forEach((b,k)=>{const o=cls[k];let ok=false;if(o){const p=toS(V2.set(o.wx,o.y,0).addScaledVector(vr?RT:UP,vr?(o.l>0?-.7:.7)*sc*o.mj:.62*sc*o.mj)),t='+ '+o.cnt,w=14+t.length*7,q=vr?(o.l>0?[p[0]-w,p[1]-11,p[0],p[1]+11]:[p[0],p[1]-11,p[0]+w,p[1]+11]):[p[0]-w/2,p[1]-22,p[0]+w/2,p[1]];
 ok=p[2]<1&&q[1]>60&&q[3]<Ht-DKH-8&&!used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1]);if(ok){used.push(q);if(b.textContent!==t)b.textContent=t;b.style.transform=`translate(${q[0]|0}px,${q[1]|0}px)`}}b.style.visibility=ok?'visible':'hidden'});
 LB=[];const steep=vr||roll*far>.5,off=1.5+cdR*.02;
-// noms des fils : à la bifurcation, puis épinglés au bord gauche tant que le fil est à l'écran
 // pin : abscisse du fil (hauteur y) où son point à l'écran passe la valeur v (axe c : 0 = x croissant, 1 = y décroissant)
 const top=far<.85?112:66,pin=(y,c,v)=>{const f=x=>{V2.set(x,y,0);if(V.copy(V2).applyMatrix4(cam.matrixWorldInverse).z>-1)return NaN;const q=toS(V2);return c?-q[1]:q[0]};let a=xL-80,b=xR+12;if(!(f(b)>-1e9))return null;if(!(f(a)>-1e9)){let lo=a,hi=b;for(let k=0;k<30;k++){const m=(lo+hi)/2;f(m)>-1e9?hi=m:lo=m}a=hi}if(!(f(a)<v&&f(b)>v))return null;for(let k=0;k<24;k++){const m=(a+b)/2;f(m)<v?a=m:b=m}return(a+b)/2};
-const xS0=(tc-SPA)*s-1.5,xE0=(tc-SPB)*s+1.5;
-LL.forEach(o=>{const y=o.y,a0=o.sp?xS0:xf,e0=o.sp?xE0:xN;let xa=a0;if(!vr){const q=pin(y,0,16),u=pin(y,1,-(Ht-170));xa=Math.max(a0+.6,q==null?-1e9:q,u==null?-1e9:u)}
-const p=toS(V2.set(xa,y,0)),bx=vr?clamp(p[0]-o.w/2,4,W-o.w-4):p[0]+4,by=p[1]-(vr?40:32),ok=far<.5&&clS<.3&&Math.abs(xa)<300&&(vr?!o.sp||Math.abs(xa-a0)<1:xa<e0-6)&&p[2]<1&&bx>2&&bx+o.w<W-4&&by>top&&by<Ht-128;o.b.style.visibility=ok?'visible':'hidden';if(ok){o.b.style.transform=`translate(${bx|0}px,${by|0}px)`;used.push([bx,by,bx+o.w,by+22]);LB.push([bx,by,bx+o.w,by+22,o.b])}});
 for(const o of EB){let ok=false;const x1=Math.max((tc-o.A)*s,xL),x2=Math.min((tc-o.Z)*s,xR);
-if(x2>x1&&clS<.3){const m=(x1+x2)/2,e=m>xf?LY:0,pa=toS(V2.set(x1,0,0)),pb=toS(V2.set(x2,0,0));
+if(x2>x1&&clS<.3){const m=(x1+x2)/2,e=0,pa=toS(V2.set(x1,0,0)),pb=toS(V2.set(x2,0,0));
 if(Math.hypot(pb[0]-pa[0],pb[1]-pa[1])>(steep?30:o.w*.5))for(const side of[-1,1]){const p0=toS(V2.set(m,0,0)),p=toS(V2.set(m,side*e,0).addScaledVector(UP,steep?0:side*off));if(p[2]>1)break;
 const dr=e?(p[0]>=p0[0]?1:-1):-side,bx=steep?(dr>0?p[0]+16:p[0]-o.w-16):p[0]-o.w/2,by=p[1]-(steep?13:side<0?4:24),q=[bx,by,bx+o.w,by+26,o.b];
 ok=bx>2&&bx+o.w<W-2&&by>(steep&&side>0?130:top)&&by<Ht-128&&!used.some(u=>q[0]<u[2]&&q[2]>u[0]&&q[1]<u[3]&&q[3]>u[1])&&!coins.some(u=>q[0]+8<u[2]&&q[2]-8>u[0]&&q[1]+8<u[3]&&q[3]-8>u[1]);if(ok){used.push(q);LB.push(q);o.b.style.transform=`translate(${bx|0}px,${by-9|0}px)`;break}}}
@@ -631,10 +615,8 @@ for(const i of cand){if(k>=TL.length)break;const o=I[i],p=toS(V2.set(o.wx,o.y,0)
 const t=o.e[2].length>26?o.e[2].slice(0,25)+'…':o.e[2];if(el.dataset.i!==''+i){el.dataset.i=i;el.innerHTML=`<i>${o.e[0]}</i>${t}`;el.classList.toggle('mj',!!o.e[4])}const w=el.offsetWidth,eh=el.offsetHeight,bx=p[0]-w/2,by=p[1]+(o.rp||r*.4)+6,qq=[bx,by,bx+w,by+eh];
 if(bx<4||bx+w>W-4||by<top||by+eh>Ht-DKH-18||used.some(u=>qq[0]<u[2]&&qq[2]>u[0]&&qq[1]<u[3]&&qq[3]>u[1])||coins.some(u=>qq[0]<u[2]&&qq[2]>u[0]&&qq[1]<u[3]&&qq[3]>u[1]&&!(Math.abs((u[0]+u[2])/2-p[0])<2&&Math.abs((u[1]+u[3])/2-p[1])<2)))continue;
 used.push(qq);el.style.transform=`translate(${bx|0}px,${by|0}px)`;el.style.visibility='visible';k++}}for(;k<TL.length;k++)TL[k].style.visibility='hidden'}
-// sélecteur de fils (téléphone) : les fils présents à la date courante, dans l'ordre où ils apparaissent à l'écran
-{const t=sel>=0?I[sel].ya:tc,L=far>.85?[]:t<=FT?[[-1,false,'Constructions'],[0,false,'Sciences'],[1,false,'Histoire']]:has(-1,true,t)?[[-1,true,'Espèces'],[0,false,'Événements']]:[],cur=sel>=0?I[sel].l+'/'+I[sel].sp:'',key=phone?L.map(x=>x[0]+'/'+x[1]).join()+'|'+cur:'';
-if(key!==lpK){lpK=key;const el=$('lp');el.hidden=!key||!L.length;el.innerHTML=L.map(x=>`<button type="button" data-l="${x[0]}" data-s="${x[1]?1:''}" aria-pressed="${cur===x[0]+'/'+x[1]}">${x[2]}</button>`).join('');
-const h=Ht-$('dk').getBoundingClientRect().top;if(h>0&&h<Ht/2){DKH=h;$('v3').style.setProperty('--dock',Math.round(h)+'px')}}}
+// hauteur du dock (téléphone)
+{const key=phone?'1':'';if(key!==lpK){lpK=key;const h=Ht-$('dk').getBoundingClientRect().top;if(h>0&&h<Ht/2){DKH=h;$('v3').style.setProperty('--dock',Math.round(h)+'px')}}}
 // époque en cours, en haut à gauche dès qu'on n'est plus en vue d'ensemble
 {let ej=0;if(sel>=0)ej=I[sel].j;else while(ej<9&&tc<EA[ej+1])ej++;if(ej!==epJ){epJ=ej;$('ep').innerHTML=`<span style="color:${KC[ej]}">${E[ej].n}</span><i>${E[ej].p}</i>`}$('ep').style.opacity=far<.85?1:0;
 // titre d'époque façon cinéma en entrant dans une époque
