@@ -44,16 +44,17 @@
       }
     },
     "evenement": {
-      "description": "[date affichée, catégorie, titre, texte, majeur ?]",
+      "description": "[date affichée, catégorie, titre, texte, majeur ?, thèmes ?]",
       "type": "array",
       "minItems": 4,
-      "maxItems": 5,
+      "maxItems": 6,
       "prefixItems": [
         { "$ref": "#/$defs/texte", "description": "Date affichée (formes : docs/format-evenements.md § 4.1)" },
         { "enum": ["U", "V", "H", "T", "S", "C"], "description": "U Univers et Terre, V Vivant, H Humanité, T Histoire, S Science, C Construction" },
         { "$ref": "#/$defs/texte", "description": "Titre, unique dans le fichier" },
         { "$ref": "#/$defs/texte", "description": "Texte, une ou deux phrases" },
-        { "enum": [1, true], "description": "Événement majeur" }
+        { "enum": [0, 1, true, false], "description": "Événement majeur (1) ou non (0, à écrire si des thèmes suivent)" },
+        { "type": "string", "pattern": "^(?!.*(.).*\\1)[EMA]+$", "description": "Thèmes : E Espèces, M Médecine, A Espace (par ex. \"EM\")" }
       ]
     }
   }

@@ -2,8 +2,8 @@
 // Données de la frise : lues dans evenements.json.
 
 /**
- * Un événement : [date affichée, catégorie, titre, texte, majeur ?]
- * @typedef {[string, string, string, string, (number|boolean)?]} Evenement
+ * Un événement : [date affichée, catégorie, titre, texte, majeur ?, thèmes ?] (thèmes : codes de THEMES, par ex. "EM")
+ * @typedef {[string, string, string, string, (number|boolean)?, string?]} Evenement
  */
 /**
  * Une époque : nom, période, accroche, fond et texte (vue liste), SVG d'illustration, événements.
@@ -16,6 +16,9 @@
 
 /** Catégories : U Univers et Terre, V Vivant, H Humanité, T Histoire, S Science, C Construction. @type {Record<string,string>} */
 export const CATEGORIES={U:'Univers et Terre',V:'Vivant',H:'Humanité',T:'Histoire',S:'Science',C:'Construction'};
+
+/** Thèmes, transversaux aux catégories : E Espèces (apparition des groupes du vivant), M Médecine, A Espace. @type {Record<string,string>} */
+export const THEMES={E:'Espèces',M:'Médecine',A:'Espace'};
 
 export const AGE_UNIVERS=13.8e9,AUJOURDHUI=2026;
 

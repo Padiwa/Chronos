@@ -67,7 +67,7 @@ Aucune autre clé.
 
 ## 4. Événements
 
-Un événement est un **tableau** de 4 ou 5 éléments (forme compacte, une ligne par événement) :
+Un événement est un **tableau** de 4 à 6 éléments (forme compacte, une ligne par événement) :
 
 ```json
 ["≈ 3,2 M d'années", "H", "Lucy", "Cette australopithèque d'Éthiopie marche debout, avec un cerveau d'environ un tiers du nôtre.", 1]
@@ -79,7 +79,8 @@ Un événement est un **tableau** de 4 ou 5 éléments (forme compacte, une lign
 | 1 | catégorie | `U` `V` `H` `T` `S` `C` | § 4.2 |
 | 2 | titre | texte non vide | **unique** dans tout le fichier (clé de `wikipedia` et du cache d'images) ; devrait tenir en 40 caractères |
 | 3 | texte | texte non vide | une ou deux phrases, en français ; devrait tenir en 180 caractères (hauteur de la fiche) |
-| 4 | majeur | `1` (ou `true`), facultatif | nœud plus gros, en or, avec halo ; à réserver aux grands jalons (environ 1 sur 8) |
+| 4 | majeur | `1` ou `0` (ou `true` / `false`), facultatif | `1` : nœud plus gros, en or, avec halo ; à réserver aux grands jalons (environ 1 sur 8). Écrire `0` quand des thèmes suivent |
+| 5 | thèmes | texte de codes, facultatif | § 4.3, par ex. `"E"` ou `"EM"` |
 
 - L'événement **doit** être rangé dans l'époque qui le contient : elle donne sa couleur et son époque à l'écran.
 - Dans une époque, et d'une époque à la suivante, les événements **devraient** être dans l'ordre chronologique (du plus ancien au plus récent). La vue 3D retrie d'elle-même ; la vue liste les affiche dans l'ordre du fichier.
@@ -118,6 +119,18 @@ La date est le texte affiché. Le site en déduit la position par `anneesAvant()
 
 Les noms viennent de `CATEGORIES` (`js/donnees.js`). Une nouvelle catégorie demande de modifier le script (catégories, couleurs, filtres et la classe CSS de la vue liste).
 
+### 4.3 Thèmes
+
+Les thèmes traversent les catégories : un événement a une seule catégorie, mais zéro, un ou plusieurs thèmes. Ils ont leur propre rangée de filtres (« Thèmes », sous la pilule), cumulables entre eux ; combinés aux catégories, un événement s'affiche s'il est dans l'une des catégories cochées **et** porte l'un des thèmes cochés. Ils ne changent ni la couleur ni la place du nœud.
+
+| Code | Nom (filtres) | Ce qu'il regroupe |
+|---|---|---|
+| `E` | Espèces | apparition d'un groupe du vivant ou d'une espèce fossile (premières araignées, Lucy…) |
+| `M` | Médecine | découvertes et progrès médicaux, grandes épidémies |
+| `A` | Espace | cosmologie, astronomie, exploration spatiale |
+
+Codes sans doublon, dans n'importe quel ordre. Les noms viennent de `THEMES` (`js/donnees.js`) ; un nouveau thème s'y ajoute (le filtre suit tout seul), ainsi que dans le schéma et le script de validation.
+
 ## 5. Table `wikipedia`
 
 ```json
@@ -142,6 +155,6 @@ Les noms viennent de `CATEGORIES` (`js/donnees.js`). Une nouvelle catégorie dem
 À spécifier en version 2, sans toucher au rendu :
 
 - **Crédits d'image** : une table `images` (titre → `{fichier, auteur, licence, source}`), images hébergées dans `assets/`, licences libres uniquement (domaine public, CC0, CC BY, CC BY-SA), toujours mises en cache dans IndexedDB.
-- **Incertitude** : un 6ᵉ élément facultatif (objet `{debat: true}`…) plutôt qu'un changement de forme des événements.
+- **Incertitude** : un 7ᵉ élément facultatif (objet `{debat: true}`…) plutôt qu'un changement de forme des événements.
 
 Une évolution ne doit pas rendre invalide un fichier version 1 : nouvelles clés et nouveaux éléments facultatifs seulement.

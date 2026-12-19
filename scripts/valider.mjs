@@ -1,7 +1,7 @@
 // Valide evenements.json selon docs/format-evenements.md.
 // Usage : node scripts/valider.mjs [fichier]   (code de sortie 1 s'il y a une erreur)
 import {readFileSync} from 'node:fs';
-import {CATEGORIES, AGE_UNIVERS, AUJOURDHUI, anneesAvant} from '../js/donnees.js';
+import {CATEGORIES, THEMES, AGE_UNIVERS, AUJOURDHUI, anneesAvant} from '../js/donnees.js';
 
 const EPOQUES = ['Le cosmos', 'La Terre primitive', 'Le Paléozoïque', 'Le Mésozoïque', "Des primates à l'homme",
   'Premiers bâtisseurs et Antiquité', 'Moyen Âge', 'Révolution scientifique', "L'âge industriel", 'Notre époque'];
@@ -51,11 +51,12 @@ else {
     if (!Array.isArray(ep.e) || !ep.e.length) return err(`${ou} : « e » doit contenir au moins un événement`);
     ep.e.forEach((e, i) => {
       const lieu = `${ou}, événement ${i + 1}${Array.isArray(e) && typeof e[2] === 'string' ? ` (${e[2]})` : ''}`;
-      if (!Array.isArray(e) || e.length < 4 || e.length > 5) return err(`${lieu} : tableau de 4 ou 5 éléments attendu`);
-      const [date, cat, titre, texte, majeur] = e;
+      if (!Array.isArray(e) || e.length < 4 || e.length > 6) return err(`${lieu} : tableau de 4 à 6 éléments attendu`);
+      const [date, cat, titre, texte, majeur, th] = e;
       if (!e.slice(0, 4).every(estTexte)) return err(`${lieu} : date, catégorie, titre et texte doivent être des textes non vides`);
       if (!(cat in CATEGORIES)) err(`${lieu} : catégorie « ${cat} » inconnue (${Object.keys(CATEGORIES).join(' ')})`);
-      if (e.length === 5 && majeur !== 1 && majeur !== true) err(`${lieu} : 5ᵉ élément : 1 ou true attendu`);
+      if (e.length >= 5 && ![0, 1, true, false].includes(majeur)) err(`${lieu} : 5ᵉ élément (majeur) : 0 ou 1 attendu`);
+      if (e.length === 6 && (typeof th !== 'string' || !th || [...th].some((k, n) => !(k in THEMES) || th.indexOf(k) !== n))) err(`${lieu} : 6ᵉ élément (thèmes) : codes ${Object.keys(THEMES).join(' ')}, sans doublon, par ex. "EM"`);
       if (titres.has(titre)) err(`${lieu} : titre déjà utilisé (${titres.get(titre)})`); else titres.set(titre, ou);
       if (titre.length > 40) avert(`${lieu} : titre de ${titre.length} caractères (40 conseillés)`);
       if (texte.length > 180) avert(`${lieu} : texte de ${texte.length} caractères (180 conseillés)`);
