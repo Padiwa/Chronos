@@ -32,8 +32,7 @@ const estTexte = v => typeof v === 'string' && v.trim() !== '';
 const couleur = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
 
 if (typeof D !== 'object' || D === null || Array.isArray(D)) { console.error('✗ la racine doit être un objet'); process.exit(1); }
-for (const k of Object.keys(D)) if (!['$schema', 'epoques', 'especes', 'wikipedia', 'images'].includes(k)) avert(`clé inconnue à la racine : ${k} (ignorée par le site)`);
-if (D.especes !== undefined && !(Array.isArray(D.especes) && D.especes.every(v => typeof v === 'string'))) err('especes : tableau de textes attendu');
+for (const k of Object.keys(D)) if (!['$schema', 'epoques', 'wikipedia', 'images'].includes(k)) avert(`clé inconnue à la racine : ${k} (ignorée par le site)`);
 const wiki = D.wikipedia;
 if (typeof wiki !== 'object' || wiki === null || Array.isArray(wiki)) err('wikipedia : objet attendu');
 

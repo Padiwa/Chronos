@@ -11,7 +11,7 @@
  */
 /**
  * Contenu de evenements.json.
- * @typedef {{epoques:Epoque[], especes:string[], wikipedia:Record<string,string>, images?:Record<string,Image>}} Donnees
+ * @typedef {{epoques:Epoque[], wikipedia:Record<string,string>, images?:Record<string,Image>}} Donnees
  */
 /**
  * Image libre d'un événement (produite par scripts/images.py).

@@ -20,7 +20,6 @@ Le mot **doit** marque une règle obligatoire (le script signale une erreur pour
 {
   "$schema": "./evenements.schema.json",
   "epoques": [ … ],
-  "especes": [ … ],
   "wikipedia": { … }
 }
 ```
@@ -31,7 +30,6 @@ Le mot **doit** marque une règle obligatoire (le script signale une erreur pour
 | `epoques` | tableau de 10 époques | oui | tout le contenu de la frise (§ 3) |
 | `wikipedia` | objet titre → article | oui | article de Wikipédia en français de chaque événement (§ 5) |
 | `images` | objet titre → image | non | image libre de chaque événement et ses crédits (§ 6) ; sans elle, aucune image |
-| `especes` | tableau de textes | non | héritage de l'ancien fil « Espèces » ; n'est plus lu |
 
 Toute autre clé est ignorée par le site ; le script de validation la signale.
 

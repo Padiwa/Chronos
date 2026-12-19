@@ -15,11 +15,6 @@
       "maxItems": 10,
       "items": { "$ref": "#/$defs/epoque" }
     },
-    "especes": {
-      "description": "Héritage de l'ancien fil « Espèces » : n'est plus lu.",
-      "type": "array",
-      "items": { "type": "string" }
-    },
     "images": {
       "description": "Titre exact d'un événement → image libre et ses crédits. Générée par scripts/images.py.",
       "type": "object",
