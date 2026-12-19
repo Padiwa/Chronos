@@ -21,8 +21,8 @@
 /** Catégories : U Univers et Terre, V Vivant, H Humanité, T Histoire, S Science, C Construction. @type {Record<string,string>} */
 export const CATEGORIES={U:'Univers et Terre',V:'Vivant',H:'Humanité',T:'Histoire',S:'Science',C:'Construction'};
 
-/** Thèmes, transversaux aux catégories : E Espèces (apparition des groupes du vivant), M Médecine, A Espace (astronomie, conquête spatiale), R Aéronautique, O Automobile (marques et modèles), I Informatique. @type {Record<string,string>} */
-export const THEMES={E:'Espèces',M:'Médecine',A:'Espace',R:'Aéronautique',O:'Automobile',I:'Informatique'};
+/** Thèmes, transversaux aux catégories : E Espèces (apparition des groupes du vivant), M Médecine, A Espace (astronomie, conquête spatiale), R Aéronautique, O Automobile (marques et modèles), I Informatique, F Mode. @type {Record<string,string>} */
+export const THEMES={E:'Espèces',M:'Médecine',A:'Espace',R:'Aéronautique',O:'Automobile',I:'Informatique',F:'Mode'};
 
 export const AGE_UNIVERS=13.8e9,AUJOURDHUI=2026;
 
