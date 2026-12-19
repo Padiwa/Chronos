@@ -122,7 +122,7 @@ Les noms viennent de `CATEGORIES` (`js/donnees.js`). Une nouvelle catégorie dem
 
 ### 4.3 Thèmes
 
-Les thèmes traversent les catégories : un événement a une seule catégorie, mais zéro, un ou plusieurs thèmes. Ils ont leur propre rangée de filtres (« Thèmes », sous la pilule), cumulables entre eux ; combinés aux catégories, tout s'additionne : un événement s'affiche s'il est dans l'une des catégories cochées **ou** porte l'un des thèmes cochés ; rien de coché (ou « Tout ») = tout s'affiche. Les groupes du vivant n'ont pas de thème : ils sont dans la catégorie `V` (ou `H` pour la lignée humaine). Ils ne changent ni la couleur ni la place du nœud.
+Les thèmes traversent les catégories : un événement a une seule catégorie, mais zéro, un ou plusieurs thèmes. Leurs boutons suivent ceux des catégories dans la même barre de filtres (après un filet) ; tout s'additionne : un événement s'affiche s'il est dans l'une des catégories cochées **ou** porte l'un des thèmes cochés ; rien de coché (ou « Tout ») = tout s'affiche. Les groupes du vivant n'ont pas de thème : ils sont dans la catégorie `V` (ou `H` pour la lignée humaine). Ils ne changent ni la couleur ni la place du nœud.
 
 | Code | Nom (filtres) | Ce qu'il regroupe |
 |---|---|---|

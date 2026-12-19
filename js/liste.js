@@ -15,19 +15,21 @@ $('m').innerHTML=epoques.map(r=>`<section class="era" style="--b:${r.b};--c:${r.
 const filtres=new Set(),themes=new Set();
 /** @type {[HTMLElement,string][]} */
 const lignesListe=[.../** @type {NodeListOf<HTMLElement>} */(document.querySelectorAll('.ev li'))].map(l=>[l,sansAccents(l.textContent)]);
-$('fl').innerHTML=Object.entries({'':'Tout',...CATEGORIES,C:'Constructions'}).map(([k,v])=>`<button data-k="${k}" aria-pressed="${!k}">${v}</button>`).join('');
-$('th').innerHTML='<span>Thèmes</span>'+Object.entries(THEMES).map(([k,v])=>`<button data-k="${k}" aria-pressed="false">${v}</button>`).join('');
+// une seule barre : « Tout », les catégories, puis les thèmes (séparés d'un filet) ; tout s'additionne
+const bouton=([k,v])=>`<button data-k="${k}" aria-pressed="${!k}">${v}</button>`;
+$('fl').innerHTML=Object.entries({'':'Tout',...CATEGORIES,C:'Constructions'}).map(bouton).join('')+'<span class="sep" aria-hidden="true"></span>'+Object.entries(THEMES).map(bouton).join('');
 /** @param {boolean} [cadrer] */
 const appliquerFiltres=(cadrer=false)=>{const q=sansAccents($('q').value.trim());let n=0;for(const[l,t]of lignesListe){const lt=l.dataset.t||'',ok=(!filtres.size&&!themes.size||filtres.has(l.classList[0])||[...themes].some(k=>lt.includes(k)))&&t.includes(q);l.hidden=!ok;n+=+ok}
 for(const s of /** @type {NodeListOf<HTMLElement>} */(document.querySelectorAll('.era')))s.hidden=!s.querySelector('li:not([hidden])');$('no').hidden=n>0;
 surFiltre(q,cadrer);
 if(!document.body.classList.contains('d3')&&$('m').getBoundingClientRect().top<0)$('m').scrollIntoView()};
-// filtres cumulables : chaque catégorie s'ajoute ou se retire ; « Tout » (ou toutes cochées) remet tout
-$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(!k){filtres.clear();themes.clear();for(const x of $('th').querySelectorAll('button'))x.setAttribute('aria-pressed','false')}else{filtres.has(k)?filtres.delete(k):filtres.add(k);if(filtres.size===Object.keys(CATEGORIES).length)filtres.clear()}majTout();appliquerFiltres(true)};
-// thèmes cumulables comme les catégories : tout s'additionne, un événement passe s'il est dans l'une des catégories cochées ou porte l'un des thèmes cochés
-$('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k||'';themes.has(k)?themes.delete(k):themes.add(k);b.setAttribute('aria-pressed',''+themes.has(k));majTout();appliquerFiltres(true)};
-// « Tout » n'est allumé que si rien n'est coché, ni catégorie ni thème
-const majTout=()=>{for(const x of $('fl').children)x.setAttribute('aria-pressed',''+(/** @type {HTMLElement} */(x).dataset.k?filtres.has(/** @type {HTMLElement} */(x).dataset.k||''):!filtres.size&&!themes.size))};
+// filtres cumulables : un événement passe s'il est dans l'une des catégories cochées ou porte l'un des thèmes cochés ; « Tout » efface tout
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+if(!k){filtres.clear();themes.clear()}else{const g=k in THEMES?themes:filtres;g.has(k)?g.delete(k):g.add(k)}
+for(const x of /** @type {NodeListOf<HTMLElement>} */($('fl').querySelectorAll('button'))){const c=x.dataset.k||'';x.setAttribute('aria-pressed',''+(c?filtres.has(c)||themes.has(c):!filtres.size&&!themes.size))}
+appliquerFiltres(true)};
+// la molette fait défiler la barre horizontalement quand elle déborde
+$('fl').addEventListener('wheel',e=>{const f=$('fl');if(f.scrollWidth>f.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){f.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 $('q').oninput=()=>appliquerFiltres();
 // spirale : longueur d'arc proportionnelle au temps
 const spirale=[];let longueurSpirale=0;for(let i=0;i<=3000;i++){const a=i/3000*Math.PI*5.5,r=20+a*9,x=205+r*Math.cos(a),y=200+r*Math.sin(a);if(i){const p=spirale[i-1];longueurSpirale+=Math.hypot(x-p[0],y-p[1])}spirale.push([x,y,longueurSpirale])}
