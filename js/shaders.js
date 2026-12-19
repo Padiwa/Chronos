@@ -50,9 +50,9 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*bruit(p);p=p*2.03+ve
 mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
 // trait sur les niveaux entiers de v (épaisseur w en pixels) + halo
 float niv(float v,float w){float d=abs(fract(v-.5)-.5)/max(fwidth(v),1e-4);return 1.-smoothstep(0.,w,d);}
-float trait(float v){return niv(v,1.1)+.22*niv(v,7.);}
+float trait(float v){return niv(v,.6)+.1*niv(v,5.);}
 // trait sur le zéro d'une distance d
-float bord(float d){float k=abs(d)/max(fwidth(d),1e-4);return 1.-smoothstep(0.,1.1,k)+.22*(1.-smoothstep(0.,7.,k));}
+float bord(float d){float k=abs(d)/max(fwidth(d),1e-4);return 1.-smoothstep(0.,.6,k)+.1*(1.-smoothstep(0.,5.,k));}
 vec2 cellule(vec2 i,float t){vec2 h=h22(i);return .5+.38*sin(h*6.2831+t*(.3+.4*h));}
 float voro(vec2 p,float t){vec2 i=floor(p),f=fract(p);float d1=8.,d2=8.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(float(x),float(y)),r=o+cellule(i+o,t)-f;float d=dot(r,r);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}return sqrt(d2)-sqrt(d1);}
 float triangle(vec2 p){const float k=1.7320508;p.x=abs(p.x)-1.;p.y=p.y+1./k;if(p.x+k*p.y>0.)p=vec2(p.x-k*p.y,-k*p.x-p.y)/2.;p.x-=clamp(p.x,-2.,0.);return -length(p)*sign(p.y);}
@@ -77,9 +77,9 @@ else if(j==8){float k=floor(p.y*20.),ph=sin(p.x*5.-t*1.8+k*.9),sq=ph/sqrt(ph*ph+
 float L=trait(v),hi=step(.75,h21(vec2(k,3.)));l=mix(vec3(.75,.5,.32),vec3(1.,.6,.25),hi)*L*(.22+.4*hi);f=mix(vec3(.05,.04,.035),vec3(.1,.075,.06),uv.y);}
 else{float hz=.42;vec3 s=vec3(0.);if(uv.y<hz){float z=1./max(hz-uv.y,.004)*.18;float gx=p.x*z*4.,gz=z*3.+t*.9;s+=vec3(.25,.7,1.)*(trait(gx)+trait(gz))*.7*smoothstep(0.,.25,hz-uv.y);}
 else{float k=floor(p.y*40.),sp=.3+h21(vec2(k,1.))*1.4,on=step(.35,h21(vec2(k,2.)));float fr=fract(p.x*(2.+4.*h21(vec2(k,4.)))-t*sp),da=smoothstep(.55,.97,fr)*step(fr,.985);
-s+=mix(vec3(.3,.8,1.),vec3(.9,.4,1.),h21(vec2(k,5.)))*(niv(p.y*40.,1.3)+.3*niv(p.y*40.,6.))*on*da*1.8*smoothstep(hz,hz+.25,uv.y);}
+s+=mix(vec3(.3,.8,1.),vec3(.9,.4,1.),h21(vec2(k,5.)))*(niv(p.y*40.,1.3)+.3*niv(p.y*40.,6.))*on*da*.9*smoothstep(hz,hz+.25,uv.y);}
 l=s;f=mix(vec3(.01,.01,.04),vec3(.04,.01,.07),uv.y);}
-return vec4(f*.94+l*uO,1.);}
+return vec4(f*.94+l*uO*.75,1.);}
 void main(){vec2 uv=gl_FragCoord.xy/uR,p=(gl_FragCoord.xy-.5*uR)/uR.y;p.x-=uSh*.0025;float t=uT;vec3 c=vec3(0.);float A=0.;
 for(int j=1;j<10;j++){float w=uW[j];if(w>.003){c+=w*motif(j,p,uv,t).rgb;A+=w;}}
 A=min(A,1.)*.94;gl_FragColor=vec4(c,A);}`;
