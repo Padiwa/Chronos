@@ -90,7 +90,7 @@ let densite=Math.min(devicePixelRatio||1,2);rendu.setPixelRatio(densite);
 const bornerTemps=(t,s)=>{const a=tanDemiFov*camera.aspect,m=(.4+.45*recul)*distBase*(a+(demiChamp-a)*recul)/s;return borner(t,Math.min(tBigBang/2,m),Math.max(tBigBang/2,tBigBang-m))};
 // survol à la souris (apercu.js)
 const {apercu,survol}=creerApercu(pieces,()=>({zoneFiche,largeur,hauteur,hauteurDock}));
-const choisir=i=>{if(i===choix)return;choix=i;aEmpiler=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on','ev','sp');fumee.st='off';fumee.o=null;grosPlanCible=0;return}$('cd').hidden=false;illustration(pieces[i].e[2]).then(()=>fiche.precharger(i))};
+const choisir=i=>{if(i===choix)return;choix=i;aEmpiler=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on','vap','sp');fumee.st='off';fumee.o=null;grosPlanCible=0;return}$('cd').hidden=false;illustration(pieces[i].e[2]).then(()=>fiche.precharger(i))};
 const interrompre=()=>{vol=null;if(!aideVue){aideVue=true;$('hn').hidden=true}};
 // vol vers (u1 : temps déformé, z1 : log de l'échelle) le long du chemin « optimal » de van Wijk & Nuij (2003) :
 // pour aller loin, on dézoome puis on rezoome, au lieu de faire défiler la scène à toute vitesse. VW = largeur visible (unités 3D)
@@ -230,7 +230,7 @@ noeuds.maj({hauteur,densite,camera,sc,choix,calme,now,dt,versEcran});
 const r=.022+distCam*.0009,c4=x=>borner(x,-400,400),xB=c4((tCentre-tBigBang)*s-3),xN=c4(tCentre*s+3);
 poserFil(fil,xB,0,xN,0,r);
 decor.suivre(camera);rendu.render(scene,camera);
-$('ti').style.opacity=recul>.85&&!(telephone&&hauteur<600)&&!$('cd').matches('.on,.ev')?1:0;
+$('ti').style.opacity=recul>.85&&!(telephone&&hauteur<600)&&!$('cd').matches('.on,.vap')?1:0;
 // largeur de temps visible
 const xs=[abscisseSous(0,hauteur/2),abscisseSous(largeur,hauteur/2),abscisseSous(largeur/2,70),abscisseSous(largeur/2,hauteur-90)].filter(v=>v!=null),xL=Math.min(...xs),xR=Math.max(...xs);
 if(xs.length>1&&xR>xL)largeurVue=xR-xL;
@@ -251,7 +251,7 @@ decor.fondre(recul>.85?0:ej,dt,calme,rendu,distCam,recul)}
 // Contenu et position changent pendant qu'elle est invisible : pas de saut ni de long trait vers une pièce qui défile.
 {let ok=choix>=0&&!vol&&!pointeurs.size&&!rail.on&&Math.abs(elan)<.05&&Math.abs(tCible-tCentre)*s<.4&&Math.abs(zLogCible-zLog)<.08&&piecePosee;
 if(ok){const q=versEcran(pieces[choix].p);ok=q[2]<1&&q[0]>0&&q[0]<largeur&&q[1]>60&&q[1]<hauteur-hauteurDock+12}poseDepuis=ok?poseDepuis||now:0;const on=ok&&now-poseDepuis>(calme?100:220);
-if(on&&!fiche.aJour(choix))fiche.remplir();{const c=$('cd'),was=c.classList.contains('on');if(on!==was){if(on){c.classList.remove('ev');fumee.pop=true;fumee.st='in'}else{c.classList.add('ev');fumee.st=fumee.st==='off'?'off':'out';if(fumee.st==='off')c.classList.remove('ev')}fumee.ts=performance.now();relancerFumee()}c.classList.toggle('on',on)}if(!on)zoneFiche=null}
+if(on&&!fiche.aJour(choix))fiche.remplir();{const c=$('cd'),was=c.classList.contains('on');if(on!==was){if(on){c.classList.remove('vap');fumee.pop=true;fumee.st='in'}else{c.classList.add('vap');fumee.st=fumee.st==='off'?'off':'out';if(fumee.st==='off')c.classList.remove('vap')}fumee.ts=performance.now();relancerFumee()}c.classList.toggle('on',on)}if(!on)zoneFiche=null}
 // fiche rangée sur la moitié gauche ; la caméra décale la scène (VXO) pour poser la pièce choisie au tiers droit, ses voisines visibles autour
 if(choix>=0&&!telephone&&$('cd').classList.contains('on')){const c=$('cd'),w=c.offsetWidth||460,h=c.offsetHeight,l=Math.round(Math.max(32,largeur*.07)),t=borner((hauteur-hauteurDock-h)/2+24,212,Math.max(212,hauteur-hauteurDock-h-16));c.style.transform=`translate(${l|0}px,${t|0}px)`;zoneFiche=[l-6,t-6,l+w+6,t+h+6]}
 // la fiche jaillit de la pièce et grandit jusqu'à sa place, au premier plan ; elle laisse passer les clics (sauf ses liens)

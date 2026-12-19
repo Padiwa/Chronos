@@ -111,10 +111,10 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 
 /* fiche de la pièce choisie */
 #cd{position:absolute;left:0;top:0;width:min(500px,62% - 40px);padding:var(--space-md) var(--space-lg) var(--space-lg);border:0;border-radius:var(--radius-card);background:none;color:var(--color-ink);pointer-events:none;user-select:text;visibility:hidden}
-#cd.on,#cd.ev{visibility:visible}
+#cd.on,#cd.vap{visibility:visible}
 /* la fiche est posée sur une fumée (canevas .sm, plus large que la fiche pour les volutes) ; le texte apparaît et s'efface en fondu */
 #cd .sm{position:absolute;left:calc(-1 * var(--smoke-pad));top:calc(-1 * var(--smoke-pad));width:calc(100% + 2 * var(--smoke-pad));height:calc(100% + 2 * var(--smoke-pad));pointer-events:none}
-#cd .cx,#cd .cr{position:relative;transition:opacity var(--dur-smoke) var(--ease-out),filter var(--dur-smoke) var(--ease-out),transform var(--dur-smoke) var(--ease-out)}html.js #cd:not(.on) .cx,html.js #cd:not(.on) .cr{opacity:0;filter:blur(10px);transform:translateY(8px)}html.js #cd.ev:not(.on) .cx,html.js #cd.ev:not(.on) .cr{filter:blur(12px);transform:translateY(-18px);transition-duration:var(--dur-short)}html.js #cd.on.sp .cx,html.js #cd.on.sp .cr{opacity:0;transition:none}
+#cd .cx,#cd .cr{position:relative;transition:opacity var(--dur-smoke) var(--ease-out),filter var(--dur-smoke) var(--ease-out),transform var(--dur-smoke) var(--ease-out)}html.js #cd:not(.on) .cx,html.js #cd:not(.on) .cr{opacity:0;filter:blur(10px);transform:translateY(8px)}html.js #cd.vap:not(.on) .cx,html.js #cd.vap:not(.on) .cr{filter:blur(12px);transform:translateY(-18px);transition-duration:var(--dur-short)}html.js #cd.on.sp .cx,html.js #cd.on.sp .cr{opacity:0;transition:none}
 #cd .t{display:flex;justify-content:flex-end;padding-right:88px;align-items:baseline;gap:var(--space-sm);padding-bottom:var(--space-sm);border-bottom:var(--rule-hair) solid var(--color-rule);font:500 var(--text-sm)/1.3 var(--font-body);color:var(--color-muted)}#cd .t span+span{flex:none;font-variant-numeric:tabular-nums}
 #cd .t em{font-style:normal;margin-right:var(--space-xs);padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent)}
 #cd b{display:block;margin-top:var(--space-sm);font:600 var(--text-2xl)/1.15 var(--font-display);color:var(--color-accent)}#cd b span{display:block;margin-left:0;font-weight:500;color:var(--color-muted);font:500 var(--text-md)/1.3 var(--font-body)}

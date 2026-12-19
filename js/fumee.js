@@ -24,7 +24,7 @@ const el=now-fumee.ts,t=fumee.calme?0:now/1000;let K=6,up=0;
 // passage : tk va de 0 (rien) à 1 (fumée formée) ; des volutes naissent dans un bruit turbulent, côté étoile d'abord, et s'épaississent ;
 // en sortie, la fumée se troue, s'étire et monte en filaments (wa : force de la turbulence, up : montée)
 let O=null,tk=1,wa=0;if(fumee.st==='in'){const k=fumee.calme?1:Math.min(1,el/520);tk=k;O=fumee.o;if(k>=1){fumee.st='on';fumee.o=null}}
-else if(fumee.st==='out'){const k=fumee.calme?1:Math.min(1,el/420);tk=1-k;wa=k;up=70*k*k;if(k>=1){fumee.st='off';cd.classList.remove('ev');c.getContext('2d').clearRect(0,0,cw,ch);return}}
+else if(fumee.st==='out'){const k=fumee.calme?1:Math.min(1,el/420);tk=1-k;wa=k;up=70*k*k;if(k>=1){fumee.st='off';cd.classList.remove('vap');c.getContext('2d').clearRect(0,0,cw,ch);return}}
 // grille plus fine pendant les passages, pour des volutes sans marches
 const gw=tk<1&&!fumee.calme?GRILLE*2:GRILLE,GH=Math.max(16,Math.min(gw*1.1,Math.round(gw*h/w)));for(const M of[masqueFumee,masqueImage])if(M.h!==GH||M.w!==gw){M.c=document.createElement('canvas');M.c.width=gw;M.c.height=GH;M.x=M.c.getContext('2d');M.d=M.x.createImageData(gw,GH);M.h=GH;M.w=gw}
 const DM=O?Math.hypot(Math.max(O[0],w-O[0]),Math.max(O[1],h-O[1])):1;
