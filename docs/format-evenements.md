@@ -81,7 +81,7 @@ Un événement est un **tableau** de 4 à 6 éléments (forme compacte, une lign
 | 2 | titre | texte non vide | **unique** dans tout le fichier (clé de `wikipedia` et du cache d'images) ; devrait tenir en 40 caractères |
 | 3 | texte | texte non vide | une ou deux phrases, en français ; devrait tenir en 180 caractères (hauteur de la fiche) |
 | 4 | majeur | `1` ou `0` (ou `true` / `false`), facultatif | `1` : nœud plus gros, en or, avec halo ; à réserver aux grands jalons (environ 1 sur 8). Écrire `0` quand des thèmes suivent |
-| 5 | thèmes | texte de codes, facultatif | § 4.3, par ex. `"E"` ou `"EM"` |
+| 5 | thèmes | texte de codes, facultatif | § 4.3, par ex. `"M"` ou `"MI"` |
 
 - L'événement **doit** être rangé dans l'époque qui le contient : elle donne sa couleur et son époque à l'écran.
 - Dans une époque, et d'une époque à la suivante, les événements **devraient** être dans l'ordre chronologique (du plus ancien au plus récent). La vue 3D retrie d'elle-même ; la vue liste les affiche dans l'ordre du fichier.
@@ -122,11 +122,10 @@ Les noms viennent de `CATEGORIES` (`js/donnees.js`). Une nouvelle catégorie dem
 
 ### 4.3 Thèmes
 
-Les thèmes traversent les catégories : un événement a une seule catégorie, mais zéro, un ou plusieurs thèmes. Ils ont leur propre rangée de filtres (« Thèmes », sous la pilule), cumulables entre eux ; combinés aux catégories, un événement s'affiche s'il est dans l'une des catégories cochées **et** porte l'un des thèmes cochés. Ils ne changent ni la couleur ni la place du nœud.
+Les thèmes traversent les catégories : un événement a une seule catégorie, mais zéro, un ou plusieurs thèmes. Ils ont leur propre rangée de filtres (« Thèmes », sous la pilule), cumulables entre eux ; combinés aux catégories, tout s'additionne : un événement s'affiche s'il est dans l'une des catégories cochées **ou** porte l'un des thèmes cochés ; rien de coché (ou « Tout ») = tout s'affiche. Les groupes du vivant n'ont pas de thème : ils sont dans la catégorie `V` (ou `H` pour la lignée humaine). Ils ne changent ni la couleur ni la place du nœud.
 
 | Code | Nom (filtres) | Ce qu'il regroupe |
 |---|---|---|
-| `E` | Espèces | apparition d'un groupe du vivant ou d'une espèce fossile (premières araignées, Lucy…) |
 | `M` | Médecine | découvertes et progrès médicaux, grandes épidémies |
 | `A` | Espace | cosmologie, astronomie, découvertes de planètes, conquête spatiale |
 | `R` | Aéronautique | ballons, dirigeables, avions, hélicoptères (un lanceur ou un engin volant sur Mars peut porter `A` et `R`) |
