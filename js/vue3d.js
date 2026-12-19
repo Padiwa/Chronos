@@ -50,7 +50,7 @@ export const demarrerVue3D=({epoques,lignesListe,quitter})=>{
 const T=THREE,canevas=$('cv'),rendu=new T.WebGLRenderer({canvas:canevas,antialias:true,powerPreference:'high-performance'});
 rendu.outputEncoding=T.sRGBEncoding;rendu.setClearColor(0);
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;fumee.calme=calme;
-const ECART=.62,ECHELLE_MAX=5,RECUL_MAX=Math.log(2);let portrait=false,distProche=13,distLoin=34;
+const ECART=.62,ECHELLE_MAX=5,RECUL_MAX=Math.log(2);let distProche=13,distLoin=34;
 /** @type {Piece[]} */
 const pieces=[];epoques.forEach((r,j)=>r.e.forEach(e=>pieces.push({j,e,yr:0,rv:0,ya:anneesAvant(e[0]),mj:e[4]?1.22:1,a:0,v:0,cnt:0,vis:false,ok:true,wx:1e9,rep:-1,p:new T.Vector3()})));
 const nbPieces=pieces.length;$('nb').textContent=nbPieces;
@@ -80,12 +80,13 @@ let choix=-1;
 let demiChamp=.4,largeur=1,hauteur=1,telephone=false,distGrosPlan=4.5,roulis=0,tanDemiFov=.36,echelleMin=1e-9,zLog=-99,zLogCible=-99,zLogEmpile=1,tCentre=tBigBang/2,tCible=tBigBang/2,grosPlan=0,grosPlanCible=0,distBase=distLoin,distCam=distLoin,recul=1,elan=0,ancre=null,aEmpiler=true,enVol=false;
 let tactile=matchMedia('(pointer:coarse)').matches,aideVue=false,zonesCliquables=[],souris=null,apresMolette=false;
 const redimensionner=()=>{const w=innerWidth,h=innerHeight;if(!w||!h)return;const all=zLogCible<=Math.log(echelleMin)+.01;largeur=w;hauteur=h;telephone=largeur<700;fumee.tel=telephone;rendu.setSize(largeur,hauteur,false);camera.aspect=largeur/hauteur;
-roulis=largeur<hauteur?Math.atan(hauteur/largeur)*.82:.16;tanDemiFov=Math.tan(camera.fov*Math.PI/360);portrait=largeur<hauteur&&largeur<700;distProche=portrait?borner(3.75/(tanDemiFov*camera.aspect),13,26):13;distLoin=distProche*(portrait?1.6:2.6);const half=portrait?tanDemiFov:Math.min(tanDemiFov*camera.aspect/Math.cos(roulis),tanDemiFov/Math.sin(roulis));
-demiChamp=half;echelleMin=2*distLoin*half/(portrait?1.25:1.5)/tBigBang;distGrosPlan=Math.max(telephone?5:4.5,1.35/(tanDemiFov*Math.min(1,camera.aspect)));
+roulis=largeur<hauteur?Math.min(.5,Math.atan(hauteur/largeur)*.82):.16;tanDemiFov=Math.tan(camera.fov*Math.PI/360);// écran haut (téléphone) : le fil reste horizontal, la caméra recule un peu pour montrer assez de pièces de part et d'autre
+distProche=camera.aspect<1?borner(3.6/(tanDemiFov*camera.aspect),13,24):13;distLoin=distProche*2.6;const half=Math.min(tanDemiFov*camera.aspect/Math.cos(roulis),tanDemiFov/Math.sin(roulis));
+demiChamp=half;echelleMin=2*distLoin*half/1.5/tBigBang;distGrosPlan=Math.max(telephone?5:4.5,1.35/(tanDemiFov*Math.min(1,camera.aspect)));
 zLogCible=all?Math.log(echelleMin):borner(zLogCible,Math.log(echelleMin)-RECUL_MAX,Math.log(ECHELLE_MAX));if(all)zLog=zLogCible;
 telephone?camera.setViewOffset(largeur,hauteur,0,hauteur*.11,largeur,hauteur):camera.clearViewOffset();camera.updateProjectionMatrix()};
 let densite=Math.min(devicePixelRatio||1,2);rendu.setPixelRatio(densite);
-const bornerTemps=(t,s)=>{const a=tanDemiFov*camera.aspect,m=(.4+.45*recul)*distBase*(portrait?tanDemiFov:a+(demiChamp-a)*recul)/s;return borner(t,Math.min(tBigBang/2,m),Math.max(tBigBang/2,tBigBang-m))};
+const bornerTemps=(t,s)=>{const a=tanDemiFov*camera.aspect,m=(.4+.45*recul)*distBase*(a+(demiChamp-a)*recul)/s;return borner(t,Math.min(tBigBang/2,m),Math.max(tBigBang/2,tBigBang-m))};
 // survol à la souris (apercu.js)
 const {apercu,survol}=creerApercu(pieces,()=>({zoneFiche,largeur,hauteur,hauteurDock}));
 const choisir=i=>{if(i===choix)return;choix=i;aEmpiler=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on','ev','sp');fumee.st='off';fumee.o=null;grosPlanCible=0;return}$('cd').hidden=false;illustration(pieces[i].e[2]).then(()=>fiche.precharger(i))};
@@ -122,10 +123,10 @@ const zoomer=(k,px,py)=>{interrompre();rail.on=false;elan=0;enVol=false;if(grosP
 const lo=Math.log(echelleMin)-RECUL_MAX,hi=Math.log(ECHELLE_MAX);if(k<1&&zLogCible>=hi-1e-6){const i=choix>=0&&pieces[choix].vis?choix:plusProcheVisible();if(i>=0){choisir(i);tCible=pieces[i].ya;grosPlanCible=1;ancre=null}return}
 zLogCible=borner(zLogCible-Math.log(k),lo,hi);if(px==null&&choix>=0)tCible=pieces[choix].ya;const xw=px==null?null:abscisseSous(px,py);ancre=xw==null?null:{t:tCentre-xw/Math.exp(zLog),px,py}};
 const ouvrirPile=h=>{let lo=pieces[h].ya,hi=lo,rv=0;for(const o of pieces)if(o.rep===h){lo=Math.min(lo,o.ya);hi=Math.max(hi,o.ya);rv=Math.max(rv,o.rv)}
-tCible=(lo+hi)/2;zLogCible=borner(Math.max(zLogCible+.7,Math.log(rv*1.05),Math.log((portrait?.8*distProche*tanDemiFov:13*tanDemiFov*camera.aspect)/Math.max(hi-lo,.4))),Math.log(echelleMin),Math.log(ECHELLE_MAX));ancre=null;elan=0;interrompre();choisir(h)};
+tCible=(lo+hi)/2;zLogCible=borner(Math.max(zLogCible+.7,Math.log(rv*1.05),Math.log(distProche*tanDemiFov*camera.aspect/Math.max(hi-lo,.4))),Math.log(echelleMin),Math.log(ECHELLE_MAX));ancre=null;elan=0;interrompre();choisir(h)};
 // gestes
 const pointeurs=new Map();let deplace=0,pincement=0,dernierMvt=0,geste=null;
-// au doigt : un geste le long du fil fait défiler le temps (bref et net = la pièce voisine)
+// au doigt : un geste le long du fil fait défiler le temps ; bref (< 350 ms) et d'au moins 12 px le long du fil = la pièce voisine, plutôt qu'un toucher
 const axeEcran=()=>{const a=versEcran(vTmp2.set(-.5,0,0)),b=versEcran(vTmp2.set(.5,0,0)),u=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...u)||1;return[u[0]/l,u[1]/l]};
 const defiler=(dx,dy)=>{rail.on=false;const a=versEcran(vTmp2.set(-.5,0,0)),b=versEcran(vTmp2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],l=Math.max(ux*ux+uy*uy,30),d=-(dx*ux+dy*uy)/l,s=Math.exp(zLog);tCentre=tCible=bornerTemps(tCentre-d/s,s);ancre=null;enVol=false;return d};
 // gros plan : glisser d'environ 100 px passe à la pièce voisine
@@ -135,10 +136,10 @@ canevas.addEventListener('pointermove',e=>{const p=pointeurs.get(e.pointerId);
 if(!p){if(e.pointerType==='mouse'){tactile=false;souris=[e.clientX,e.clientY];apresMolette=false;const h=pieceSous(e.clientX,e.clientY,14);canevas.classList.toggle('p',h>=0);apercu(grosPlanCible||h===choix?-1:h,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];pointeurs.set(e.pointerId,[e.clientX,e.clientY]);
 if(pointeurs.size===2){const[a,b]=[...pointeurs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pincement>0&&d>0)zoomer(pincement/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pincement=d;return}
-deplace+=Math.hypot(dx,dy);if(geste&&!grosPlanCible){const x=geste.ax;geste.a+=dx*x[0]+dy*x[1];if(!geste.m&&deplace>10)geste.m='t'}
+deplace+=Math.hypot(dx,dy);if(geste&&!grosPlanCible){const x=geste.ax;geste.a+=dx*x[0]+dy*x[1];if(!geste.m&&deplace>6)geste.m='t'}
 if(deplace>6){interrompre();const t=performance.now();if(grosPlanCible)glisserGrosPlan(dx,dy);else{const d=defiler(dx,dy);if(geste)geste.d+=d;elan=d/Math.max(8,t-dernierMvt)*16;aimanter=1}dernierMvt=t}});
 const relacher=e=>{const was=pointeurs.delete(e.pointerId);if(!pointeurs.size)canevas.classList.remove('g');if(!was||e.type==='pointercancel')return;
-if(geste&&!grosPlanCible&&deplace>6){const g=geste;geste=null;if(g.m==='t'&&performance.now()-g.t<300&&Math.abs(g.a)>24&&Math.abs(g.a)<240&&choix>=0){elan=0;aimanter=0;voisine(Math.sign(g.d)||1,0);return}}geste=null;
+if(geste&&!grosPlanCible&&deplace>6){const g=geste;geste=null;if(g.m==='t'&&performance.now()-g.t<350&&Math.abs(g.a)>12&&Math.abs(g.a)<260&&choix>=0){elan=0;aimanter=0;voisine(Math.sign(g.d)||1,0);return}}geste=null;
 if(deplace<=6){const lb=zonesCliquables.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
 const h=pieceSous(e.clientX,e.clientY,tactile?34:14);
 if(h<0){if(grosPlanCible)grosPlanCible=0;else choisir(-1)}else if(grosPlanCible&&h===choix)grosPlanCible=0;else if(pieces[h].cnt&&h===choix)ouvrirPile(h);else if(h!==choix||Math.abs(pieces[h].wx)>1.5){grosPlanCible=0;volerVers(h,true)}else{interrompre();grosPlanCible=1;rail.on=false;tCible=pieces[h].ya;ancre=null}}
@@ -172,19 +173,19 @@ $('hn').textContent=tactile?'Glissez le long du fil pour parcourir le temps, d\'
 const surFiltre=(q,cadrer)=>{pieces.forEach((o,i)=>o.ok=!lignesListe[i][0].hidden);construire();aEmpiler=true;if(choix>=0&&!pieces[choix].ok)choisir(-1);if(q){const i=ordre.find(i=>pieces[i].ok);if(i!=null){grosPlanCible=0;volerVers(i)}}else if(cadrer&&enCours)cadrerFiltre()};
 const cadrerFiltre=()=>{const r=pieces.filter(o=>o.ok);if(!r.length)return;let A=-Infinity,Z=Infinity;for(const o of r){A=Math.max(A,o.ya);Z=Math.min(Z,o.ya)}
 if(r.length===1)return volerVers(pieces.indexOf(r[0]));interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);
-cheminOptimal((A+Z)/2,borner(Math.log((portrait?1.5*distProche*tanDemiFov:1.5*13*tanDemiFov*camera.aspect)/((A-Z)*1.25)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
+cheminOptimal((A+Z)/2,borner(Math.log(1.5*distProche*tanDemiFov*camera.aspect/((A-Z)*1.25)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
 $('eras').innerHTML=epoques.map((r,j)=>`<button style="--k:${COULEURS_EPOQUES[j]}">${r.n.replace(' et Antiquité','')}</button>`).join('');
 const etiquettesEpoques=[...$('eras').children].map((b,j)=>{const o={b,j,A:tEpoques[j],Z:j<9?tEpoques[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>allerEpoque(j);return o});
 // aller à une époque : vol vers son milieu, à l'échelle qui la montre en entier
-const allerEpoque=j=>{if(j<0||j>9)return;const o=etiquettesEpoques[j];interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);cheminOptimal((o.A+o.Z)/2,borner(Math.log((portrait?1.5*distProche*tanDemiFov:1.5*13*tanDemiFov*camera.aspect)/(o.A-o.Z)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
+const allerEpoque=j=>{if(j<0||j>9)return;const o=etiquettesEpoques[j];interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);cheminOptimal((o.A+o.Z)/2,borner(Math.log(1.5*distProche*tanDemiFov*camera.aspect/(o.A-o.Z)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
 const majBoutonEchelle=()=>$('sc').textContent='Échelle : '+MODES_ECHELLE[modeEchelle][1];majBoutonEchelle();
 $('sc').onclick=()=>{interrompre();const k=choix;modeEchelle=(modeEchelle+1)%3;puissance=MODES_ECHELLE[modeEchelle][0];try{localStorage.setItem('frise-echelle',''+modeEchelle)}catch(_){}const keep=restaurer(borner(tCentre,0,tBigBang));deformerTout();etiquettesEpoques.forEach(o=>{o.A=tEpoques[o.j];o.Z=o.j<9?tEpoques[o.j+1]:-1});construire();aEmpiler=true;rail.on=false;elan=0;ancre=null;redimensionner();
 if(k>=0){grosPlanCible=0;volerVers(k);tCentre=tCible;zLog=zLogCible}else{const wasFar=recul>.9;zLogCible=zLog=wasFar?Math.log(echelleMin):borner(zLog,Math.log(echelleMin),Math.log(ECHELLE_MAX));tCentre=tCible=wasFar?tBigBang/2:bornerTemps(deformer(keep),Math.exp(zLog))}majBoutonEchelle()};
 construire();const repereRail=()=>$('rl').lastChild;
 const etiquettes=creerEtiquettes(pieces);
 // boucle
-const vHaut=new T.Vector3(),vAvant=new T.Vector3(),vVersCamera=new T.Vector3(),vCible=new T.Vector3(),vDroite=new T.Vector3();
-let verifSurvol=0,decalVue=0,cleDock='',hauteurDock=112,zoneFiche=null,poseDepuis=0,aimanter=0,derniereImage=0,cumulLent=0,nbImages=0,texteEtendue='',decalPortrait=.04,epoqueCourante=-1,epoqueTitree=-1,tPrecedent=0;$('cl').style.visibility='hidden';
+const vHaut=new T.Vector3(),vAvant=new T.Vector3(),vVersCamera=new T.Vector3(),vCible=new T.Vector3();
+let verifSurvol=0,decalVue=0,decalTel=0,cleDock='',hauteurDock=112,zoneFiche=null,poseDepuis=0,aimanter=0,derniereImage=0,cumulLent=0,nbImages=0,texteEtendue='',epoqueCourante=-1,epoqueTitree=-1,tPrecedent=0;$('cl').style.visibility='hidden';
 let enCours=false;
 const boucle=now=>{if(!enCours)return;requestAnimationFrame(boucle);const dt=borner((now-derniereImage)/1000||.016,.001,.05),raw=now-derniereImage;derniereImage=now;
 if(!document.hidden&&raw<500){cumulLent+=raw;if(++nbImages===50){if(cumulLent/50>30&&densite>1){densite=Math.max(1,densite-.5);rendu.setPixelRatio(densite);redimensionner()}cumulLent=nbImages=0}}
@@ -201,16 +202,17 @@ const sR=Math.exp(zLog),s=Math.max(sR,echelleMin);distBase=borner(distLoin*echel
 const clS=choix>=0?lisser(grosPlan):0;distCam=distBase+(distGrosPlan-distBase)*clS;
 tCible=bornerTemps(tCible,s);tCentre+=(tCible-tCentre)*ez;
 {const d=borner((tCentre-tPrecedent)*s,-3,3);tPrecedent=tCentre;decor.defiler(d,densite,now,calme)}
-decalVue+=((choix>=0&&!telephone?(fiche.reduite()?-.1:-.24)*(1-recul):0)-decalVue)*ez;if(!telephone&&!portrait)camera.setViewOffset(largeur,hauteur,largeur*(decalVue+(largeur<1100?.19*clS:0)),0,largeur,hauteur);
-if(portrait){decalPortrait+=((choix>=0?.17:.07)-decalPortrait)*ez;camera.setViewOffset(largeur,hauteur,0,hauteur*decalPortrait,largeur,hauteur)}
-portrait?vVersCamera.set(-.8,0,1).normalize():vVersCamera.set(-.95+.6*recul,.34-.06*recul,1).normalize();
+decalVue+=((choix>=0&&!telephone?(fiche.reduite()?-.1:-.24)*(1-recul):0)-decalVue)*ez;if(!telephone)camera.setViewOffset(largeur,hauteur,largeur*(decalVue+(largeur<1100?.19*clS:0)),0,largeur,hauteur);
+// téléphone : la pièce choisie remonte au-dessus du tiroir de la fiche (vers le tiers haut de l'écran)
+else{decalTel+=((choix>=0?.2*(1-recul):0)-decalTel)*ez;camera.setViewOffset(largeur,hauteur,0,hauteur*decalTel,largeur,hauteur)}
+vVersCamera.set(-.95+.6*recul,.34-.06*recul,1).normalize();
 const sc=1+Math.max(0,distCam-distProche+1)*.034;
-// cadrage fixe sur le fil (sur téléphone, un peu plus haut quand une fiche est ouverte)
-vCible.set(0,portrait?0:(choix>=0&&telephone?2:0)*(1-recul),0);
+// cadrage fixe sur le fil
+vCible.set(0,0,0);
 if(choix>=0)vCible.lerp(pieces[choix].p,clS*lisser(pieces[choix].a));
-camera.position.copy(vCible).addScaledVector(vVersCamera,distCam);camera.up.set(0,1,0);camera.lookAt(vCible);camera.rotateZ(portrait?Math.PI/2:-roulis*recul);camera.updateMatrixWorld();
+camera.position.copy(vCible).addScaledVector(vVersCamera,distCam);camera.up.set(0,1,0);camera.lookAt(vCible);camera.rotateZ(-roulis*recul);camera.updateMatrixWorld();
 if(ancre){const xw=abscisseSous(ancre.px,ancre.py);if(xw!=null&&!pointeurs.size||xw!=null&&pointeurs.size===2)tCentre=tCible=bornerTemps(ancre.t+xw/s,s);if(zLog===zLogCible)ancre=null}
-vHaut.set(0,1,0).applyQuaternion(camera.quaternion);vAvant.set(0,0,1).applyQuaternion(camera.quaternion);vDroite.set(1,0,0).applyQuaternion(camera.quaternion);
+vHaut.set(0,1,0).applyQuaternion(camera.quaternion);vAvant.set(0,0,1).applyQuaternion(camera.quaternion);
 if(apresMolette&&souris&&!pointeurs.size&&!grosPlanCible&&zLog===zLogCible){apercu(pieceSous(souris[0],souris[1],14),souris[0],souris[1]);apresMolette=false}
 // aperçu ouvert : on revérifie régulièrement la pièce sous le pointeur ; si la scène a bougé (vol, glisser, élan) et qu'elle n'y est plus, ou si elle est devenue la pièce choisie, l'aperçu se ferme (il ne se rouvre qu'en bougeant la souris)
 else if(survol()!==-1&&now-verifSurvol>120){verifSurvol=now;const h=souris&&!pointeurs.size&&!vol?pieceSous(souris[0],souris[1],14):-1;if(grosPlanCible||h===choix||h!==survol())apercu(-1)}
@@ -235,7 +237,7 @@ if(xs.length>1&&xR>xL)largeurVue=xR-xL;
 {const u=$('rl').children[epoques.length],m=R.pieces.length-1;if(m>0&&xs.length>1){const a=situer(tCentre-xL/s)/m,b=situer(tCentre-xR/s)/m,l=Math.min(a,b),w=Math.abs(b-a);u.style.visibility=w<.97?'visible':'hidden';u.style.left=(l*100).toFixed(2)+'%';u.style.width=(w*100).toFixed(2)+'%'}}
 if(xs.length>1){const t='À l\'écran : environ '+formatDuree(Math.min(AGE_UNIVERS,Math.abs(restaurer(borner(tCentre-xL/s,0,tBigBang))-restaurer(borner(tCentre-xR/s,0,tBigBang)))));if(t!==texteEtendue)$('sw').textContent=texteEtendue=t}
 // pastilles des piles, noms d'époque, titres (etiquettes.js)
-zonesCliquables=etiquettes.placer({choix,zoneFiche,epoques:etiquettesEpoques,versEcran,vHaut,vDroite,largeur,hauteur,hauteurDock,portrait,roulis,recul,distCam,clS,sc,tCentre,s,xL,xR});
+zonesCliquables=etiquettes.placer({choix,zoneFiche,epoques:etiquettesEpoques,versEcran,vHaut,largeur,hauteur,hauteurDock,roulis,recul,distCam,clS,sc,tCentre,s,xL,xR});
 // hauteur du dock (téléphone)
 {const key=telephone?'1':'';if(key!==cleDock){cleDock=key;const h=hauteur-$('dk').getBoundingClientRect().top;if(h>0&&h<hauteur/2){hauteurDock=h;$('v3').style.setProperty('--dock',Math.round(h)+'px')}}}
 // époque en cours, en haut à gauche dès qu'on n'est plus en vue d'ensemble

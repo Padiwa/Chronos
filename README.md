@@ -28,7 +28,7 @@
 
 | Sur téléphone | La vue liste |
 |---|---|
-| ![Sur téléphone : le fil vertical et la fiche en tiroir](docs/captures/telephone.webp) | ![Vue liste : spirale du temps à l'échelle](docs/captures/vue-liste.webp) |
+| ![Sur téléphone : le fil et la fiche en tiroir](docs/captures/telephone.webp) | ![Vue liste : spirale du temps à l'échelle](docs/captures/vue-liste.webp) |
 
 ## Naviguer
 
