@@ -4,7 +4,7 @@ import {$,borner,lisser} from './outils.js';
 import {CATEGORIES,AGE_UNIVERS,anneesAvant,formatDuree} from './donnees.js';
 import {articles,illustration,illustrationsPretes} from './illustrations.js';
 import {fumee,relancerFumee} from './fumee.js';
-import {CIEL_VERTEX,CIEL_FRAGMENT,ETOILES_VERTEX,ETOILES_FRAGMENT,NOEUDS_VERTEX,NOEUDS_FRAGMENT} from './shaders.js';
+import {CIEL_VERTEX,CIEL_FRAGMENT,ETOILES_VERTEX,ETOILES_FRAGMENT,NOEUDS_VERTEX,NOEUDS_FRAGMENT,AMBIANCE_VERTEX,AMBIANCE_FRAGMENT} from './shaders.js';
 
 /**
  * Une pièce (un événement) dans la vue 3D.
@@ -91,6 +91,12 @@ const etoiles=new T.Points(geoEtoiles,new T.ShaderMaterial({uniforms:uniformsEto
 vertexShader:ETOILES_VERTEX,
 fragmentShader:ETOILES_FRAGMENT}));
 etoiles.frustumCulled=false;etoiles.renderOrder=-9;scene.add(etoiles);
+// ambiance de l'ère en cours (braises, eau, pollen, lucioles, sable, vitraux, constellations, fumée, réseau), en fondu ; la vue d'ensemble garde la galaxie seule
+const poidsAmbiance=new Array(10).fill(0),uniformsAmbiance={uT:uniformsEtoiles.uT,uSh:uniformsEtoiles.uSh,uO:{value:matchMedia('(pointer:coarse)').matches?.8:1},uR:{value:new T.Vector2(1,1)},uW:{value:poidsAmbiance}};
+const ambiance=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:uniformsAmbiance,transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,
+vertexShader:AMBIANCE_VERTEX,
+fragmentShader:AMBIANCE_FRAGMENT}));
+ambiance.frustumCulled=false;ambiance.renderOrder=-9.5;scene.add(ambiance);
 // étoiles proches du fil : de 1,5 à 8,5 unités derrière lui, resserrées autour (y au cube), défilent avec lui
 const NB_PROCHES=matchMedia('(pointer:coarse)').matches?700:1600,posProches=new Float32Array(NB_PROCHES*3),eclatProches=new Float32Array(NB_PROCHES);
 for(let i=0;i<NB_PROCHES;i++){const r=Math.random()*2-1;posProches[i*3]=Math.random()*2-1;posProches[i*3+1]=r*r*r*.22;posProches[i*3+2]=-1.5-7*Math.random();eclatProches[i]=.4+Math.pow(Math.random(),3)*1.3}
@@ -358,7 +364,7 @@ used.push(qq);el.style.transform=`translate(${bx|0}px,${by|0}px)`;el.style.visib
 // titre d'époque façon cinéma en entrant dans une époque
 if(recul<.8&&ej!==epoqueTitree){epoqueTitree=ej;const t=$('et');t.style.color=COULEURS_EPOQUES[ej];t.firstChild.textContent=epoques[ej].n;t.lastChild.textContent=epoques[ej].p;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}if(recul>.95)epoqueTitree=-1;
 // ciel : fondu vers la palette de l'époque (le cosmos en vue d'ensemble)
-const P=PALETTES[recul>.85?0:ej],kk=calme?1:1-Math.exp(-dt*1.6);teinteCiel.t.lerp(P.t,kk);teinteCiel.h.lerp(P.h,kk);teinteCiel.b.lerp(P.b,kk);teinteCiel.n.lerp(P.n,kk);uniformsCiel.uK.value+=(P.k-uniformsCiel.uK.value)*kk;uniformsEtoiles.uO.value+=(P.st-uniformsEtoiles.uO.value)*kk;
+const P=PALETTES[recul>.85?0:ej],kk=calme?1:1-Math.exp(-dt*1.6);{const a=recul>.85?0:ej;for(let k=0;k<10;k++)poidsAmbiance[k]+=((k===a?1:0)-poidsAmbiance[k])*kk;rendu.getDrawingBufferSize(uniformsAmbiance.uR.value)}teinteCiel.t.lerp(P.t,kk);teinteCiel.h.lerp(P.h,kk);teinteCiel.b.lerp(P.b,kk);teinteCiel.n.lerp(P.n,kk);uniformsCiel.uK.value+=(P.k-uniformsCiel.uK.value)*kk;uniformsEtoiles.uO.value+=(P.st-uniformsEtoiles.uO.value)*kk;
 scene.fog.color.copy(teinteCiel.h).multiplyScalar(.7);scene.fog.near=distCam*(2.4+3*recul);scene.fog.far=distCam*(10+10*recul)}
 // fiche : rangée sur le bord droit, reliée à la pièce par un trait (bascule à gauche si la pièce est trop à droite)
 // fiche : visible seulement quand la pièce choisie est posée à l'écran (ni vol, ni glisser, ni élan) ; sinon elle s'efface en fondu.
