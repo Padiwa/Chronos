@@ -82,10 +82,11 @@ const ciel=new T.Mesh(new T.SphereGeometry(800,32,16),new T.ShaderMaterial({unif
 vertexShader:CIEL_VERTEX,
 fragmentShader:CIEL_FRAGMENT(OCTAVES)}));
 ciel.renderOrder=-10;ciel.frustumCulled=false;scene.add(ciel);
-const NB_ETOILES=matchMedia('(pointer:coarse)').matches?700:1500,posEtoiles=new Float32Array(NB_ETOILES*3),eclatEtoiles=new Float32Array(NB_ETOILES);
-for(let i=0;i<NB_ETOILES;i++){posEtoiles[i*3]=(Math.random()*2-1)*260;posEtoiles[i*3+1]=(Math.random()*2-1)*150;posEtoiles[i*3+2]=-25-Math.random()*380;eclatEtoiles[i]=.35+Math.random()*Math.random()*1.6}
+// étoiles en profondeur : x et y en fraction du champ visible à leur distance (le shader les étale), z de -30 à -780, plus nombreuses au loin ; k = éclat propre, l'éclat apparent baisse avec la distance
+const NB_ETOILES=matchMedia('(pointer:coarse)').matches?1200:2600,posEtoiles=new Float32Array(NB_ETOILES*3),eclatEtoiles=new Float32Array(NB_ETOILES);
+for(let i=0;i<NB_ETOILES;i++){posEtoiles[i*3]=Math.random()*2-1;posEtoiles[i*3+1]=Math.random()*2-1;posEtoiles[i*3+2]=-30-750*Math.pow(Math.random(),.6);eclatEtoiles[i]=.3+Math.random()*Math.random()*1.7}
 const geoEtoiles=new T.BufferGeometry();geoEtoiles.setAttribute('position',new T.BufferAttribute(posEtoiles,3));geoEtoiles.setAttribute('k',new T.BufferAttribute(eclatEtoiles,1));
-const uniformsEtoiles={uSh:{value:0},uO:{value:1},uPR:{value:1}};
+const uniformsEtoiles={uSh:{value:0},uO:{value:1},uPR:{value:1},uT:{value:0}};
 const etoiles=new T.Points(geoEtoiles,new T.ShaderMaterial({uniforms:uniformsEtoiles,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
 vertexShader:ETOILES_VERTEX,
 fragmentShader:ETOILES_FRAGMENT}));
@@ -263,7 +264,7 @@ zLog+=(zLogCible-zLog)*ez;if(Math.abs(zLogCible-zLog)<2e-4){zLog=zLogCible;enVol
 const sR=Math.exp(zLog),s=Math.max(sR,echelleMin);distBase=borner(distLoin*echelleMin/sR,distProche,distLoin*2);recul=lisser((Math.min(distBase,distLoin)-distProche)/(distLoin-distProche));
 const clS=choix>=0?lisser(grosPlan):0;distCam=distBase+(distGrosPlan-distBase)*clS;
 tCible=bornerTemps(tCible,s);tCentre+=(tCible-tCentre)*ez;
-{const d=borner((tCentre-tPrecedent)*s,-3,3);tPrecedent=tCentre;uniformsEtoiles.uSh.value+=d;uniformsCiel.uS.value=uniformsEtoiles.uSh.value*.002;uniformsEtoiles.uPR.value=densite}
+{const d=borner((tCentre-tPrecedent)*s,-3,3);tPrecedent=tCentre;uniformsEtoiles.uSh.value+=d;uniformsCiel.uS.value=uniformsEtoiles.uSh.value*.002;uniformsEtoiles.uPR.value=densite;if(!calme)uniformsEtoiles.uT.value=now/1000}
 decalVue+=((choix>=0&&!telephone?(ficheReduite?-.1:-.24)*(1-recul):0)-decalVue)*ez;if(!telephone&&!portrait)camera.setViewOffset(largeur,hauteur,largeur*(decalVue+(largeur<1100?.19*clS:0)),0,largeur,hauteur);
 if(portrait){decalPortrait+=((choix>=0?.17:.07)-decalPortrait)*ez;camera.setViewOffset(largeur,hauteur,0,hauteur*decalPortrait,largeur,hauteur)}
 portrait?vVersCamera.set(-.8,0,1).normalize():vVersCamera.set(-.95+.6*recul,.34-.06*recul,1).normalize();

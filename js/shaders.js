@@ -24,10 +24,10 @@ float l=(uN.r+uN.g+uN.b)/3.;vec3 nc=mix(vec3(l),uN,.45),hc=mix(nc,vec3(l*1.6,l*1
 c+=mix(nc,hc,min(1.,fil)*.6)*n*uK*1.3*(.55+.45*(1.-abs(y)));c*=1.-.35*dust*body*(1.-fil);gl_FragColor=linearToOutputTexel(vec4(c,1.));}`;
 
 /** Étoiles du fond : sommet (parallaxe `uSh`, taille et teinte selon `k`). */
-export const ETOILES_VERTEX='attribute float k;uniform float uSh,uPR;varying float vA,vB;varying vec3 vC;void main(){vec3 p=position;p.x=mod(p.x+uSh*40./(-p.z)+260.,520.)-260.;vA=min(1.,k);vB=smoothstep(1.1,1.7,k);float h=fract(k*91.7);vC=h<.3?vec3(.75,.85,1.):h>.85?vec3(1.,.82,.66):vec3(1.,.97,.92);gl_PointSize=(5.+k*7.+vB*12.)*uPR;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}';
+export const ETOILES_VERTEX='attribute float k;uniform float uSh,uPR,uT;varying float vA,vB,vF;varying vec3 vC;void main(){float d=-position.z,w=d*.95+50.,hy=d*.6+30.;vec3 p=vec3((fract(position.x*.5+.5+uSh*20./(d*w))*2.-1.)*w,position.y*hy,position.z);float a=k*pow(230./d,.85),h=fract(k*91.7+position.x*13.1);vB=smoothstep(1.4,2.3,a);vF=1.-smoothstep(32.,58.,d);vA=min(1.,a)*(1.+.2*sin(uT*(1.1+h*2.3)+h*40.)*smoothstep(.15,.6,a))*(1.-vF*.55);vC=h<.3?vec3(.72,.83,1.):h>.85?vec3(1.,.8,.64):vec3(1.,.97,.92);vC=mix(vC,vec3(.68,.77,1.),smoothstep(250.,750.,d)*.45);gl_PointSize=(2.8+min(a,2.2)*4.8+vB*12.+vF*18.)*uPR;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}';
 
-/** Étoiles du fond : cœur net, halo, aigrettes pour les plus brillantes. */
-export const ETOILES_FRAGMENT='uniform float uO;varying float vA,vB;varying vec3 vC;void main(){vec2 v=gl_PointCoord-.5;float r2=dot(v,v)*4.,a=exp(-r2*55.)+exp(-r2*9.)*.13+vB*.55*(exp(-abs(v.x)*90.)*exp(-abs(v.y)*7.)+exp(-abs(v.y)*90.)*exp(-abs(v.x)*7.));gl_FragColor=vec4(vC,min(1.,a)*vA*uO);}';
+/** Étoiles du fond : cœur net, halo, aigrettes pour les plus brillantes ; les toutes proches sont floues (`vF`). */
+export const ETOILES_FRAGMENT='uniform float uO;varying float vA,vB,vF;varying vec3 vC;void main(){vec2 v=gl_PointCoord-.5;float r2=dot(v,v)*4.,s=exp(-r2*55.)+exp(-r2*9.)*.13+vB*.55*(exp(-abs(v.x)*90.)*exp(-abs(v.y)*7.)+exp(-abs(v.y)*90.)*exp(-abs(v.x)*7.)),b=(1.-smoothstep(.7,1.,r2))*.2+exp(-r2*3.)*.16,a=mix(s,b,vF);gl_FragColor=vec4(vC,min(1.,a*vA*uO*1.8));}';
 
 /** Nœuds : sommet (taille en unités 3D, éclat `lum`). */
 export const NOEUDS_VERTEX='uniform float uK;attribute float size,lum;attribute vec3 color;varying vec3 vC;varying float vL;void main(){vC=color;vL=lum;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=size>0.?max(9.,size*uK/-mv.z*1.7):0.;}';
