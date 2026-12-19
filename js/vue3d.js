@@ -91,9 +91,9 @@ const etoiles=new T.Points(geoEtoiles,new T.ShaderMaterial({uniforms:uniformsEto
 vertexShader:ETOILES_VERTEX,
 fragmentShader:ETOILES_FRAGMENT}));
 etoiles.frustumCulled=false;etoiles.renderOrder=-9;scene.add(etoiles);
-// étoiles proches du fil : de 2 à 28 unités derrière lui, resserrées autour (y au carré), défilent avec lui
+// étoiles proches du fil : de 1,5 à 8,5 unités derrière lui, resserrées autour (y au cube), défilent avec lui
 const NB_PROCHES=matchMedia('(pointer:coarse)').matches?700:1600,posProches=new Float32Array(NB_PROCHES*3),eclatProches=new Float32Array(NB_PROCHES);
-for(let i=0;i<NB_PROCHES;i++){const r=Math.random()*2-1;posProches[i*3]=Math.random()*2-1;posProches[i*3+1]=r*Math.abs(r)*.32;posProches[i*3+2]=-2-26*Math.random();eclatProches[i]=.4+Math.pow(Math.random(),3)*1.3}
+for(let i=0;i<NB_PROCHES;i++){const r=Math.random()*2-1;posProches[i*3]=Math.random()*2-1;posProches[i*3+1]=r*r*r*.22;posProches[i*3+2]=-1.5-7*Math.random();eclatProches[i]=.4+Math.pow(Math.random(),3)*1.3}
 const geoProches=new T.BufferGeometry();geoProches.setAttribute('position',new T.BufferAttribute(posProches,3));geoProches.setAttribute('k',new T.BufferAttribute(eclatProches,1));
 const etoilesProches=new T.Points(geoProches,new T.ShaderMaterial({uniforms:{...uniformsEtoiles,uP:{value:1}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
 vertexShader:ETOILES_VERTEX,
