@@ -8,7 +8,7 @@ import {demarrerVue3D} from './vue3d.js';
 
 /** @param {import('./donnees.js').Donnees} D */
 const demarrer=D=>{
-const epoques=D.epoques;preparer(epoques);brancherArticles(D.wikipedia);
+const epoques=D.epoques;preparer(epoques);brancherArticles(D.wikipedia,D.images);
 /** @type {ReturnType<typeof demarrerVue3D>|null} */
 let vue=null;
 const lignesListe=initListe(epoques,q=>vue?.surFiltre(q));

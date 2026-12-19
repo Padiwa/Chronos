@@ -1,6 +1,6 @@
 # Format du fichier `evenements.json`
 
-Version 1 : décrit le format lu par le site aujourd'hui. Aucun changement d'apparence n'en dépend : un fichier conforme à cette spécification s'affiche comme l'actuel.
+Version 2 : décrit le format lu par le site aujourd'hui (la version 2 ajoute les thèmes et la table `images` ; un fichier version 1 reste valide). Aucun changement d'apparence n'en dépend : un fichier conforme à cette spécification s'affiche comme l'actuel.
 
 - Schéma pour l'éditeur : [`evenements.schema.json`](../evenements.schema.json) (VS Code le lit grâce à la clé `$schema`).
 - Validation complète : `node scripts/valider.mjs` (code de sortie 1 en cas d'erreur).
@@ -12,7 +12,7 @@ Le mot **doit** marque une règle obligatoire (le script signale une erreur pour
 - Le site lit `evenements.json` à la racine, par `fetch`, au démarrage (`js/main.js`). Le fichier doit donc être servi en HTTP (GitHub Pages, `python -m http.server`) ; depuis `file://`, la vue liste s'ouvre avec un message.
 - Encodage UTF-8, JSON strict (pas de commentaires, pas de virgule finale).
 - Mise en forme conseillée : une époque par bloc, **un événement par ligne**, pour des différences git lisibles.
-- Les images ne sont pas dans ce fichier : elles viennent de Wikipédia à l'affichage, d'après la table `wikipedia` (§ 5), et sont gardées dans IndexedDB (base `frise`).
+- Les images sont des fichiers du site (`assets/illustrations/`), décrits par la table `images` (§ 6) avec leurs crédits ; les extraits de texte viennent de Wikipédia d'après la table `wikipedia` (§ 5). À la première sélection d'un événement, image et extraits sont rangés dans IndexedDB (base `frise`, magasin `illus`), puis réaffichés sans réseau.
 
 ## 2. Racine
 
@@ -30,6 +30,7 @@ Le mot **doit** marque une règle obligatoire (le script signale une erreur pour
 | `$schema` | texte | non | chemin du schéma, pour l'éditeur ; ignoré par le site |
 | `epoques` | tableau de 10 époques | oui | tout le contenu de la frise (§ 3) |
 | `wikipedia` | objet titre → article | oui | article de Wikipédia en français de chaque événement (§ 5) |
+| `images` | objet titre → image | non | image libre de chaque événement et ses crédits (§ 6) ; sans elle, aucune image |
 | `especes` | tableau de textes | non | héritage de l'ancien fil « Espèces » ; n'est plus lu |
 
 Toute autre clé est ignorée par le site ; le script de validation la signale.
@@ -127,7 +128,11 @@ Les thèmes traversent les catégories : un événement a une seule catégorie, 
 |---|---|---|
 | `E` | Espèces | apparition d'un groupe du vivant ou d'une espèce fossile (premières araignées, Lucy…) |
 | `M` | Médecine | découvertes et progrès médicaux, grandes épidémies |
-| `A` | Espace | cosmologie, astronomie, exploration spatiale |
+| `A` | Espace | cosmologie, astronomie, découvertes de planètes, conquête spatiale |
+| `R` | Aéronautique | ballons, dirigeables, avions, hélicoptères (un lanceur ou un engin volant sur Mars peut porter `A` et `R`) |
+| `O` | Automobile | inventions, création des marques (illustrée par leur premier modèle, jamais par un logo) et modèles marquants |
+| `I` | Informatique | calcul automatique, ordinateurs, langages, réseaux, intelligence artificielle |
+| `F` | Mode | vêtements, matières et inventions du textile, créateurs, silhouettes d'une époque |
 
 Codes sans doublon, dans n'importe quel ordre. Les noms viennent de `THEMES` (`js/donnees.js`) ; un nouveau thème s'y ajoute (le filtre suit tout seul), ainsi que dans le schéma et le script de validation.
 
@@ -139,22 +144,42 @@ Codes sans doublon, dans n'importe quel ordre. Les noms viennent de `THEMES` (`j
 
 - Clé : le titre exact d'un événement (position 2). Valeur : le titre d'un article de Wikipédia **en français**, avec des espaces (pas de `_`), sans URL.
 - Chaque événement **devrait** avoir une entrée ; sans entrée, la fiche n'affiche que la fumée, sans image ni extrait. Une clé qui ne correspond à aucun événement **doit** être retirée.
-- L'article devrait exister et porter une image principale : c'est elle que la fiche affiche (API `page/summary`, vignette de 500 px), avec l'introduction de l'article au clic.
-- Ne pas changer un titre d'événement sans changer sa clé ici. Le cache IndexedDB est indexé par titre d'événement : une image déjà vue reste en cache sous l'ancien titre.
+- L'article fournit le résumé et l'introduction affichés dans la fiche (API `page/summary` et `extracts`, sous CC BY-SA, avec un lien vers l'article), et son image principale sert de point de départ à `scripts/images.py` (§ 6).
+- Ne pas changer un titre d'événement sans changer sa clé ici et dans `images`. Le cache IndexedDB est indexé par article.
 
-## 6. Ajouter un événement : procédure
+## 6. Table `images`
+
+```json
+"images": {
+  "Lucy": {"fichier": "assets/illustrations/lucy.webp", "auteur": "120", "licence": "CC BY 2.5", "source": "https://commons.wikimedia.org/wiki/File:Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg", "url_licence": "https://creativecommons.org/licenses/by/2.5"}
+}
+```
+
+Une ligne par événement illustré. **Générée par `python3 scripts/images.py`** : ne pas l'écrire à la main.
+
+| Clé | Rôle |
+|---|---|
+| `fichier` | chemin de l'image dans le site : WebP, 800 px de large au plus, dans `assets/illustrations/` ; le fichier **doit** exister |
+| `auteur` | auteur tel que l'indique la page du fichier (texte brut, 160 caractères au plus) |
+| `licence` | `Domaine public`, `CC0`, `CC BY x.y`, `CC BY-SA x.y`, `Licence Art Libre` ou `Attribution` ; **aucune autre** (pas de NC, ND, usage loyal, statut inconnu) |
+| `source` | page du fichier sur Wikimedia Commons (licence complète, historique) |
+| `url_licence` | texte de la licence, facultatif (absent pour le domaine public) |
+
+- La fiche affiche « Image : auteur, licence », lien vers `source`. `CREDITS.md`, généré avec la table, liste toutes les images ; la vue liste y renvoie depuis son pied de page.
+- Le script lit la licence image par image (`imageinfo`, `extmetadata` : `LicenseShortName`, `Artist`, `NonFree`), jamais d'après le site d'origine, et liste ce qu'il refuse. `--verifier` fait le tri sans rien écrire.
+- Pour changer une image : changer l'article dans `wikipedia` (ou, sur Commons, l'image principale de l'article), supprimer l'ancien fichier, relancer le script.
+
+## 7. Ajouter un événement : procédure
 
 1. Choisir l'époque qui contient la date, insérer la ligne à sa place chronologique.
 2. Écrire la date dans une forme du § 4.1, choisir la catégorie, un titre unique, un texte d'une ou deux phrases rédigé soi-même.
 3. Ajouter `"Titre": "Article"` dans `wikipedia`, après avoir vérifié l'article sur fr.wikipedia.org.
-4. `node scripts/valider.mjs` : aucune erreur.
-5. Servir le dossier et regarder l'événement dans les deux vues.
+4. `python3 scripts/images.py` : télécharge son image si elle est libre et met à jour `images` et `CREDITS.md`.
+5. `node scripts/valider.mjs` : aucune erreur.
+6. Servir le dossier et regarder l'événement dans les deux vues.
 
-## 7. Évolutions prévues (non lues par le site)
+## 8. Évolutions prévues (non lues par le site)
 
-À spécifier en version 2, sans toucher au rendu :
-
-- **Crédits d'image** : une table `images` (titre → `{fichier, auteur, licence, source}`), images hébergées dans `assets/`, licences libres uniquement (domaine public, CC0, CC BY, CC BY-SA), toujours mises en cache dans IndexedDB.
 - **Incertitude** : un 7ᵉ élément facultatif (objet `{debat: true}`…) plutôt qu'un changement de forme des événements.
 
-Une évolution ne doit pas rendre invalide un fichier version 1 : nouvelles clés et nouveaux éléments facultatifs seulement.
+Une évolution ne doit pas rendre invalide un fichier des versions précédentes : nouvelles clés et nouveaux éléments facultatifs seulement.

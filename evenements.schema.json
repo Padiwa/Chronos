@@ -20,6 +20,22 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "images": {
+      "description": "Titre exact d'un événement → image libre et ses crédits. Générée par scripts/images.py.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["fichier", "auteur", "licence", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "fichier": { "type": "string", "pattern": "^assets/illustrations/[a-z0-9-]+\\.webp$" },
+          "auteur": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "licence": { "type": "string", "pattern": "^(Domaine public|CC0|CC BY(-SA)?( \\d\\.\\d)?|Licence Art Libre|Attribution)$" },
+          "source": { "type": "string", "pattern": "^https://" },
+          "url_licence": { "type": "string" }
+        }
+      }
+    },
     "wikipedia": {
       "description": "Titre exact d'un événement → titre d'un article de Wikipédia en français.",
       "type": "object",

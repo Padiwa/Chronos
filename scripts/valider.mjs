@@ -1,6 +1,8 @@
 // Valide evenements.json selon docs/format-evenements.md.
 // Usage : node scripts/valider.mjs [fichier]   (code de sortie 1 s'il y a une erreur)
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {CATEGORIES, THEMES, AGE_UNIVERS, AUJOURDHUI, anneesAvant} from '../js/donnees.js';
 
 const EPOQUES = ['Le cosmos', 'La Terre primitive', 'Le Paléozoïque', 'Le Mésozoïque', "Des primates à l'homme",
@@ -30,7 +32,7 @@ const estTexte = v => typeof v === 'string' && v.trim() !== '';
 const couleur = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
 
 if (typeof D !== 'object' || D === null || Array.isArray(D)) { console.error('✗ la racine doit être un objet'); process.exit(1); }
-for (const k of Object.keys(D)) if (!['$schema', 'epoques', 'especes', 'wikipedia'].includes(k)) avert(`clé inconnue à la racine : ${k} (ignorée par le site)`);
+for (const k of Object.keys(D)) if (!['$schema', 'epoques', 'especes', 'wikipedia', 'images'].includes(k)) avert(`clé inconnue à la racine : ${k} (ignorée par le site)`);
 if (D.especes !== undefined && !(Array.isArray(D.especes) && D.especes.every(v => typeof v === 'string'))) err('especes : tableau de textes attendu');
 const wiki = D.wikipedia;
 if (typeof wiki !== 'object' || wiki === null || Array.isArray(wiki)) err('wikipedia : objet attendu');
@@ -78,6 +80,23 @@ if (wiki && typeof wiki === 'object') {
     if (typeof v !== 'string' || !v.trim() || /_|:\/\//.test(v)) err(`wikipedia : « ${k} » → titre d'article attendu, avec des espaces, sans URL`);
   }
   for (const t of titres.keys()) if (!(t in wiki)) avert(`wikipedia : pas d'article pour « ${t} » (fiche sans image)`);
+}
+
+// images (§ 6) : fichier présent, licence libre, crédits complets
+const LICENCE = /^(Domaine public|CC0|CC BY(-SA)?( \d\.\d)?|Licence Art Libre|Attribution)$/;
+const racine = dirname(typeof fichier === 'string' ? resolve(fichier) : fileURLToPath(fichier));
+if (D.images !== undefined) {
+  if (typeof D.images !== 'object' || D.images === null || Array.isArray(D.images)) err('images : objet attendu');
+  else for (const [t, im] of Object.entries(D.images)) {
+    const ou = `images : « ${t} »`;
+    if (!titres.has(t)) err(`${ou} ne correspond à aucun événement`);
+    if (typeof im !== 'object' || im === null) { err(`${ou} : objet attendu`); continue; }
+    for (const k of Object.keys(im)) if (!['fichier', 'auteur', 'licence', 'source', 'url_licence'].includes(k)) err(`${ou} : clé inconnue « ${k} »`);
+    for (const k of ['fichier', 'auteur', 'licence', 'source']) if (!estTexte(im[k])) err(`${ou} : « ${k} » manquant`);
+    if (typeof im.licence === 'string' && !LICENCE.test(im.licence)) err(`${ou} : licence « ${im.licence} » non acceptée`);
+    if (typeof im.fichier === 'string' && !existsSync(join(racine, im.fichier))) err(`${ou} : fichier ${im.fichier} absent`);
+    if (typeof im.source === 'string' && !/^https:\/\//.test(im.source)) err(`${ou} : « source » doit être une URL https`);
+  }
 }
 
 for (const m of avis) console.log(`! ${m}`);
