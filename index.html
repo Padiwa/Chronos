@@ -112,7 +112,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #cd .t em{font-style:normal;margin-right:var(--space-xs);padding:var(--space-3xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-accent-soft);color:var(--color-accent)}
 #cd b{display:block;margin-top:var(--space-sm);font:600 var(--text-2xl)/1.15 var(--font-display);color:var(--color-accent)}#cd b span{display:block;margin-left:0;font-weight:500;color:var(--color-muted);font:500 var(--text-md)/1.3 var(--font-body)}
 #cd h2{margin:var(--space-2xs) 0 var(--space-xs);font:400 2.25rem/1.05 var(--font-display);letter-spacing:-.02em}
-#cd p{font-size:var(--text-lg);line-height:1.5;color:var(--color-ink-2)}
+#cd p{font-size:var(--text-xl);line-height:1.45;color:var(--color-ink-2)}
 #cd .mo{display:none}
 #cd .mb,#cd .xb{position:absolute;z-index:1;top:calc(-1 * var(--space-2xs));right:calc(-1 * var(--space-xs));display:grid;place-items:center;width:36px;height:36px;padding:0;border:var(--rule-hair) solid var(--color-rule-2);border-radius:var(--radius-pill);background:linear-gradient(var(--metal-hi),var(--metal-lo));color:var(--color-ink);cursor:pointer;pointer-events:auto}#cd .mb:hover,#cd .xb:hover{border-color:var(--color-muted)}#cd .mb:active,#cd .xb:active{transform:translateY(1px)}#cd .mb svg,#cd .xb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#cd .mb{right:36px}
 /* image de la pièce : posée à gauche de la fiche, elle s'évapore vers le texte (canevas masqué par un bruit qui monte) */
@@ -126,7 +126,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #cd .wt{flex:1;min-height:48px;overflow-y:auto;pointer-events:auto;overscroll-behavior:contain;scrollbar-width:thin}#cd .wt p+p{margin-top:var(--space-xs)}
 #cd .ph{display:none}
 #cd .cr{position:absolute;z-index:1;left:var(--space-md);top:var(--space-sm);font:500 var(--text-xs)/1.2 var(--font-body);color:var(--color-ink-2);text-decoration:none;text-shadow:var(--shadow-text);pointer-events:auto}
-#cd .wk{margin-top:var(--space-md);padding-top:var(--space-sm);border-top:var(--rule-hair) solid var(--color-rule)}#cd .wk p{font-size:var(--text-md);line-height:1.6;color:var(--color-muted)}#cd .wk a{display:inline-block;margin-top:var(--space-xs);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent);text-decoration:none;pointer-events:auto}#cd .wk a:hover{text-decoration:underline}
+#cd .wk{margin-top:var(--space-md);padding-top:var(--space-sm);border-top:var(--rule-hair) solid var(--color-rule)}#cd .wk p{font-size:var(--text-lg);line-height:1.6;color:var(--color-ink-2)}#cd .wk a{display:inline-block;margin-top:var(--space-xs);font:600 var(--text-sm)/1.3 var(--font-body);color:var(--color-accent);text-decoration:none;pointer-events:auto}#cd .wk a:hover{text-decoration:underline}
 #cd .cr:hover{color:var(--color-ink);text-decoration:underline}
 #cl{position:absolute;left:0;top:0;height:1px;background:var(--color-line);transform-origin:0 50%;pointer-events:none;visibility:hidden}
 
@@ -161,7 +161,7 @@ body.d3 #tg:hover,#sc:hover{border-color:var(--color-muted);background:linear-gr
 #ep{top:116px;left:var(--space-md);max-width:calc(100% - 32px);font-size:var(--text-2xl);line-height:1.15;letter-spacing:-.02em;white-space:normal;text-wrap:balance}#ep i{font-size:var(--text-md)}
 #hi{bottom:calc(var(--dock) + var(--space-xl))}
 #cd{left:var(--space-sm);right:var(--space-sm);width:auto;top:auto;bottom:calc(var(--dock) + var(--space-xl));padding:var(--space-sm) var(--space-md) var(--space-md);transform:none!important;pointer-events:auto;cursor:pointer}
-#cd h2{font-size:1.75rem}#cd p{font-size:var(--text-md)}#cd:not(.x) p,#cd:not(.x) .wk{display:none}#cd:not(.x) h2{margin-bottom:0}
+#cd h2{font-size:1.75rem}#cd p{font-size:var(--text-lg)}#cd .wk p{font-size:var(--text-md)}#cd:not(.x) p,#cd:not(.x) .wk{display:none}#cd:not(.x) h2{margin-bottom:0}
 #cd.im{width:auto;min-height:0;padding-left:var(--space-md)}#cd .mb{display:none}#cd .ph{display:none}
 #cd.im h2{font-size:1.75rem}#cd .wt{max-height:none;overflow:visible}#cd{max-height:none}#cd.im .ph{display:block;height:min(150px,19vh);margin:calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-xs)}#cd.x.im .ph{height:min(240px,26vh);margin:calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-xs)}
 #cd .cr{display:none}#cd.x.im .cr{display:block;position:absolute;top:var(--space-md);left:auto;right:var(--space-md)}
@@ -631,7 +631,7 @@ let lv=false;{let ok=sel>=0&&!FZ&&!P3.size&&!rail.on&&Math.abs(vel)<.05&&Math.ab
 if(ok){const q=toS(I[sel].p);ok=q[2]<1&&q[0]>0&&q[0]<W&&q[1]>60&&q[1]<Ht-DKH+12}stT=ok?stT||now:0;const on=ok&&now-stT>(calm?100:220);
 if(on&&(cardF!==sel||I[sel].cnt!==cardC))card();{const c=$('cd'),was=c.classList.contains('on');if(on!==was){if(on){c.classList.remove('ev');EV.pop=true;EV.st='in'}else{c.classList.add('ev');EV.st=EV.st==='off'?'off':'out';if(EV.st==='off')c.classList.remove('ev')}EV.ts=performance.now();evGo()}c.classList.toggle('on',on)}if(!on)CR=null}
 // fiche rangée sur la moitié gauche ; la caméra décale la scène (VXO) pour poser la pièce choisie au tiers droit, ses voisines visibles autour
-if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),w=c.offsetWidth||460,h=c.offsetHeight,l=32,t=clamp((Ht-DKH-h)/2+24,164,Math.max(164,Ht-DKH-h-16));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6]}
+if(sel>=0&&!phone&&$('cd').classList.contains('on')){const c=$('cd'),w=c.offsetWidth||460,h=c.offsetHeight,l=Math.round(Math.max(32,W*.07)),t=clamp((Ht-DKH-h)/2+24,164,Math.max(164,Ht-DKH-h-16));c.style.transform=`translate(${l|0}px,${t|0}px)`;CR=[l-6,t-6,l+w+6,t+h+6]}
 // la fiche jaillit de la pièce et grandit jusqu'à sa place, au premier plan ; elle laisse passer les clics (sauf ses liens)
 if(EV.pop){EV.pop=false;const c=$('cd');if(!calm&&sel>=0){const r=c.getBoundingClientRect(),q=toS(I[sel].p),P=parseFloat(getComputedStyle(c).getPropertyValue('--smoke-pad'))||36;EV.o=[q[0]-r.left+P,q[1]-r.top+P];EV.ts=performance.now();c.classList.add('sp');clearTimeout(EV.spT);EV.spT=setTimeout(()=>c.classList.remove('sp'),200)}}
 CL.style.visibility=lv?'visible':'hidden'};
