@@ -21,7 +21,8 @@ export const changerLangue=l=>{if(!connue(l)||l===langue)return;try{localStorage
 const fr={
 categories:{U:'Univers et Terre',V:'Vivant',H:'Humanité',T:'Histoire',S:'Science',C:'Construction'},
 categoriesFiltre:{C:'Constructions'},
-themes:{M:'Médecine',A:'Espace',R:'Aéronautique',O:'Automobile',I:'Informatique',F:'Mode'},
+themes:{M:'Médecine',A:'Espace',R:'Aéronautique',O:'Automobile',I:'Informatique',F:'Mode',N:'Musique',P:'Art',E:'Religions et pensée',L:'Alimentation'},
+duree2:'Durée : ',
 tout:'Tout',liste:'Liste',vue3d:'Vue 3D',langue:'Langue',
 echelle:'Échelle : ',modes:['atténuée','logarithmique','réelle'],
 aLEcran:"À l'écran : environ ",
@@ -37,7 +38,8 @@ duree:{md:" Md d'années",m:" M d'années",an:'1 an',ans:' ans',decimale:','},
 const en={
 categories:{U:'Universe and Earth',V:'Life',H:'Humankind',T:'History',S:'Science',C:'Building'},
 categoriesFiltre:{C:'Buildings'},
-themes:{M:'Medicine',A:'Space',R:'Aviation',O:'Cars',I:'Computing',F:'Fashion'},
+themes:{M:'Medicine',A:'Space',R:'Aviation',O:'Cars',I:'Computing',F:'Fashion',N:'Music',P:'Art',E:'Religion and thought',L:'Food'},
+duree2:'Lasted ',
 tout:'All',liste:'List',vue3d:'3D view',langue:'Language',
 echelle:'Scale: ',modes:['softened','logarithmic','linear'],
 aLEcran:'On screen: about ',
@@ -66,7 +68,8 @@ pied:'<p><b>Reading the dates.</b> Dates before writing are estimates, revised a
 const es={
 categories:{U:'Universo y Tierra',V:'Seres vivos',H:'Humanidad',T:'Historia',S:'Ciencia',C:'Construcción'},
 categoriesFiltre:{C:'Construcciones'},
-themes:{M:'Medicina',A:'Espacio',R:'Aeronáutica',O:'Automóvil',I:'Informática',F:'Moda'},
+themes:{M:'Medicina',A:'Espacio',R:'Aeronáutica',O:'Automóvil',I:'Informática',F:'Moda',N:'Música',P:'Arte',E:'Religiones y pensamiento',L:'Alimentación'},
+duree2:'Duración: ',
 tout:'Todo',liste:'Lista',vue3d:'Vista 3D',langue:'Idioma',
 echelle:'Escala: ',modes:['atenuada','logarítmica','real'],
 aLEcran:'En pantalla: unos ',
@@ -128,6 +131,14 @@ const unite=u==="Md d'années"?U.md:u==="M d'années"?U.m:U.ans;
 if(!en&&deux==='1'&&u==="Md d'années")return `hace ${p}${debut}mil millones de años`;
 return en?`${p}${debut}${deux} ${unite}`:`hace ${p}${debut}${deux} ${unite}`};
 
+/**
+ * Bornes d'une période (dates françaises de evenements.json) dans la langue choisie : « ≈ 3150 à 30 av. J.-C. » quand l'unité est la même.
+ * @param {string} d début @param {string} f fin
+ */
+export const datesPeriode=(d,f)=>{if(/aujourd/.test(f))return traduireDate(d+" à aujourd'hui");const u=/ (Md d'années|M d'années|ans|av\. J\.-C\.)$/,ud=d.match(u),uf=f.match(u);
+if(ud&&uf&&ud[1]===uf[1])return traduireDate(d.slice(0,-ud[0].length)+' à '+f.replace(/^≈ /,''));
+return traduireDate(d)+(langue==='fr'?' à ':'–')+traduireDate(f)};
+
 // ---- données ------------------------------------------------------------------------------------
 /** Date française d'origine de chaque événement (sert au calcul des années, anneesAvant). */
 export const dateOrigine=new WeakMap();
@@ -148,4 +159,5 @@ const im={};
 D.epoques.forEach((r,j)=>{const t=tr.epoques&&tr.epoques[j];if(t){r.n=t.n;r.p=t.p;r.x=t.x;if(t.nc)r.nc=t.nc}
 for(const e of r.e){const fr=e[2],t=tr.evenements[fr];const a=wiki[fr]&&tr.wikipedia[wiki[fr]];e[0]=traduireDate(e[0]);if(t){e[2]=t[0];e[3]=t[1]}
 if(a)articles[e[2]]=a;if(images[fr])im[e[2]]=images[fr]}});
+for(const p of D.periodes||[]){const fr=p[3],t=tr.periodes&&tr.periodes[fr],a=wiki[fr]&&tr.wikipedia[wiki[fr]];if(t){p[3]=t[0];p[4]=t[1]}if(a)articles[p[3]]=a}
 return {articles,images:im}};

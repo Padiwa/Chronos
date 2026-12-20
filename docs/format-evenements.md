@@ -20,6 +20,7 @@ Le mot **doit** marque une règle obligatoire (le script signale une erreur pour
 {
   "$schema": "./evenements.schema.json",
   "epoques": [ … ],
+  "periodes": [ … ],
   "wikipedia": { … }
 }
 ```
@@ -28,7 +29,8 @@ Le mot **doit** marque une règle obligatoire (le script signale une erreur pour
 |---|---|---|---|
 | `$schema` | texte | non | chemin du schéma, pour l'éditeur ; ignoré par le site |
 | `epoques` | tableau de 10 époques | oui | tout le contenu de la frise (§ 3) |
-| `wikipedia` | objet titre → article | oui | article de Wikipédia en français de chaque événement (§ 5) |
+| `periodes` | tableau de périodes | non | ce qui dure, en bandes sous le fil (§ 4.4) |
+| `wikipedia` | objet titre → article | oui | article de Wikipédia en français de chaque événement et de chaque période (§ 5) |
 | `images` | objet titre → image | non | image libre de chaque événement et ses crédits (§ 6) ; sans elle, aucune image |
 
 Toute autre clé est ignorée par le site ; le script de validation la signale.
@@ -130,8 +132,36 @@ Les thèmes traversent les catégories : un événement a une seule catégorie, 
 | `O` | Automobile | inventions, création des marques (illustrée par leur premier modèle, jamais par un logo) et modèles marquants |
 | `I` | Informatique | calcul automatique, ordinateurs, langages, réseaux, intelligence artificielle |
 | `F` | Mode | vêtements, matières et inventions du textile, créateurs, silhouettes d'une époque |
+| `N` | Musique | instruments, notation, genres, compositeurs, enregistrement et diffusion du son |
+| `P` | Art | peinture, sculpture, gravure, photographie d'art, mouvements et œuvres (l'architecture seule reste dans la catégorie `C`) |
+| `E` | Religions et pensée | sépultures et rites, religions, textes fondateurs, philosophes, édifices religieux |
+| `L` | Alimentation | cuisson, domestications, fermentation, épices, conservation, révolution verte |
 
-Codes sans doublon, dans n'importe quel ordre. Les noms viennent de `THEMES` (`js/donnees.js`) ; un nouveau thème s'y ajoute (le filtre suit tout seul), ainsi que dans le schéma et le script de validation.
+Codes sans doublon, dans n'importe quel ordre. Un code de thème ne reprend jamais un code de catégorie (une seule barre de filtres). Les noms viennent de `THEMES` (`js/donnees.js`, traduits dans `js/langue.js`) ; un nouveau thème s'y ajoute (le filtre suit tout seul), ainsi que dans le schéma et le script de validation.
+
+### 4.4 Périodes
+
+Ce qui dure (empires, glaciations, règnes, conflits, existence d'une espèce) s'affiche en **bandes** parallèles au fil, sous lui, et dans la vue liste à sa date de début.
+
+```json
+"periodes": [
+  ["27 av. J.-C.", "476", "T", "Empire romain", "D'Auguste à la chute de Rome, un empire réunit tout le pourtour de la Méditerranée.", "E"]
+]
+```
+
+| Position | Contenu | Règle |
+|---|---|---|
+| 0 | début | une date du § 4.1 **sans intervalle** (« ≈ 2,4 Md d'années », « ≈ 3150 av. J.-C. », « 1643 ») |
+| 1 | fin | idem, plus récente que le début, ou `aujourd'hui` pour ce qui dure encore |
+| 2 | catégorie | un code du § 4.2 : couleur de la bande, filtres |
+| 3 | titre | unique parmi les périodes, 32 caractères conseillés ; il peut reprendre le titre de l'événement qui en marque le début (l'événement « Empire romain » et la bande « Empire romain » partagent alors leur article) |
+| 4 | texte | une phrase : ce que c'est, pourquoi ça compte (180 caractères au plus) |
+| 5 | thèmes | facultatif, codes du § 4.3 |
+
+- Trier par date de début, la plus ancienne d'abord. Les bornes s'affichent ensemble quand l'unité est la même (« ≈ 3150 à 30 av. J.-C. »), suivies de la durée.
+- Une période passe les filtres comme un événement (catégorie cochée ou thème coché).
+- Vue 3D : les bandes se rangent en lignes à chaque image, la plus ancienne en haut ; au survol, une bulle donne dates, durée et texte ; un clic cadre la période et épingle la bulle, avec le lien vers l'article.
+- Les périodes n'ont pas d'image ; leur article va dans la table `wikipedia` (§ 5) et leur traduction dans `periodes` des fichiers de langue (§ 7).
 
 ## 5. Table `wikipedia`
 
@@ -139,7 +169,7 @@ Codes sans doublon, dans n'importe quel ordre. Les noms viennent de `THEMES` (`j
 "wikipedia": { "Lucy": "Lucy (australopithèque)", "Big Bang": "Big Bang" }
 ```
 
-- Clé : le titre exact d'un événement (position 2). Valeur : le titre d'un article de Wikipédia **en français**, avec des espaces (pas de `_`), sans URL.
+- Clé : le titre exact d'un événement (position 2) ou d'une période (position 3). Valeur : le titre d'un article de Wikipédia **en français**, avec des espaces (pas de `_`), sans URL.
 - Chaque événement **devrait** avoir une entrée ; sans entrée, la fiche n'affiche que la fumée, sans image ni extrait. Une clé qui ne correspond à aucun événement **doit** être retirée.
 - L'article fournit le résumé et l'introduction affichés dans la fiche (API `page/summary` et `extracts`, sous CC BY-SA, avec un lien vers l'article), et son image principale sert de point de départ à `scripts/images.py` (§ 6).
 - Ne pas changer un titre d'événement sans changer sa clé ici et dans `images`. Le cache IndexedDB est indexé par article.
@@ -174,12 +204,14 @@ La frise s'affiche en français, en anglais (`en`) et en espagnol (`es`). `evene
 {
  "epoques": [{"n": "The cosmos", "p": "From 13.8 to 4.54 billion years ago", "x": "…"}, …],
  "evenements": {"Grande Muraille": ["Great Wall of China", "…"], …},
+ "periodes": {"Empire romain": ["Roman Empire", "…"], …},
  "wikipedia": {"Grande Muraille de Chine": "Great Wall of China", …}
 }
 ```
 
 - `epoques` : les 10 époques dans l'ordre, `n`, `p`, `x` traduits ; `nc` facultatif, nom court pour la barre des époques.
 - `evenements` : titre français (exact) → `[titre, texte]` traduits. Tous les événements doivent y être ; les titres traduits sont uniques.
+- `periodes` : de même pour chaque période (§ 4.4). Leurs bornes se traduisent seules (`datesPeriode`).
 - `wikipedia` : article français → article de la même langue, produit par `python3 scripts/langues.py` (liens entre langues de Wikipédia). Sans article, la fiche montre l'image sans extrait.
 - Les **dates ne se traduisent pas à la main** : `traduireDate` (`js/langue.js`) convertit chaque forme du § 4.1 (« ≈ 66 M d'années » → « ≈ 66 million years ago », « hace ≈ 66 millones de años »). Une nouvelle forme de date doit y être ajoutée aussi. Les années restent calculées sur la date française (`dateOrigine`).
 - Les images sont communes à toutes les langues ; le cache IndexedDB range les extraits sous une clé préfixée de la langue (`en:Fungi`).

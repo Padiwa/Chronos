@@ -2,7 +2,7 @@
 
 **Du Big Bang à nous** : une frise chronologique interactive en 3D, de la naissance de l'Univers à 2026.
 
-538 événements et espèces fossiles sont posés sur un seul fil lumineux, dans l'ordre et à l'échelle du temps. On y voyage au zoom, à la molette ou au doigt, et chaque événement s'ouvre sur une fiche illustrée.
+641 événements et espèces fossiles sont posés sur un seul fil lumineux, dans l'ordre et à l'échelle du temps. On y voyage au zoom, à la molette ou au doigt, et chaque événement s'ouvre sur une fiche illustrée.
 
 **[Ouvrir Chronos](https://padiwa.github.io/Chronos/)**
 
@@ -15,9 +15,10 @@
 - **Des fiches illustrées.** Chaque événement a une image sous licence libre, avec son auteur et sa licence, et un extrait de l'article Wikipédia correspondant.
 - **Des filtres cumulables** dans une seule barre :
   - 6 catégories : Univers et Terre, Vivant, Humanité, Histoire, Science, Constructions ;
-  - 6 thèmes : Médecine, Espace, Aéronautique, Automobile, Informatique, Mode.
+  - 10 thèmes : Médecine, Espace, Aéronautique, Automobile, Informatique, Mode, Musique, Art, Religions et pensée, Alimentation.
 
   Un clic cadre la vue sur toutes les pièces retenues.
+- **43 périodes en bandes sous le fil** : empires, glaciations, règnes, Renaissance, guerre froide… Au survol, leurs dates et leur durée ; un clic cadre la période.
 - **Une recherche** (« dinosaure », « Newton », « 1889 »…) qui vole jusqu'au premier résultat.
 - **Une vue liste** accessible et sans 3D, avec une spirale à l'échelle et « l'histoire de l'Univers en une année ».
 - **En trois langues** : français, anglais et espagnol, au choix dans la barre (ou par l'adresse, `?lang=en`). Les extraits viennent du Wikipédia de la langue.

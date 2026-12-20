@@ -15,6 +15,7 @@ import {creerDecor} from './decor.js';
 import {creerHalos,creerLucioles} from './lumieres.js';
 import {creerNoeuds} from './noeuds.js';
 import {creerEtiquettes} from './etiquettes.js';
+import {creerPeriodes} from './periodes.js';
 import {creerApercu} from './apercu.js';
 import {creerFiche} from './fiche.js';
 
@@ -44,10 +45,10 @@ import {creerFiche} from './fiche.js';
 
 /**
  * Démarre la vue 3D.
- * @param {{epoques:import('./donnees.js').Epoque[], lignesListe:[HTMLElement,string][], quitter:()=>void}} options
+ * @param {{epoques:import('./donnees.js').Epoque[], periodes?:import('./donnees.js').Periode[], lignesListe:[HTMLElement,string][], quitter:()=>void}} options (lignesListe : celles des événements, puis celles des périodes)
  * @returns {{surFiltre:(q:string,cadrer?:boolean)=>void, activer:(d:boolean)=>void}}
  */
-export const demarrerVue3D=({epoques,lignesListe,quitter})=>{
+export const demarrerVue3D=({epoques,periodes=[],lignesListe,quitter})=>{
 const T=THREE,canevas=$('cv'),rendu=new T.WebGLRenderer({canvas:canevas,antialias:true,powerPreference:'high-performance'});
 rendu.outputEncoding=T.sRGBEncoding;rendu.setClearColor(0);
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;fumee.calme=calme;
@@ -90,7 +91,7 @@ let densite=Math.min(devicePixelRatio||1,2);rendu.setPixelRatio(densite);
 const bornerTemps=(t,s)=>{const a=tanDemiFov*camera.aspect,m=(.4+.45*recul)*distBase*(a+(demiChamp-a)*recul)/s;return borner(t,Math.min(tBigBang/2,m),Math.max(tBigBang/2,tBigBang-m))};
 // survol à la souris (apercu.js)
 const {apercu,survol}=creerApercu(pieces,()=>({zoneFiche,largeur,hauteur,hauteurDock}));
-const choisir=i=>{if(i===choix)return;choix=i;aEmpiler=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on','vap','sp');fumee.st='off';fumee.o=null;grosPlanCible=0;return}$('cd').hidden=false;illustration(pieces[i].e[2]).then(()=>fiche.precharger(i))};
+const choisir=i=>{if(i===choix)return;choix=i;if(i>=0)bandes.epingler(-1);aEmpiler=true;if(i<0){$('cd').hidden=true;$('cd').classList.remove('on','vap','sp');fumee.st='off';fumee.o=null;grosPlanCible=0;return}$('cd').hidden=false;illustration(pieces[i].e[2]).then(()=>fiche.precharger(i))};
 const interrompre=()=>{vol=null;if(!aideVue){aideVue=true;$('hn').hidden=true}};
 // vol vers (u1 : temps déformé, z1 : log de l'échelle) le long du chemin « optimal » de van Wijk & Nuij (2003) :
 // pour aller loin, on dézoome puis on rezoome, au lieu de faire défiler la scène à toute vitesse. VW = largeur visible (unités 3D)
@@ -132,9 +133,9 @@ const axeEcran=()=>{const a=versEcran(vTmp2.set(-.5,0,0)),b=versEcran(vTmp2.set(
 const defiler=(dx,dy)=>{rail.on=false;const a=versEcran(vTmp2.set(-.5,0,0)),b=versEcran(vTmp2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1],l=Math.max(ux*ux+uy*uy,30),d=-(dx*ux+dy*uy)/l,s=Math.exp(zLog);tCentre=tCible=bornerTemps(tCentre-d/s,s);ancre=null;enVol=false;return d};
 // gros plan : glisser d'environ 100 px passe à la pièce voisine
 let cumulGrosPlan=0;const glisserGrosPlan=(dx,dy)=>{const a=versEcran(vTmp2.set(-.5,0,0)),b=versEcran(vTmp2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1];cumulGrosPlan+=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(telephone?95:120);if(Math.abs(cumulGrosPlan)>=1){const g=Math.sign(cumulGrosPlan);cumulGrosPlan=0;voisine(g,1)}};
-canevas.addEventListener('pointerdown',e=>{apercu(-1);vol=null;try{canevas.setPointerCapture(e.pointerId)}catch(_){}tactile=e.pointerType!=='mouse';if(!pointeurs.size){deplace=0;cumulGrosPlan=0;geste=tactile?{t:performance.now(),a:0,d:0,m:null,ax:axeEcran()}:null}apercu(-1);pointeurs.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;elan=0;if(pointeurs.size===2){const[a,b]=[...pointeurs.values()];pincement=Math.hypot(a[0]-b[0],a[1]-b[1]);deplace=99;geste=null}canevas.classList.add('g')});
+canevas.addEventListener('pointerdown',e=>{apercu(-1);bandes.survoler(-1);bandes.epingler(-1);vol=null;try{canevas.setPointerCapture(e.pointerId)}catch(_){}tactile=e.pointerType!=='mouse';if(!pointeurs.size){deplace=0;cumulGrosPlan=0;geste=tactile?{t:performance.now(),a:0,d:0,m:null,ax:axeEcran()}:null}apercu(-1);pointeurs.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;elan=0;if(pointeurs.size===2){const[a,b]=[...pointeurs.values()];pincement=Math.hypot(a[0]-b[0],a[1]-b[1]);deplace=99;geste=null}canevas.classList.add('g')});
 canevas.addEventListener('pointermove',e=>{const p=pointeurs.get(e.pointerId);
-if(!p){if(e.pointerType==='mouse'){tactile=false;souris=[e.clientX,e.clientY];apresMolette=false;const h=pieceSous(e.clientX,e.clientY,14);canevas.classList.toggle('p',h>=0);apercu(grosPlanCible||h===choix?-1:h,e.clientX,e.clientY)}return}
+if(!p){if(e.pointerType==='mouse'){tactile=false;souris=[e.clientX,e.clientY];apresMolette=false;const h=pieceSous(e.clientX,e.clientY,14),k=h<0&&!grosPlanCible?bandes.sous(e.clientX,e.clientY):-1;canevas.classList.toggle('p',h>=0||k>=0);apercu(grosPlanCible||h===choix?-1:h,e.clientX,e.clientY);bandes.survoler(k,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];pointeurs.set(e.pointerId,[e.clientX,e.clientY]);
 if(pointeurs.size===2){const[a,b]=[...pointeurs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pincement>0&&d>0)zoomer(pincement/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pincement=d;return}
 deplace+=Math.hypot(dx,dy);if(geste&&!grosPlanCible){const x=geste.ax;geste.a+=dx*x[0]+dy*x[1];if(!geste.m&&deplace>6)geste.m='t'}
@@ -142,7 +143,7 @@ if(deplace>6){interrompre();const t=performance.now();if(grosPlanCible)glisserGr
 const relacher=e=>{const was=pointeurs.delete(e.pointerId);if(!pointeurs.size)canevas.classList.remove('g');if(!was||e.type==='pointercancel')return;
 if(geste&&!grosPlanCible&&deplace>6){const g=geste;geste=null;if(g.m==='t'&&performance.now()-g.t<350&&Math.abs(g.a)>12&&Math.abs(g.a)<260&&choix>=0){elan=0;aimanter=0;voisine(Math.sign(g.d)||1,0);return}}geste=null;
 if(deplace<=6){const lb=zonesCliquables.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
-const h=pieceSous(e.clientX,e.clientY,tactile?34:14);
+const h=pieceSous(e.clientX,e.clientY,tactile?34:14);if(h<0&&!grosPlanCible){const k=bandes.sous(e.clientX,e.clientY);if(k>=0){cadrerPeriode(k);return}}
 if(h<0){if(grosPlanCible)grosPlanCible=0;else choisir(-1)}else if(grosPlanCible&&h===choix)grosPlanCible=0;else if(pieces[h].cnt&&h===choix)ouvrirPile(h);else if(h!==choix||Math.abs(pieces[h].wx)>1.5){grosPlanCible=0;volerVers(h,true)}else{interrompre();grosPlanCible=1;rail.on=false;tCible=pieces[h].ya;ancre=null}}
 else if(performance.now()-dernierMvt>60){rail.v=0;elan=0}};
 canevas.addEventListener('pointerup',relacher);canevas.addEventListener('pointercancel',relacher);
@@ -159,11 +160,11 @@ rail.on=false;ancre=null;aimanter=1;tCible=bornerTemps(tCible-d*distCam*.0025/Ma
 {const el=$('rl'),go=e=>{const q=el.getBoundingClientRect();if(!R.pieces.length)return;interrompre();grosPlanCible=0;decalZoom=0;rail.on=true;rail.t=null;rail.v=0;rail.hold=performance.now()+250;rail.p=borner((e.clientX-q.left)/q.width,0,1)*(R.pieces.length-1);appliquerRail()};
 el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}el.dataset.d=1;go(e)});el.addEventListener('pointermove',e=>{if(el.dataset.d)go(e)});
 for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{delete el.dataset.d;rail.hold=0})}
-canevas.addEventListener('pointerleave',()=>{souris=null;apresMolette=false;apercu(-1)});
+canevas.addEventListener('pointerleave',()=>{souris=null;apresMolette=false;apercu(-1);bandes.survoler(-1)});
 // la souris passe sur un autre élément de la page, ou sort de la fenêtre : l'aperçu se ferme
 addEventListener('pointermove',e=>{if(e.target!==canevas&&survol()!==-1){souris=null;apercu(-1)}},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{souris=null;apercu(-1)});addEventListener('blur',()=>{souris=null;apercu(-1)});
 const toutVoir=()=>{vol=null;zLogCible=Math.log(echelleMin);grosPlanCible=0;ancre=null;rail.on=false;enVol=false};
-addEventListener('keydown',e=>{if(!document.body.classList.contains('d3')||/INPUT/.test(/** @type {HTMLElement} */(e.target).tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?pasChrono(1):voisine(1,grosPlanCible),ArrowLeft:()=>sh?pasChrono(-1):voisine(-1,grosPlanCible),'+':()=>zoomer(.4),'=':()=>zoomer(.4),'-':()=>zoomer(2.5),Escape:()=>grosPlanCible?grosPlanCible=0:choix>=0?choisir(-1):toutVoir(),Home:()=>volerVers(ordre[0]),PageDown:()=>allerEpoque((epoqueCourante<0?0:epoqueCourante)+1),PageUp:()=>allerEpoque((epoqueCourante<0?0:epoqueCourante)-1),End:()=>volerVers(ordre[nbPieces-1])}[e.key];if(a){e.preventDefault();a()}});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('d3')||/INPUT/.test(/** @type {HTMLElement} */(e.target).tagName)||e.metaKey||e.ctrlKey)return;const sh=e.shiftKey,a={ArrowRight:()=>sh?pasChrono(1):voisine(1,grosPlanCible),ArrowLeft:()=>sh?pasChrono(-1):voisine(-1,grosPlanCible),'+':()=>zoomer(.4),'=':()=>zoomer(.4),'-':()=>zoomer(2.5),Escape:()=>bandes.epinglee>=0?bandes.epingler(-1):grosPlanCible?grosPlanCible=0:choix>=0?choisir(-1):toutVoir(),Home:()=>volerVers(ordre[0]),PageDown:()=>allerEpoque((epoqueCourante<0?0:epoqueCourante)+1),PageUp:()=>allerEpoque((epoqueCourante<0?0:epoqueCourante)-1),End:()=>volerVers(ordre[nbPieces-1])}[e.key];if(a){e.preventDefault();a()}});
 // fiche (fiche.js)
 const fiche=creerFiche({pieces,ordre,rang,etat:()=>({choix,telephone,tactile,grosPlan:grosPlanCible}),choisir,voisine,interrompre});
 setTimeout(interrompre,12000);
@@ -171,19 +172,28 @@ $('pv').onclick=()=>voisine(-1,grosPlanCible);$('nx').onclick=()=>voisine(1,gros
 $('hn').textContent=tactile?textes.aideTactile:textes.aideSouris;
 // filtre cliqué (catégorie ou thème) : vol jusqu'au cadrage qui montre toutes les pièces retenues ; recherche : vol vers la première trouvée
 /** @param {string} q @param {boolean} [cadrer] */
-const surFiltre=(q,cadrer)=>{pieces.forEach((o,i)=>o.ok=!lignesListe[i][0].hidden);construire();aEmpiler=true;if(choix>=0&&!pieces[choix].ok)choisir(-1);if(q){const i=ordre.find(i=>pieces[i].ok);if(i!=null){grosPlanCible=0;volerVers(i)}}else if(cadrer&&enCours)cadrerFiltre()};
+const surFiltre=(q,cadrer)=>{pieces.forEach((o,i)=>o.ok=!lignesListe[i][0].hidden);bandes.filtrer(i=>!lignesListe[nbPieces+i]?.[0].hidden);construire();aEmpiler=true;if(choix>=0&&!pieces[choix].ok)choisir(-1);if(q){const i=ordre.find(i=>pieces[i].ok);if(i!=null){grosPlanCible=0;volerVers(i)}}else if(cadrer&&enCours)cadrerFiltre()};
 const cadrerFiltre=()=>{const r=pieces.filter(o=>o.ok);if(!r.length)return;let A=-Infinity,Z=Infinity;for(const o of r){A=Math.max(A,o.ya);Z=Math.min(Z,o.ya)}
 if(r.length===1)return volerVers(pieces.indexOf(r[0]));interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);
 cheminOptimal((A+Z)/2,borner(Math.log(1.5*distProche*tanDemiFov*camera.aspect/((A-Z)*1.25)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
 $('eras').innerHTML=epoques.map((r,j)=>`<button style="--k:${COULEURS_EPOQUES[j]}">${r.nc||r.n.replace(' et Antiquité','')}</button>`).join('');
 const etiquettesEpoques=[...$('eras').children].map((b,j)=>{const o={b,j,A:tEpoques[j],Z:j<9?tEpoques[j+1]:-1,w:b.offsetWidth||120};b.onclick=()=>allerEpoque(j);return o});
 // aller à une époque : vol vers son milieu, à l'échelle qui la montre en entier
+// cadrer une période (clic sur sa bande) : vol jusqu'à elle, sa bulle épinglée
+/** @param {number} k */
+const cadrerPeriode=k=>{const[A,Z]=bandes.bornes(k);interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);bandes.epingler(k);
+cheminOptimal((A+Z)/2,borner(Math.log(1.5*distProche*tanDemiFov*camera.aspect/(Math.max(A-Z,.5)*1.25)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
 const allerEpoque=j=>{if(j<0||j>9)return;const o=etiquettesEpoques[j];interrompre();grosPlanCible=0;ancre=null;rail.on=false;enVol=false;elan=0;choisir(-1);cheminOptimal((o.A+o.Z)/2,borner(Math.log(1.5*distProche*tanDemiFov*camera.aspect/(o.A-o.Z)),Math.log(echelleMin),Math.log(ECHELLE_MAX)))};
 const majBoutonEchelle=()=>$('sc').textContent=textes.echelle+textes.modes[modeEchelle];majBoutonEchelle();
-$('sc').onclick=()=>{interrompre();const k=choix;modeEchelle=(modeEchelle+1)%3;puissance=MODES_ECHELLE[modeEchelle];try{localStorage.setItem('frise-echelle',''+modeEchelle)}catch(_){}const keep=restaurer(borner(tCentre,0,tBigBang));deformerTout();etiquettesEpoques.forEach(o=>{o.A=tEpoques[o.j];o.Z=o.j<9?tEpoques[o.j+1]:-1});construire();aEmpiler=true;rail.on=false;elan=0;ancre=null;redimensionner();
+$('sc').onclick=()=>{interrompre();const k=choix;modeEchelle=(modeEchelle+1)%3;puissance=MODES_ECHELLE[modeEchelle];try{localStorage.setItem('frise-echelle',''+modeEchelle)}catch(_){}const keep=restaurer(borner(tCentre,0,tBigBang));deformerTout();bandes.positionner(versYa);etiquettesEpoques.forEach(o=>{o.A=tEpoques[o.j];o.Z=o.j<9?tEpoques[o.j+1]:-1});construire();aEmpiler=true;rail.on=false;elan=0;ancre=null;redimensionner();
 if(k>=0){grosPlanCible=0;volerVers(k);tCentre=tCible;zLog=zLogCible}else{const wasFar=recul>.9;zLogCible=zLog=wasFar?Math.log(echelleMin):borner(zLog,Math.log(echelleMin),Math.log(ECHELLE_MAX));tCentre=tCible=wasFar?tBigBang/2:bornerTemps(deformer(keep),Math.exp(zLog))}majBoutonEchelle()};
 construire();const repereRail=()=>$('rl').lastChild;
 const etiquettes=creerEtiquettes(pieces);
+// périodes (periodes.js) : années avant aujourd'hui -> coordonnée déformée, par interpolation entre les pièces voisines (qui gardent leur écart minimal)
+/** @param {number} y */
+const versYa=y=>{const n=ordre.length,yr=k=>pieces[ordre[k]].yr,ya=k=>pieces[ordre[k]].ya;if(y>=yr(0))return ya(0)+deformer(y)-deformer(yr(0));if(y<=yr(n-1))return ya(n-1)-(deformer(yr(n-1))-deformer(y));
+let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(yr(m)>=y)lo=m;else hi=m}const d0=deformer(yr(lo)),d1=deformer(yr(hi)),f=d0>d1?(d0-deformer(y))/(d0-d1):0;return ya(lo)+(ya(hi)-ya(lo))*f};
+const bandes=creerPeriodes(periodes);bandes.positionner(versYa);
 // boucle
 const vHaut=new T.Vector3(),vAvant=new T.Vector3(),vVersCamera=new T.Vector3(),vCible=new T.Vector3();
 let verifSurvol=0,decalVue=0,decalTel=0,cleDock='',hauteurDock=112,zoneFiche=null,poseDepuis=0,aimanter=0,derniereImage=0,cumulLent=0,nbImages=0,texteEtendue='',epoqueCourante=-1,epoqueTitree=-1,tPrecedent=0;$('cl').style.visibility='hidden';
@@ -238,7 +248,8 @@ if(xs.length>1&&xR>xL)largeurVue=xR-xL;
 {const u=$('rl').children[epoques.length],m=R.pieces.length-1;if(m>0&&xs.length>1){const a=situer(tCentre-xL/s)/m,b=situer(tCentre-xR/s)/m,l=Math.min(a,b),w=Math.abs(b-a);u.style.visibility=w<.97?'visible':'hidden';u.style.left=(l*100).toFixed(2)+'%';u.style.width=(w*100).toFixed(2)+'%'}}
 if(xs.length>1){const t=textes.aLEcran+formatDuree(Math.min(AGE_UNIVERS,Math.abs(restaurer(borner(tCentre-xL/s,0,tBigBang))-restaurer(borner(tCentre-xR/s,0,tBigBang)))));if(t!==texteEtendue)$('sw').textContent=texteEtendue=t}
 // pastilles des piles, noms d'époque, titres (etiquettes.js)
-zonesCliquables=etiquettes.placer({choix,zoneFiche,epoques:etiquettesEpoques,versEcran,vHaut,largeur,hauteur,hauteurDock,roulis,recul,distCam,clS,sc,tCentre,s,xL,xR});
+const occupes=bandes.maj({tCentre,s,xL,xR,versEcran,largeur,hauteur,hauteurDock,zoneFiche,dt,calme,recul});
+zonesCliquables=etiquettes.placer({occupes,choix,zoneFiche,epoques:etiquettesEpoques,versEcran,vHaut,largeur,hauteur,hauteurDock,roulis,recul,distCam,clS,sc,tCentre,s,xL,xR});
 // hauteur du dock (téléphone)
 {const key=telephone?'1':'';if(key!==cleDock){cleDock=key;const h=hauteur-$('dk').getBoundingClientRect().top;if(h>0&&h<hauteur/2){hauteurDock=h;$('v3').style.setProperty('--dock',Math.round(h)+'px')}}}
 // époque en cours, en haut à gauche dès qu'on n'est plus en vue d'ensemble

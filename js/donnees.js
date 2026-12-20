@@ -12,7 +12,11 @@ import {T,ecrireNombre,langue} from './langue.js';
  */
 /**
  * Contenu de evenements.json.
- * @typedef {{epoques:Epoque[], wikipedia:Record<string,string>, images?:Record<string,Image>}} Donnees
+ * @typedef {{epoques:Epoque[], periodes?:Periode[], wikipedia:Record<string,string>, images?:Record<string,Image>}} Donnees
+ */
+/**
+ * Une période (bande sous le fil) : [début, fin, catégorie, titre, texte, thèmes ?] ; début et fin dans les formes de date d'un événement, sans intervalle (fin : « aujourd'hui » si elle dure encore).
+ * @typedef {[string, string, string, string, string, string?]} Periode
  */
 /**
  * Image libre d'un événement (produite par scripts/images.py).
@@ -22,7 +26,7 @@ import {T,ecrireNombre,langue} from './langue.js';
 /** Catégories : U Univers et Terre, V Vivant, H Humanité, T Histoire, S Science, C Construction. @type {Record<string,string>} */
 export const CATEGORIES=T.categories;
 
-/** Thèmes, transversaux aux catégories : M Médecine, A Espace (astronomie, conquête spatiale), R Aéronautique, O Automobile (marques et modèles), I Informatique, F Mode. @type {Record<string,string>} */
+/** Thèmes, transversaux aux catégories : M Médecine, A Espace (astronomie, conquête spatiale), R Aéronautique, O Automobile (marques et modèles), I Informatique, F Mode, N Musique, P Art, E Religions et pensée, L Alimentation. @type {Record<string,string>} */
 export const THEMES=T.themes;
 
 export const AGE_UNIVERS=13.8e9,AUJOURDHUI=2026;

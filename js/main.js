@@ -14,13 +14,13 @@ const demarrer=([D,tr])=>{
 const epoques=D.epoques,{articles,images}=traduireDonnees(D,tr);preparer(epoques);brancherArticles(articles,images);
 /** @type {ReturnType<typeof demarrerVue3D>|null} */
 let vue=null;
-const lignesListe=initListe(epoques,(q,cadrer)=>vue?.surFiltre(q,cadrer));
+const periodes=D.periodes||[],lignesListe=initListe(epoques,periodes,(q,cadrer)=>vue?.surFiltre(q,cadrer));
 const barre=document.querySelector('.bar'),corps=document.body;
 /** @param {boolean} d vue 3D (sinon liste) */
 const afficherVue=d=>{corps.classList.toggle('d3',d);$('tg').textContent=d?T.liste:T.vue3d;d?$('v3').append(barre):$('m').before(barre);scrollTo(0,0);vue?.activer(d)};
 for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>{if(corps.classList.contains('d3'))e.preventDefault()},{passive:false});
 $('tg').onclick=()=>afficherVue(!corps.classList.contains('d3'));
-try{if(!self.THREE)throw 0;vue=demarrerVue3D({epoques,lignesListe,quitter:()=>afficherVue(false)});afficherVue(true)}catch(e){console.warn(e);$('v3').remove();$('tg').remove();corps.classList.remove('d3')}
+try{if(!self.THREE)throw 0;vue=demarrerVue3D({epoques,periodes,lignesListe,quitter:()=>afficherVue(false)});afficherVue(true)}catch(e){console.warn(e);$('v3').remove();$('tg').remove();corps.classList.remove('d3')}
 };
 // échec (fichier ouvert sans serveur, réseau) : la vue liste s'ouvre avec un message
 /** @param {string} u */

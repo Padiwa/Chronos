@@ -32,7 +32,7 @@ const estTexte = v => typeof v === 'string' && v.trim() !== '';
 const couleur = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
 
 if (typeof D !== 'object' || D === null || Array.isArray(D)) { console.error('✗ la racine doit être un objet'); process.exit(1); }
-for (const k of Object.keys(D)) if (!['$schema', 'epoques', 'wikipedia', 'images'].includes(k)) avert(`clé inconnue à la racine : ${k} (ignorée par le site)`);
+for (const k of Object.keys(D)) if (!['$schema', 'epoques', 'periodes', 'wikipedia', 'images'].includes(k)) avert(`clé inconnue à la racine : ${k} (ignorée par le site)`);
 const wiki = D.wikipedia;
 if (typeof wiki !== 'object' || wiki === null || Array.isArray(wiki)) err('wikipedia : objet attendu');
 
@@ -73,9 +73,37 @@ else {
   });
 }
 
+// périodes (§ 4.4) : [début, fin, catégorie, titre, texte, thèmes ?], triées par début
+const titresPeriodes = new Set();
+if (D.periodes !== undefined) {
+  if (!Array.isArray(D.periodes)) err('periodes : tableau attendu');
+  else {
+    let avant = Infinity;
+    D.periodes.forEach((p, i) => {
+      const lieu = `période ${i + 1}${Array.isArray(p) && typeof p[3] === 'string' ? ` (${p[3]})` : ''}`;
+      if (!Array.isArray(p) || p.length < 5 || p.length > 6) return err(`${lieu} : tableau de 5 ou 6 éléments attendu`);
+      const [d, f, cat, titre, texte, th] = p;
+      if (!p.slice(0, 5).every(estTexte)) return err(`${lieu} : début, fin, catégorie, titre et texte doivent être des textes non vides`);
+      if (!(cat in CATEGORIES)) err(`${lieu} : catégorie « ${cat} » inconnue`);
+      if (p.length === 6 && (typeof th !== 'string' || [...th].some((k, n) => !(k in THEMES) || th.indexOf(k) !== n))) err(`${lieu} : 6ᵉ élément (thèmes) : codes ${Object.keys(THEMES).join(' ')}, sans doublon`);
+      if (titresPeriodes.has(titre)) err(`${lieu} : titre déjà utilisé par une autre période`); else titresPeriodes.add(titre);
+      if (titre.length > 32) avert(`${lieu} : titre de ${titre.length} caractères (32 conseillés)`);
+      if (texte.length > 180) avert(`${lieu} : texte de ${texte.length} caractères (180 conseillés)`);
+      const simple = x => !/ (?:à|et) /.test(x) && FORMES.some(r => r.test(x));
+      if (!simple(d)) return err(`${lieu} : début « ${d} » : une date simple du § 4.1, sans intervalle`);
+      if (f !== "aujourd'hui" && !simple(f)) return err(`${lieu} : fin « ${f} » : une date simple du § 4.1, ou « aujourd'hui »`);
+      const a = anneesAvant(d), z = f === "aujourd'hui" ? 0 : anneesAvant(f);
+      if (!(a > z)) err(`${lieu} : le début doit précéder la fin`);
+      if (a > AGE_UNIVERS || z < 0) err(`${lieu} : hors de la frise`);
+      if (a > avant) avert(`${lieu} : commence avant la période qui la précède dans la liste`);
+      avant = a;
+    });
+  }
+}
+
 if (wiki && typeof wiki === 'object') {
   for (const [k, v] of Object.entries(wiki)) {
-    if (!titres.has(k)) err(`wikipedia : « ${k} » ne correspond à aucun événement`);
+    if (!titres.has(k) && !titresPeriodes.has(k)) err(`wikipedia : « ${k} » ne correspond à aucun événement ni à aucune période`);
     if (typeof v !== 'string' || !v.trim() || /_|:\/\//.test(v)) err(`wikipedia : « ${k} » → titre d'article attendu, avec des espaces, sans URL`);
   }
   for (const t of titres.keys()) if (!(t in wiki)) avert(`wikipedia : pas d'article pour « ${t} » (fiche sans image)`);
@@ -114,6 +142,9 @@ for (const langue of ['en', 'es']) {
     if (vus.has(v[0])) err(`${ou} : titre « ${v[0]} » donné à « ${vus.get(v[0])} » et à « ${t} »`); else vus.set(v[0], t);
   }
   for (const t of Object.keys(ev)) if (!titres.has(t)) err(`${ou} : « ${t} » ne correspond à aucun événement`);
+  const pe = L.periodes ?? {};
+  for (const t of titresPeriodes) { const v = pe[t]; if (!Array.isArray(v) || v.length !== 2 || !estTexte(v[0]) || !estTexte(v[1])) err(`${ou} : traduction manquante pour la période « ${t} »`); }
+  for (const t of Object.keys(pe)) if (!titresPeriodes.has(t)) err(`${ou} : « ${t} » ne correspond à aucune période`);
   for (const a of Object.keys(L.wikipedia ?? {})) if (!articlesFr.has(a)) avert(`${ou} : article « ${a} » absent de la table wikipedia`);
 }
 
