@@ -193,7 +193,7 @@ const etiquettes=creerEtiquettes(pieces);
 /** @param {number} y */
 const versYa=y=>{const n=ordre.length,yr=k=>pieces[ordre[k]].yr,ya=k=>pieces[ordre[k]].ya;if(y>=yr(0))return ya(0)+deformer(y)-deformer(yr(0));if(y<=yr(n-1))return ya(n-1)-(deformer(yr(n-1))-deformer(y));
 let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(yr(m)>=y)lo=m;else hi=m}const d0=deformer(yr(lo)),d1=deformer(yr(hi)),f=d0>d1?(d0-deformer(y))/(d0-d1):0;return ya(lo)+(ya(hi)-ya(lo))*f};
-const bandes=creerPeriodes(periodes);bandes.positionner(versYa);
+const bandes=creerPeriodes(periodes,k=>cadrerPeriode(k));bandes.positionner(versYa);
 // boucle
 const vHaut=new T.Vector3(),vAvant=new T.Vector3(),vVersCamera=new T.Vector3(),vCible=new T.Vector3();
 let verifSurvol=0,decalVue=0,decalTel=0,cleDock='',hauteurDock=112,zoneFiche=null,poseDepuis=0,aimanter=0,derniereImage=0,cumulLent=0,nbImages=0,texteEtendue='',epoqueCourante=-1,epoqueTitree=-1,tPrecedent=0;$('cl').style.visibility='hidden';
