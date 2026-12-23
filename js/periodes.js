@@ -2,7 +2,7 @@
 // Périodes : ce qui dure (empires, glaciations, règnes…), en bandes parallèles au fil, sous lui.
 // Les bandes sont posées en HTML (#pd) d'après la projection du fil : elles suivent le zoom, l'inclinaison et la déformation du temps.
 // Les lignes sont attribuées à chaque image entre les bandes à l'écran (les plus longues à l'écran d'abord, 4 lignes au plus) et glissent en douceur.
-// Sur téléphone, la fiche recouvrirait les bandes : les périodes en cours au centre de la vue sont des boutons, dans une rangée (#pr) sous la barre des ères.
+// Sur téléphone, la fiche recouvrirait les bandes : elles passent dans une bande (#pr) sous la barre des ères, calée sur l'écran : chaque période sous sa portion du fil, qui glisse avec lui.
 import {$,borner} from './outils.js';
 import {anneesAvant,formatDuree} from './donnees.js';
 import {T,langue,datesPeriode} from './langue.js';
@@ -13,26 +13,38 @@ import {COULEURS_CATEGORIES} from './couleurs.js';
 /**
  * Bande : période, années avant aujourd'hui (A début, Z fin), coordonnées déformées (a, z), filtre, ligne lissée, élément, étiquette,
  * segment à l'écran pour l'image en cours : origine (x, y), direction (ux, uy), longueur l.
- * @typedef {{p:Periode, A:number, Z:number, a:number, z:number, ok:boolean, ln:number, vu:boolean, el:HTMLElement, lb:HTMLElement, lw:number, x:number, y:number, ux:number, uy:number, l:number}} Bande
+ * bouton de la bande du téléphone (tl) et sa ligne lissée (tn).
+ * @typedef {{p:Periode, A:number, Z:number, a:number, z:number, ok:boolean, ln:number, vu:boolean, el:HTMLElement, lb:HTMLElement, lw:number, x:number, y:number, ux:number, uy:number, l:number, tl:HTMLElement, tn:number}} Bande
  */
 
-const EPAIS=18,PAS=23,DEBUT=62;
+const EPAIS=18,PAS=23,DEBUT=62,LIGNE_TEL=19;
 
-/** @param {Periode[]} liste @param {(k:number)=>void} cadrer appelé au toucher d'une période de la rangée */
+/** @param {Periode[]} liste @param {(k:number)=>void} cadrer appelé au toucher d'une période de la bande du téléphone */
 export const creerPeriodes=(liste,cadrer)=>{const T3=THREE,v=new T3.Vector3(),pd=$('pd'),bulle=$('pt'),rangee=$('pr');
 /** @type {Bande[]} */
 const bandes=liste.map(p=>{const el=document.createElement('div'),lb=document.createElement('b');el.className='pb';el.style.setProperty('--k',COULEURS_CATEGORIES[p[2]]||'#d3dce2');lb.textContent=p[3];el.append(lb);pd.append(el);
-return {p,A:anneesAvant(p[0]),Z:/aujourd/.test(p[1])?0:anneesAvant(p[1]),a:0,z:0,ok:true,ln:-1,vu:false,el,lb,lw:0,x:0,y:0,ux:1,uy:0,l:0}});
+const tl=document.createElement('button');tl.type='button';tl.className='pb';tl.style.setProperty('--k',COULEURS_CATEGORIES[p[2]]||'#d3dce2');tl.innerHTML='<b></b>';/** @type {HTMLElement} */(tl.firstChild).textContent=p[3];rangee.append(tl);
+return {p,A:anneesAvant(p[0]),Z:/aujourd/.test(p[1])?0:anneesAvant(p[1]),a:0,z:0,ok:true,ln:-1,vu:false,el,lb,lw:0,x:0,y:0,ux:1,uy:0,l:0,tl,tn:-1}});
 // la plus ancienne d'abord (ordre de la liste et des bulles)
 bandes.sort((b1,b2)=>b2.A-b1.A||b1.Z-b2.Z);
-let survolee=-1,epinglee=-1,cleRangee='';
+bandes.forEach((b,k)=>b.tl.dataset.k=''+k);
+const repere=document.createElement('i'),vide=document.createElement('span');rangee.append(repere,vide);
+let survolee=-1,epinglee=-1,bandeTel=false;
 rangee.addEventListener('click',e=>{const el=/** @type {HTMLElement} */(e.target).closest('button');if(el)cadrer(+(el.dataset.k||0))});
 
-/** Rangée du téléphone : les périodes qui contiennent le temps au centre de la vue (et l'épinglée), de la plus ancienne à la plus récente. @param {number} tCentre */
-const majRangee=tCentre=>{const ks=[];bandes.forEach((b,k)=>{if(b.ok&&(k===epinglee||b.a>=tCentre&&b.z<=tCentre))ks.push(k)});
-const cle=ks.join()+'|'+epinglee;if(cle===cleRangee)return;cleRangee=cle;
-if(!ks.length){rangee.innerHTML=`<span>${T.aucunePeriode}</span>`;return}
-rangee.innerHTML=ks.map(k=>`<button type="button" data-k="${k}"${k===epinglee?' class="on" aria-pressed="true"':''} style="--k:${COULEURS_CATEGORIES[bandes[k].p[2]]||'#d3dce2'}">${bandes[k].p[3]}</button>`).join('');const on=/** @type {HTMLElement|null} */(rangee.querySelector('.on'));if(on)rangee.scrollLeft=Math.max(0,on.offsetLeft-rangee.clientWidth/2+on.offsetWidth/2)};
+/**
+ * Bande du téléphone : les périodes à l'écran, chacune sous sa portion du fil (abscisses de l'écran), sur 2 lignes ; un repère marque le centre de la vue.
+ * @param {{b:Bande, x1:number, x2:number, w:number}[]} cand candidates, épinglée puis plus longues d'abord
+ * @param {(v:any)=>number[]} versEcran @param {number} xL @param {number} xR @param {number} ea @param {boolean} calme @param {boolean} loin vue d'ensemble
+ */
+const majTel=(cand,versEcran,xL,xR,ea,calme,loin)=>{const r=rangee.getBoundingClientRect(),W=r.width,m=(xR-xL)*.6;/** @type {number[][][]} */const occ=[];
+for(const b of bandes)b.vu=false;
+for(const{b,x1,x2}of cand){const a=versEcran(v.set(borner(x1,xL-m,xR+m),0,0))[0]-r.left,z=versEcran(v.set(borner(x2,xL-m,xR+m),0,0))[0]-r.left,g=Math.max(0,Math.min(a,z)),d=Math.min(W,Math.max(a,z));if(d-g<8)continue;
+let n=0;while(n<2&&(occ[n]||[]).some(q=>g<q[1]+3&&d>q[0]-3))n++;if(n>=2)continue;(occ[n]=occ[n]||[]).push([g,d]);
+b.tn=b.tn<0||calme?n:b.tn+(n-b.tn)*ea;b.vu=true;b.tl.style.width=(d-g).toFixed(1)+'px';b.tl.style.transform=`translate(${g.toFixed(1)}px,${(b.tn*LIGNE_TEL).toFixed(1)}px)`;b.tl.classList.toggle('lb',d-g>=28)}
+let vus=0;bandes.forEach((b,k)=>{if(!b.vu)b.tn=-1;else vus++;b.tl.style.visibility=b.vu?'visible':'hidden';b.tl.classList.toggle('on',k===epinglee)});
+const c=versEcran(v.set(0,0,0))[0]-r.left;repere.style.transform=`translateX(${c.toFixed(1)}px)`;repere.style.visibility=!loin&&c>0&&c<W?'visible':'hidden';
+vide.textContent=vus?'':loin?T.periodesLoin:T.aucunePeriode};
 
 /** Coordonnées déformées des bornes (après un changement d'échelle). @param {(y:number)=>number} versYa */
 const positionner=versYa=>{for(const b of bandes){b.a=versYa(b.A);b.z=versYa(b.Z)}};
@@ -61,11 +73,7 @@ else{bulle.hidden=true;bulle.classList.remove('ep')}};
  */
 const maj=({tCentre,s,xL,xR,versEcran,largeur,hauteur,hauteurDock,zoneFiche,dt,calme,recul})=>{
 /** @type {number[][]} */const rects=[];
-if(largeur<700){majRangee(tCentre);for(const b of bandes){b.vu=false;b.ln=-1;b.el.style.visibility='hidden'}
-// bulle épinglée : au-dessus du dock
-if(epinglee>=0){const w=bulle.offsetWidth,h=bulle.offsetHeight;bulle.style.transform=`translate(${(largeur-w)/2|0}px,${Math.max(64,hauteur-hauteurDock-h-10)|0}px)`;bulle.style.visibility='visible'}
-return rects}
-if(cleRangee){cleRangee='';rangee.textContent=''}
+const tel=largeur<700;if(tel!==bandeTel){bandeTel=tel;for(const b of bandes){b.el.style.visibility=b.tl.style.visibility='hidden';b.ln=b.tn=-1}}
 const m=(xR-xL)*.6,bas=hauteur-hauteurDock-10,ea=calme?1:1-Math.exp(-dt*9),maxL=4,ecart=.015*(xR-xL);
 // le fil à l'écran : origine, direction, normale vers le bas de l'écran
 const o=versEcran(v.set(0,0,0)),e=versEcran(v.set(1,0,0));let ux=e[0]-o[0],uy=e[1]-o[1];const pu=Math.hypot(ux,uy)||1;ux/=pu;uy/=pu;let nx=-uy,ny=ux;if(ny<0){nx=-nx;ny=-ny}
@@ -74,6 +82,10 @@ const o=versEcran(v.set(0,0,0)),e=versEcran(v.set(1,0,0));let ux=e[0]-o[0],uy=e[
 for(const b of bandes){b.vu=false;const x1=(tCentre-b.a)*s,x2=(tCentre-b.z)*s;if(!b.ok||x2<xL-2||x1>xR+2||o[2]>1||recul>.85)continue;
 const c1=versEcran(v.set(Math.max(x1,xL),0,0)),c2=versEcran(v.set(Math.min(x2,xR),0,0)),w=Math.hypot(c2[0]-c1[0],c2[1]-c1[1]);if(w>=10)cand.push({b,x1,x2,w})}
 const k0=epinglee>=0?bandes[epinglee]:null;cand.sort((c,d)=>+(d.b===k0)-+(c.b===k0)||d.w-c.w);
+if(tel){majTel(cand,versEcran,xL,xR,ea,calme,recul>.85);
+// bulle épinglée : au-dessus du dock
+if(epinglee>=0){const w=bulle.offsetWidth,h=bulle.offsetHeight;bulle.style.transform=`translate(${(largeur-w)/2|0}px,${Math.max(64,hauteur-hauteurDock-h-10)|0}px)`;bulle.style.visibility='visible'}
+return rects}
 // lignes : la plus haute où la bande ne touche aucune autre ; au-delà de maxL, la bande n'est pas montrée
 /** @type {number[][][]} */const occ=[];
 for(const{b,x1,x2}of cand){let n=0;while(n<maxL&&(occ[n]||[]).some(q=>x1<q[1]+ecart&&x2>q[0]-ecart))n++;if(n>=maxL)continue;(occ[n]=occ[n]||[]).push([x1,x2]);
@@ -95,7 +107,7 @@ bulle.style.transform=`translate(${borner(cx-w/2,8,largeur-w-8)|0}px,${Math.max(
 return rects};
 
 /** Bande sous un point de l'écran (indice, -1 si aucune). @param {number} px @param {number} py */
-const sous=(px,py)=>{for(let k=bandes.length-1;k>=0;k--){const b=bandes[k];if(!b.vu)continue;const dx=px-b.x,dy=py-b.y,t=dx*b.ux+dy*b.uy,d=Math.abs(-dx*b.uy+dy*b.ux);if(t>=-3&&t<=b.l+3&&d<=EPAIS/2+3)return k}return -1};
+const sous=(px,py)=>{if(bandeTel)return -1;for(let k=bandes.length-1;k>=0;k--){const b=bandes[k];if(!b.vu)continue;const dx=px-b.x,dy=py-b.y,t=dx*b.ux+dy*b.uy,d=Math.abs(-dx*b.uy+dy*b.ux);if(t>=-3&&t<=b.l+3&&d<=EPAIS/2+3)return k}return -1};
 
 /** Bornes déformées d'une bande, pour la cadrer. @param {number} k @returns {[number,number]} */
 const bornes=k=>[bandes[k].a,bandes[k].z];
