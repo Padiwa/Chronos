@@ -119,6 +119,8 @@ const pasChrono=g=>{interrompre();const on=rail.on;if(!lancerRail())return;rail.
 const vTmp=new T.Vector3(),vTmp2=new T.Vector3(),versEcran=v=>(vTmp.copy(v).project(camera),[(vTmp.x+1)*largeur/2,(1-vTmp.y)*hauteur/2,vTmp.z]);
 const rayon=new T.Raycaster(),ndc=new T.Vector2();
 const abscisseSous=(px,py)=>{ndc.set(px/largeur*2-1,1-py/hauteur*2);rayon.setFromCamera(ndc,camera);const o=rayon.ray.origin,d=rayon.ray.direction,t=-o.z/d.z;return t>0&&isFinite(t)?o.x+d.x*t:null};
+// la bande d'une période passe avant la pièce choisie, dont la zone (sa boule d'énergie) est large, sauf sur le cœur de son étoile
+const bandeSous=(h,px,py)=>{if(grosPlanCible||h>=0&&(h!==choix||Math.hypot(pieces[h].sx-px,pieces[h].sy-py)<Math.min(pieces[h].rp,22)))return -1;return bandes.sous(px,py)};
 const pieceSous=(px,py,tol)=>{if(choix>=0&&pieces[choix].rp&&Math.hypot(pieces[choix].sx-px,pieces[choix].sy-py)<pieces[choix].rp+8)return choix;if(grosPlanCible)return-1;
 let b=-1,m=1e9;for(let i=0;i<nbPieces;i++){const q=pieces[i];if(!q.vis||!q.rp)continue;const dd=Math.hypot(q.sx-px,q.sy-py)-q.rp;if(dd<Math.max(6,tol*.6)&&dd<m){m=dd;b=i}}return b};
 const zoomer=(k,px,py)=>{interrompre();rail.on=false;elan=0;enVol=false;if(grosPlanCible){if(k>1)grosPlanCible=0;return}
@@ -135,7 +137,7 @@ const defiler=(dx,dy)=>{rail.on=false;const a=versEcran(vTmp2.set(-.5,0,0)),b=ve
 let cumulGrosPlan=0;const glisserGrosPlan=(dx,dy)=>{const a=versEcran(vTmp2.set(-.5,0,0)),b=versEcran(vTmp2.set(.5,0,0)),ux=b[0]-a[0],uy=b[1]-a[1];cumulGrosPlan+=-(dx*ux+dy*uy)/(Math.hypot(ux,uy)||1)/(telephone?95:120);if(Math.abs(cumulGrosPlan)>=1){const g=Math.sign(cumulGrosPlan);cumulGrosPlan=0;voisine(g,1)}};
 canevas.addEventListener('pointerdown',e=>{apercu(-1);bandes.survoler(-1);bandes.epingler(-1);vol=null;try{canevas.setPointerCapture(e.pointerId)}catch(_){}tactile=e.pointerType!=='mouse';if(!pointeurs.size){deplace=0;cumulGrosPlan=0;geste=tactile?{t:performance.now(),a:0,d:0,m:null,ax:axeEcran()}:null}apercu(-1);pointeurs.set(e.pointerId,[e.clientX,e.clientY]);rail.v=0;elan=0;if(pointeurs.size===2){const[a,b]=[...pointeurs.values()];pincement=Math.hypot(a[0]-b[0],a[1]-b[1]);deplace=99;geste=null}canevas.classList.add('g')});
 canevas.addEventListener('pointermove',e=>{const p=pointeurs.get(e.pointerId);
-if(!p){if(e.pointerType==='mouse'){tactile=false;souris=[e.clientX,e.clientY];apresMolette=false;const h=pieceSous(e.clientX,e.clientY,14),k=h<0&&!grosPlanCible?bandes.sous(e.clientX,e.clientY):-1;canevas.classList.toggle('p',h>=0||k>=0);apercu(grosPlanCible||h===choix?-1:h,e.clientX,e.clientY);bandes.survoler(k,e.clientX,e.clientY)}return}
+if(!p){if(e.pointerType==='mouse'){tactile=false;souris=[e.clientX,e.clientY];apresMolette=false;const h=pieceSous(e.clientX,e.clientY,14),k=bandeSous(h,e.clientX,e.clientY);canevas.classList.toggle('p',h>=0||k>=0);apercu(grosPlanCible||h===choix?-1:h,e.clientX,e.clientY);bandes.survoler(k,e.clientX,e.clientY)}return}
 const dx=e.clientX-p[0],dy=e.clientY-p[1];pointeurs.set(e.pointerId,[e.clientX,e.clientY]);
 if(pointeurs.size===2){const[a,b]=[...pointeurs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pincement>0&&d>0)zoomer(pincement/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pincement=d;return}
 deplace+=Math.hypot(dx,dy);if(geste&&!grosPlanCible){const x=geste.ax;geste.a+=dx*x[0]+dy*x[1];if(!geste.m&&deplace>6)geste.m='t'}
@@ -143,7 +145,7 @@ if(deplace>6){interrompre();const t=performance.now();if(grosPlanCible)glisserGr
 const relacher=e=>{const was=pointeurs.delete(e.pointerId);if(!pointeurs.size)canevas.classList.remove('g');if(!was||e.type==='pointercancel')return;
 if(geste&&!grosPlanCible&&deplace>6){const g=geste;geste=null;if(g.m==='t'&&performance.now()-g.t<350&&Math.abs(g.a)>12&&Math.abs(g.a)<260&&choix>=0){elan=0;aimanter=0;voisine(Math.sign(g.d)||1,0);return}}geste=null;
 if(deplace<=6){const lb=zonesCliquables.find(q=>e.clientX>q[0]&&e.clientX<q[2]&&e.clientY>q[1]-8&&e.clientY<q[3]+8);if(lb){lb[4].click();return}
-const h=pieceSous(e.clientX,e.clientY,tactile?34:14);if(h<0&&!grosPlanCible){const k=bandes.sous(e.clientX,e.clientY);if(k>=0){cadrerPeriode(k);return}}
+const h=pieceSous(e.clientX,e.clientY,tactile?34:14);{const k=bandeSous(h,e.clientX,e.clientY);if(k>=0){cadrerPeriode(k);return}}
 if(h<0){if(grosPlanCible)grosPlanCible=0;else choisir(-1)}else if(grosPlanCible&&h===choix)grosPlanCible=0;else if(pieces[h].cnt&&h===choix)ouvrirPile(h);else if(h!==choix||Math.abs(pieces[h].wx)>1.5){grosPlanCible=0;volerVers(h,true)}else{interrompre();grosPlanCible=1;rail.on=false;tCible=pieces[h].ya;ancre=null}}
 else if(performance.now()-dernierMvt>60){rail.v=0;elan=0}};
 canevas.addEventListener('pointerup',relacher);canevas.addEventListener('pointercancel',relacher);
