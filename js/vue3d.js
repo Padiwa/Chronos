@@ -266,6 +266,8 @@ if(ok){const q=versEcran(pieces[choix].p);ok=q[2]<1&&q[0]>0&&q[0]<largeur&&q[1]>
 if(on&&!fiche.aJour(choix))fiche.remplir();{const c=$('cd'),was=c.classList.contains('on');if(on!==was){if(on){c.classList.remove('vap');fumee.pop=true;fumee.st='in'}else{c.classList.add('vap');fumee.st=fumee.st==='off'?'off':'out';if(fumee.st==='off')c.classList.remove('vap')}fumee.ts=performance.now();relancerFumee()}c.classList.toggle('on',on)}if(!on)zoneFiche=null}
 // fiche rangée sur la moitié gauche ; la caméra décale la scène (VXO) pour poser la pièce choisie au tiers droit, ses voisines visibles autour
 if(choix>=0&&!telephone&&$('cd').classList.contains('on')){const c=$('cd'),w=c.offsetWidth||460,h=c.offsetHeight,l=Math.round(Math.max(32,largeur*.07)),t=borner((hauteur-hauteurDock-h)/2+24,212,Math.max(212,hauteur-hauteurDock-h-16));c.style.transform=`translate(${l|0}px,${t|0}px)`;zoneFiche=[l-6,t-6,l+w+6,t+h+6]}
+// téléphone : le tiroir (et la fumée qui déborde au-dessus de l'image), que les étiquettes évitent
+else if(choix>=0&&telephone&&$('cd').classList.contains('on')){const r=$('cd').getBoundingClientRect();zoneFiche=[0,r.top-14,largeur,hauteur]}
 // la fiche jaillit de la pièce et grandit jusqu'à sa place, au premier plan ; elle laisse passer les clics (sauf ses liens)
 if(fumee.pop){fumee.pop=false;const c=$('cd');if(!calme&&choix>=0){const r=c.getBoundingClientRect(),q=versEcran(pieces[choix].p),P=parseFloat(getComputedStyle(c).getPropertyValue('--smoke-pad'))||36;fumee.o=[q[0]-r.left+P,q[1]-r.top+P];fumee.ts=performance.now();c.classList.add('sp');clearTimeout(fumee.spT);fumee.spT=setTimeout(()=>c.classList.remove('sp'),200)}}};
 addEventListener('resize',redimensionner);redimensionner();zLog=zLogCible=Math.log(echelleMin);

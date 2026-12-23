@@ -20,10 +20,11 @@ $('tl').innerHTML='<span></span>'.repeat(9)+'<span class="ch"></span>';const tit
  * @returns {any[][]}
  */
 const placer=({occupes,choix,zoneFiche,epoques,versEcran,vHaut,largeur,hauteur,hauteurDock,roulis,recul,distCam,clS,sc,tCentre,s,xL,xR})=>{
-const n=pieces.length;/** @type {any[][]} */const used=[...occupes];if(zoneFiche&&choix>=0)used.push(zoneFiche);let dateVue=false;if(choix>=0){const p=versEcran(pieces[choix].p),z=(pieces[choix].rp||8)+6;used.push([p[0]-z,p[1]-z,p[0]+z,p[1]+z]);
+const n=pieces.length,ep=$('ep'),top=recul<.85?Math.max(112,ep.offsetTop+ep.offsetHeight+6):66;// rien au-dessus du bas du titre de l'époque en cours (#ep), affiché en vue rapprochée
+/** @type {any[][]} */const used=[...occupes];if(zoneFiche&&choix>=0)used.push(zoneFiche);let dateVue=false;if(choix>=0){const p=versEcran(pieces[choix].p),z=(pieces[choix].rp||8)+6;used.push([p[0]-z,p[1]-z,p[0]+z,p[1]+z]);
 // date de la pièce choisie, sous son étoile (au-dessus si la fiche est dessous)
 const d=pieces[choix].e[0];if(dateChoix.dataset.d!==d){dateChoix.dataset.d=d;dateChoix.innerHTML=`<i>${d}</i>`}const w=dateChoix.offsetWidth,eh=dateChoix.offsetHeight,bx=p[0]-w/2;
-const g=Math.max(14,z*.6);for(const by of[p[1]+g,p[1]-g-eh]){const q=[bx,by,bx+w,by+eh];if(p[2]<1&&bx>4&&bx+w<largeur-4&&by>60&&by+eh<hauteur-hauteurDock-8&&!(zoneFiche&&touche(q,[zoneFiche]))){used.push(q);dateChoix.style.transform=`translate(${bx|0}px,${by|0}px)`;dateVue=true;break}}}
+const g=Math.max(14,z*.6);for(const by of[p[1]+g,p[1]-g-eh]){const q=[bx,by,bx+w,by+eh];if(p[2]<1&&bx>4&&bx+w<largeur-4&&by>Math.max(60,top)&&by+eh<hauteur-hauteurDock-8&&!(zoneFiche&&touche(q,[zoneFiche]))){used.push(q);dateChoix.style.transform=`translate(${bx|0}px,${by|0}px)`;dateVue=true;break}}}
 dateChoix.style.visibility=dateVue?'visible':'hidden';
 // emprise des pièces à l'écran : les noms d'époque ne s'y posent pas
 const coins=[];if(clS<.3)for(let i=0;i<n;i++){const o=pieces[i];if(!o.vis||o.v<.5||i===choix||o.wx<xL-3||o.wx>xR+3)continue;const p=versEcran(vTmp.set(o.wx,0,0));if(p[2]>1)continue;const q=versEcran(vTmp.set(o.wx,o.mj,0)),r=Math.hypot(q[0]-p[0],q[1]-p[1])*.85;coins.push([p[0]-r,p[1]-r,p[0]+r,p[1]+r])}
@@ -32,7 +33,7 @@ const cls=[];if(clS<.3)for(let i=0;i<n;i++){const o=pieces[i];if(o.vis&&o.cnt&&i
 pastilles.forEach((b,k)=>{const o=cls[k];let ok=false;if(o){const p=versEcran(vTmp.set(o.wx,0,0).addScaledVector(vHaut,.62*sc*o.mj)),t='+ '+o.cnt,w=14+t.length*7,q=[p[0]-w/2,p[1]-22,p[0]+w/2,p[1]];
 ok=p[2]<1&&q[1]>60&&q[3]<hauteur-hauteurDock-8&&!touche(q,used);if(ok){used.push(q);if(b.textContent!==t)b.textContent=t;b.style.transform=`translate(${q[0]|0}px,${q[1]|0}px)`}}b.style.visibility=ok?'visible':'hidden'});
 // noms d'époque, de part et d'autre du fil
-/** @type {any[][]} */const zones=[];const steep=roulis*recul>.5,off=1.5+distCam*.02,top=recul<.85?112:66;
+/** @type {any[][]} */const zones=[];const steep=roulis*recul>.5,off=1.5+distCam*.02;
 for(const o of epoques){let ok=false;const x1=Math.max((tCentre-o.A)*s,xL),x2=Math.min((tCentre-o.Z)*s,xR);
 if(x2>x1&&clS<.3){const m=(x1+x2)/2,pa=versEcran(vTmp.set(x1,0,0)),pb=versEcran(vTmp.set(x2,0,0));
 if(Math.hypot(pb[0]-pa[0],pb[1]-pa[1])>(steep?30:o.w*.5))for(const side of[-1,1]){const p=versEcran(vTmp.set(m,0,0).addScaledVector(vHaut,steep?0:side*off));if(p[2]>1)break;
