@@ -211,7 +211,8 @@ const v=lisser(vol.t/vol.dur)*vol.S;if(vol.t>=vol.dur){tCentre=tCible=vol.u1;zLo
 zLog+=(zLogCible-zLog)*ez;if(Math.abs(zLogCible-zLog)<2e-4){zLog=zLogCible;enVol=false}grosPlan+=(grosPlanCible-grosPlan)*ez;
 const sR=Math.exp(zLog),s=Math.max(sR,echelleMin);distBase=borner(distLoin*echelleMin/sR,distProche,distLoin*2);recul=lisser((Math.min(distBase,distLoin)-distProche)/(distLoin-distProche));
 const clS=choix>=0?lisser(grosPlan):0;distCam=distBase+(distGrosPlan-distBase)*clS;
-tCible=bornerTemps(tCible,s);tCentre+=(tCible-tCentre)*ez;
+// borne du temps : la cible n'est rognée qu'une fois le zoom posé (pendant un zoom, la borne d'une vue encore éloignée la bloquerait loin de la pièce choisie)
+{const tB=bornerTemps(tCible,s);if(Math.abs(zLogCible-zLog)<.08)tCible=tB;tCentre+=(tB-tCentre)*ez}
 {const d=borner((tCentre-tPrecedent)*s,-3,3);tPrecedent=tCentre;decor.defiler(d,densite,now,calme)}
 decalVue+=((choix>=0&&!telephone?(fiche.reduite()?-.1:-.24)*(1-recul):0)-decalVue)*ez;if(!telephone)camera.setViewOffset(largeur,hauteur,largeur*(decalVue+(largeur<1100?.19*clS:0)),0,largeur,hauteur);
 // téléphone : la pièce choisie remonte au-dessus du tiroir de la fiche (vers le tiers haut de l'écran)
